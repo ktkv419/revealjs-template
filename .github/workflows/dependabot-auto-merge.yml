@@ -1,0 +1,68 @@
+name: Dependabot auto-merge
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-merge:
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Leave major updates for review
+        if: steps.metadata.outputs.update-type == 'version-update:semver-major'
+        run: echo "Major update; leaving this PR for manual review."
+
+      - name: Wait for CI
+        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          for attempt in $(seq 1 30); do
+            checks=$(gh pr checks "$PR_URL" --json name,state,workflow 2>/dev/null || echo '[]')
+            ci=$(echo "$checks" | jq '[.[] | select(.workflow == "CI")]')
+            count=$(echo "$ci" | jq 'length')
+
+            if [ "$count" -gt 0 ]; then
+              failed=$(echo "$ci" | jq '[.[] | select(.state == "FAILURE" or .state == "ERROR" or .state == "CANCELLED")] | length')
+              pending=$(echo "$ci" | jq '[.[] | select(.state != "SUCCESS" and .state != "SKIPPED" and .state != "NEUTRAL")] | length')
+
+              if [ "$failed" -gt 0 ]; then
+                echo "CI failed."
+                exit 1
+              fi
+
+              if [ "$pending" -eq 0 ]; then
+                echo "CI passed."
+                exit 0
+              fi
+            fi
+
+            sleep 10
+          done
+
+          echo "Timed out waiting for CI."
+          exit 1
+
+      - name: Merge patch and minor updates
+        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --squash --delete-branch "$PR_URL"

@@ -262,6 +262,12 @@ In the repository settings, set **Pages → Build and deployment → Source** to
 For other static hosts, run `npm run build` and upload `dist/`. The Vite base
 is relative, so the build works from a subdirectory.
 
+### Dependabot
+
+Patch and minor dependency updates are auto-merged after CI passes. Major
+updates are left open for manual review. The automation lives in
+`.github/workflows/dependabot-auto-merge.yml`.
+
 ## Migration notes
 
 This rewrite replaces the old Gulp/reveal.js 5.1 setup:
