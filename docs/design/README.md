@@ -1,6 +1,7 @@
 # Technical Modernism — design handoff
 
 **Status:** design locked, implementation not started.  
+**Branch:** `design-handoff` (docs-only commit; main is untouched).  
 **Chosen direction:** **Versatile / TV-safe** — G1 texture with small G4 terminal accents.  
 **Archived:** Designer mode (one-off speech variant).  
 **Target display:** 60-inch 16:9 TV, typical classroom, 4–6 m viewing distance.
