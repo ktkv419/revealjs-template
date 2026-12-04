@@ -75,11 +75,24 @@ export default () => ({
     const images = Array.from(deck.querySelectorAll('img[data-type="qrcode"]'))
 
     images.forEach((image) => {
-      image.addEventListener('click', () => {
-        const value = image.dataset.qr || image.dataset.qrValue || ''
-        if (/^https?:\/\//i.test(value)) {
-          window.open(value, '_blank', 'noopener,noreferrer')
-        }
+      const value = encodedValue(image)
+      const isLink = /^https?:\/\//i.test(value)
+
+      if (isLink) {
+        image.tabIndex = 0
+        image.setAttribute('role', 'link')
+      }
+
+      const open = () => {
+        if (isLink) window.open(value, '_blank', 'noopener,noreferrer')
+      }
+
+      image.addEventListener('click', open)
+      image.addEventListener('keydown', (event) => {
+        if (!isLink) return
+        if (event.key !== 'Enter' && event.key !== ' ') return
+        event.preventDefault()
+        open()
       })
 
       renderQRCode(image, defaults)
