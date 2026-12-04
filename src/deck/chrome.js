@@ -1,4 +1,4 @@
-import { padNumber } from './config.js'
+import { currentTimestamp, currentYear, padNumber } from './config.js'
 
 const GRID_COLUMNS = 12
 
@@ -20,8 +20,12 @@ function firstHeading(element) {
   return element?.querySelector('h1')?.textContent ?? ''
 }
 
-function collectSlides(root) {
-  const slides = []
+function explicitTitle(element) {
+  return normalizeTitle(element?.dataset.title)
+}
+
+function collectGroups(root) {
+  const groups = []
 
   for (const child of root.children) {
     if (child.tagName !== 'SECTION') continue
@@ -29,80 +33,83 @@ function collectSlides(root) {
     const nested = Array.from(child.children).filter((element) => element.tagName === 'SECTION')
 
     if (nested.length > 0) {
-      for (const slide of nested) {
-        slides.push({ element: slide, group: child })
-      }
+      groups.push({
+        element: child,
+        slides: nested.map((element, index) => ({ element, v: index + 1 })),
+      })
     } else {
-      slides.push({ element: child, group: child })
+      groups.push({
+        element: child,
+        slides: [{ element: child, v: 1 }],
+      })
     }
   }
 
-  return slides
+  return groups
 }
 
-function slideTitle(slide, group, index) {
-  const explicit = normalizeTitle(slide.dataset.title)
-  if (explicit) return explicit
-
-  const heading = normalizeTitle(firstHeading(slide))
-  if (heading) return heading
-
-  const groupTitle = normalizeTitle(group?.dataset.title) || normalizeTitle(firstHeading(group))
-  if (groupTitle) return groupTitle
-
-  return `Слайд ${index + 1}`
+function titleFor(slide, fallback = '') {
+  return (
+    explicitTitle(slide.element) ||
+    normalizeTitle(firstHeading(slide.element)) ||
+    explicitTitle(slide.element.closest('.slides > section')) ||
+    fallback
+  )
 }
 
-function buildOutline(slides) {
-  const outline = []
-  const groupToIndex = new Map()
+function buildModels(groups) {
+  const totalH = groups.length
+  const outline = groups.map((group, index) => titleFor(group.slides[0], `Тема ${index + 1}`))
+  const agenda = groups
+    .map((group, index) => ({ group, index }))
+    .filter(({ group }) => {
+      const first = group.slides[0].element
+      return (
+        !group.element.hasAttribute('data-omit-outline') && !first.hasAttribute('data-omit-outline')
+      )
+    })
+    .map(({ index }) => ({ title: outline[index], index }))
+  const contentThemeOrdinal = new Map(agenda.map((item, index) => [item.index, index + 1]))
+  const contentThemeTotal = agenda.length
 
-  for (const slide of slides) {
-    if (groupToIndex.has(slide.group)) continue
+  const models = []
 
-    const index = outline.length
-    groupToIndex.set(slide.group, index)
-    outline.push(slide.title)
-  }
-
-  return { outline, groupToIndex }
-}
-
-function statusWindow(outline, currentIndex, size = 7) {
-  if (outline.length <= size) return outline.slice()
-
-  const start = Math.max(0, Math.min(currentIndex - 2, outline.length - size))
-  return outline.slice(start, start + size)
-}
-
-function splitTags(value) {
-  return String(value || '')
-    .split(/,|\s*\/\s*/)
-    .map((tag) => tag.trim())
-    .filter(Boolean)
-}
-
-function unique(items) {
-  const seen = new Set()
-  return items.filter((item) => {
-    const key = titleKey(item)
-    if (!key || seen.has(key)) return false
-    seen.add(key)
-    return true
+  groups.forEach((group, groupIndex) => {
+    group.slides.forEach((slide) => {
+      const title = titleFor(slide, outline[groupIndex])
+      models.push({
+        element: slide.element,
+        groupElement: group.element,
+        h: groupIndex + 1,
+        v: slide.v,
+        totalH,
+        totalV: group.slides.length,
+        title,
+        themeTitle: outline[groupIndex],
+        outline,
+        agenda,
+        groupIndex,
+        contentThemeOrdinal: contentThemeOrdinal.get(groupIndex) ?? null,
+        contentThemeTotal,
+      })
+    })
   })
+
+  return models
 }
 
-function statusItems(deck, model) {
-  const outline = model.outline.slice()
-  const currentIndex = model.outlineIndex
-  const windowItems = statusWindow(outline, currentIndex)
-  const currentKey = titleKey(model.title)
-  const tags = splitTags(model.element.dataset.tags)
-  const context = windowItems
-    .filter((item) => titleKey(item) !== currentKey && !model.sectionKeys.has(titleKey(item)))
-    .slice(0, 4)
+function statusItems(model) {
+  const indexes = [
+    model.groupIndex - 1,
+    model.groupIndex,
+    model.groupIndex + 1,
+    model.groupIndex + 2,
+    model.groupIndex + 3,
+  ]
 
-  return unique([deck.displayCode, model.title, ...tags, ...context]).slice(0, 6)
+  return indexes
+    .filter((index) => index >= 0 && index < model.outline.length)
+    .map((index) => model.outline[index])
 }
 
 function createGrid() {
@@ -117,12 +124,18 @@ function createGrid() {
   return grid
 }
 
-function createRail(position, left, right) {
+function createRail(position, left, right, lang) {
   const rail = document.createElement('header')
   rail.className = `rail rail-${position}`
   rail.setAttribute(
     'aria-label',
-    position === 'top' ? 'Верхняя навигация презентации' : 'Нижняя навигация презентации',
+    lang === 'ru'
+      ? position === 'top'
+        ? 'Верхняя навигация презентации'
+        : 'Нижняя навигация презентации'
+      : position === 'top'
+        ? 'Presentation top navigation'
+        : 'Presentation bottom navigation',
   )
 
   const leftGroup = document.createElement('div')
@@ -145,11 +158,10 @@ function createRail(position, left, right) {
   return rail
 }
 
-function createStatus(items, currentTitle) {
+function createStatus(items, currentTitle, lang) {
   const rail = document.createElement('div')
   rail.className = 'status-rail'
-  rail.setAttribute('aria-label', 'Структура презентации')
-
+  rail.setAttribute('aria-label', lang === 'ru' ? 'Структура презентации' : 'Presentation outline')
   const currentKey = titleKey(currentTitle)
 
   items.forEach((item, index) => {
@@ -165,16 +177,14 @@ function createStatus(items, currentTitle) {
     span.className = 'status-item'
     span.textContent = item
 
-    if (index === 0) {
+    if (titleKey(item) === currentKey) {
+      span.classList.add('is-current')
+      span.setAttribute('aria-current', 'true')
+
       const dot = document.createElement('span')
       dot.className = 'status-dot'
       dot.setAttribute('aria-hidden', 'true')
       span.prepend(dot)
-    }
-
-    if (titleKey(item) === currentKey) {
-      span.classList.add('is-current')
-      span.setAttribute('aria-current', 'true')
     }
 
     rail.append(span)
@@ -183,24 +193,40 @@ function createStatus(items, currentTitle) {
   return rail
 }
 
+function positionLabel(model) {
+  const index = model.totalV > 1 ? `${padNumber(model.h)}.${model.v}` : padNumber(model.h)
+  return `${index} / ${padNumber(model.totalH)}`
+}
+
 function kickerText(deck, model) {
-  if (model.element.dataset.kicker) return model.element.dataset.kicker
+  if (model.h === 1 && model.totalV === 1) return deck.displayCode
+  if (model.h === model.totalH && model.totalV === 1) return `END / ${deck.displayCode}`
 
-  if (model.type === 'cover') return deck.displayCode
-  if (model.type === 'closing') return `END / ${deck.displayCode}`
-  if (model.type === 'section') return `SECTION ${padNumber(model.sectionOrdinal)} / ${model.title}`
+  if (model.totalV > 1 && model.contentThemeOrdinal) {
+    if (model.v === 1) {
+      return `THEME ${padNumber(model.contentThemeOrdinal)} / ${padNumber(model.contentThemeTotal)}`
+    }
 
-  return `${padNumber(model.contentOrdinal)} / ${model.title}`
+    return `${padNumber(model.contentThemeOrdinal)}.${model.v}`
+  }
+
+  if (model.totalV > 1) {
+    if (model.v === 1) return `THEME ${padNumber(model.h)} / ${padNumber(model.totalH)}`
+    return `${padNumber(model.h)}.${model.v}`
+  }
+
+  if (model.contentThemeOrdinal) {
+    return `${padNumber(model.contentThemeOrdinal)} / ${padNumber(model.contentThemeTotal)}`
+  }
+
+  return `${padNumber(model.h)} / ${padNumber(model.totalH)}`
 }
 
 function ensureKicker(slide, text) {
-  if (slide.dataset.kicker === 'none') return
-
   const targets = [
     slide.querySelector('.slide-head'),
     slide.querySelector('.cover-copy'),
-    slide.querySelector('.closing-copy'),
-    slide.querySelector('.section-copy'),
+    slide.querySelector('.theme-copy'),
     slide.querySelector('.slide-body'),
   ].filter(Boolean)
 
@@ -219,208 +245,151 @@ function ensureKicker(slide, text) {
   kicker.classList.toggle('is-cyrillic', hasCyrillic(text))
 }
 
-function fillStamp(slide, text) {
-  const stamps = slide.querySelectorAll('.stamp')
-  stamps.forEach((stamp) => {
-    stamp.textContent = text
-    stamp.classList.toggle('is-cyrillic', hasCyrillic(text))
-    stamp.setAttribute('aria-hidden', 'true')
+function fillThemeNumbers(model) {
+  const number = padNumber(model.contentThemeOrdinal || model.h)
+  model.element.querySelectorAll('.theme-number').forEach((element) => {
+    element.textContent = number
   })
 }
 
-function fillPrompt(slide) {
-  const command = slide.dataset.command
-  if (!command) return
-
-  slide.querySelectorAll('[data-auto="command"]').forEach((element) => {
-    element.textContent = command
+function fillDimensions(deck, model) {
+  const label = `${deck.family} / ${currentYear()}`
+  model.element.querySelectorAll('.dimension-label').forEach((element) => {
+    element.textContent = label
   })
 }
 
-function fillAutoNumbers(slide, model) {
-  const values = {
-    'section-number': padNumber(model.sectionOrdinal),
-    'content-number': padNumber(model.contentOrdinal),
-    'slide-number': model.number,
-  }
+function fillAgenda(model) {
+  model.element.querySelectorAll('[data-auto="outline"]').forEach((element) => {
+    element.replaceChildren()
 
-  Object.entries(values).forEach(([name, value]) => {
-    slide.querySelectorAll(`[data-auto="${name}"]`).forEach((element) => {
-      element.textContent = value
+    model.agenda.forEach((item, index) => {
+      const row = document.createElement('li')
+      row.className = 'agenda-item'
+
+      const number = document.createElement('span')
+      number.className = 'agenda-index'
+      number.textContent = `${padNumber(index + 1)} `
+
+      const title = document.createElement('span')
+      title.className = 'agenda-title'
+      title.textContent = item.title
+
+      row.append(number, title)
+      element.append(row)
     })
   })
 }
 
-function fillDeckFields(deck, model) {
-  const values = {
-    code: deck.displayCode,
-    title: deck.title || model.firstTitle,
-    date: deck.date,
-    year: deck.year,
-    dimension: `${deck.code.split('/')[0]} / ${deck.year}`,
-    revision: `REV ${deck.revision}`,
-    'next-label': deck.next.label,
-    repo: deck.repo,
-    'slide-number': model.number,
-    total: padNumber(model.total),
+function fillQrPlaceholder(deck, element) {
+  const source = element.dataset.qr
+  const value =
+    source === 'next'
+      ? deck.next
+      : source === 'repo'
+        ? { label: deck.displayCode, url: deck.repo }
+        : null
+
+  if (!value?.url) {
+    element.hidden = true
+    return
   }
 
-  document.querySelectorAll('[data-deck-field]').forEach((element) => {
-    const value = values[element.dataset.deckField]
-    if (value !== undefined && value !== '') element.textContent = value
-  })
-}
+  element.hidden = false
+  element.replaceChildren()
 
-function fillQrCodes(deck) {
-  document.querySelectorAll('[data-qr-source]').forEach((element) => {
-    const source = element.dataset.qrSource
-    const image = element.matches('img') ? element : element.querySelector('img')
+  const label = document.createElement('p')
+  label.className = 'qr-label'
+  label.textContent = source === 'repo' ? 'SCAN / SOURCE' : 'SCAN / NEXT'
 
-    if (!image) return
+  const box = document.createElement('div')
+  box.className = 'qr-box'
 
-    if (source === 'next') {
-      if (!deck.next.url) {
-        element.hidden = true
-        return
-      }
+  const image = document.createElement('img')
+  image.dataset.type = 'qrcode'
+  image.dataset.qr = value.url
+  image.dataset.qrInvert = 'false'
+  image.alt = value.label ? `QR-код: ${value.label}` : 'QR-код'
+  box.append(image)
 
-      image.dataset.qr = deck.next.url
-      image.alt = deck.next.label
-        ? `QR-код: ${deck.next.label}`
-        : 'QR-код со ссылкой на следующую презентацию'
-      image.dataset.qrInvert = 'false'
-      return
-    }
+  const caption = document.createElement('figcaption')
+  caption.className = 'qr-caption'
+  const left = document.createElement('span')
+  left.textContent = value.label || deck.displayCode
+  const right = document.createElement('span')
+  right.textContent = deck.displayCode
+  caption.append(left, right)
 
-    if (source === 'repo') {
-      if (!deck.repo) {
-        element.hidden = true
-        return
-      }
-
-      image.dataset.qr = deck.repo
-      image.alt = `QR-код: ${deck.displayCode}`
-      image.dataset.qrInvert = 'false'
-      return
-    }
-
-    if (source === 'url' && element.dataset.qrUrl) {
-      image.dataset.qr = element.dataset.qrUrl
-      image.dataset.qrInvert = 'false'
-    }
-  })
+  element.append(label, box, caption)
 }
 
 function injectChrome(deck, model) {
-  const { element: slide } = model
-
-  if (slide.dataset.chrome === 'none') return
+  const slide = model.element
 
   if (!slide.classList.contains('slide')) slide.classList.add('slide')
 
-  if (!slide.querySelector('.slide-grid')) {
-    slide.prepend(createGrid())
-  }
-
+  if (!slide.querySelector('.slide-grid')) slide.prepend(createGrid())
   if (!slide.querySelector('.status-rail')) {
-    const status = createStatus(statusItems(deck, model), model.title)
-    slide.append(status)
+    slide.append(createStatus(statusItems(model), model.themeTitle, deck.lang))
   }
-
   if (!slide.querySelector('.rail-top')) {
-    slide.append(createRail('top', deck.displayCode, [model.sectionTitle, model.number]))
+    slide.append(
+      createRail('top', deck.displayCode, [model.themeTitle, positionLabel(model)], deck.lang),
+    )
   }
-
   if (!slide.querySelector('.rail-bottom')) {
-    const tag = splitTags(model.element.dataset.tags)[0]
-    const suffix = tag || model.nextContentTitle
-    const candidate = suffix ? `${model.title} / ${suffix}` : model.title
-    const left = candidate.length <= 36 ? candidate : model.title
+    let left = model.themeTitle
 
-    slide.append(createRail('bottom', left, [deck.date, `REV ${deck.revision}`]))
+    if (model.totalV > 1 && titleKey(model.title) !== titleKey(model.themeTitle)) {
+      left = titleKey(model.title).startsWith(titleKey(model.themeTitle))
+        ? model.title
+        : `${model.themeTitle} / ${model.title}`
+    }
+
+    const rail = createRail('bottom', left, [currentTimestamp()], deck.lang)
+    const clock = rail.querySelector('.rail-group:last-child > span:last-child')
+    if (clock) clock.dataset.clock = ''
+    slide.append(rail)
   }
+
+  ensureKicker(slide, kickerText(deck, model))
+  fillThemeNumbers(model)
+  fillDimensions(deck, model)
+  fillAgenda(model)
+
+  slide.querySelectorAll('.stamp').forEach((stamp) => {
+    stamp.setAttribute('aria-hidden', 'true')
+  })
+
+  slide.querySelectorAll('[data-qr]').forEach((element) => {
+    fillQrPlaceholder(deck, element)
+  })
 }
 
 export function applyDeckChrome(deck) {
   const slidesRoot = document.querySelector('.reveal .slides')
   if (!slidesRoot) return
 
-  const slides = collectSlides(slidesRoot)
+  const models = buildModels(collectGroups(slidesRoot))
+  const first = models[0]
 
   document.documentElement.lang = deck.lang
   document.documentElement.dataset.deckId = deck.id
-  document.title = deck.title ? `${deck.title} — ${deck.displayCode}` : deck.displayCode
+  document.title = deck.title || `${deck.displayCode} — ${first?.outline[0] || ''}`
 
   if (new URLSearchParams(window.location.search).get('tools') === '1' || deck.tools) {
     document.body.classList.add('tools-enabled')
   }
 
-  let contentOrdinal = 0
-  let sectionOrdinal = 0
+  models.forEach((model) => injectChrome(deck, model))
 
-  const models = slides.map(({ element, group }, index) => {
-    const title = slideTitle(element, group, index)
-    const groupTitle = slideTitle(group, group, index)
-    const type = element.dataset.type || (index === 0 ? 'cover' : 'content')
-
-    if (type === 'section') sectionOrdinal += 1
-    if (!['cover', 'section', 'closing'].includes(type)) contentOrdinal += 1
-
-    return {
-      element,
-      group,
-      index,
-      total: slides.length,
-      number: `${padNumber(index + 1)} / ${padNumber(slides.length)}`,
-      title,
-      groupTitle,
-      type,
-      contentOrdinal,
-      sectionOrdinal,
-      sectionTitle: groupTitle,
-      firstTitle: normalizeTitle(firstHeading(slides[0]?.element)) || title,
-    }
-  })
-
-  const { outline, groupToIndex } = buildOutline(models)
-  const sectionKeys = new Set(
-    models.filter((model) => model.type === 'section').map((model) => titleKey(model.title)),
-  )
-
-  for (const model of models) {
-    model.outline = outline
-    model.outlineIndex = groupToIndex.get(model.group) ?? 0
-    model.sectionKeys = sectionKeys
+  const tickClock = () => {
+    const value = currentTimestamp()
+    document.querySelectorAll('[data-clock]').forEach((element) => {
+      element.textContent = value
+    })
   }
 
-  for (const [index, model] of models.entries()) {
-    model.nextContentTitle =
-      models.slice(index + 1).find((next) => !['section', 'closing'].includes(next.type))?.title ||
-      ''
-  }
-
-  for (const model of models) {
-    injectChrome(deck, model)
-    ensureKicker(model.element, kickerText(deck, model))
-    fillPrompt(model.element)
-    fillAutoNumbers(model.element, model)
-
-    if (model.element.querySelector('.stamp')) {
-      const tag = splitTags(model.element.dataset.tags)[0]
-      const candidate = `${model.title} / ${model.nextContentTitle || padNumber(model.index + 1)}`
-      const fallback = `${padNumber(model.contentOrdinal || model.sectionOrdinal || model.index + 1)} / ${tag || deck.code}`
-      const stamp =
-        model.element.dataset.stamp ||
-        (model.type === 'closing'
-          ? `END / ${deck.displayCode}`
-          : candidate.length <= 24
-            ? candidate
-            : fallback)
-
-      fillStamp(model.element, stamp)
-    }
-  }
-
-  if (models[0]) fillDeckFields(deck, models[0])
-  fillQrCodes(deck)
+  tickClock()
+  window.setInterval(tickClock, 15000)
 }

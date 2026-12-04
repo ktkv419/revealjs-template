@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#080a0c" />
     <meta
       name="description"
-      content="UI DEV 14 — FETCH: API, JSON и асинхронность. Пример презентации Technical Modernism."
+      content="UI DEV 14 — FETCH: API, JSON, асинхронность, ошибки, данные и CORS."
     />
 
-    <title>FETCH — UI DEV 14</title>
+    <title></title>
 
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <script type="module" src="/src/main.js"></script>
@@ -17,10 +17,8 @@
     <script type="application/json" id="deck-config">
       {
         "id": "uidev-14",
-        "title": "FETCH",
+        "title": "FETCH — UI DEV 14",
         "lang": "ru",
-        "date": "2026-04-12",
-        "revision": "2.0",
         "next": {
           "label": "UIDEV-15",
           "url": "https://ktkv-presentations.github.io/uidev-15"
@@ -34,7 +32,7 @@
     <div class="reveal">
       <div class="slides">
         <!-- 01 / COVER -->
-        <section class="slide slide-cover" data-type="cover">
+        <section class="slide layout-cover" data-omit-outline>
           <div class="slide-body">
             <div class="cover-layout">
               <div class="cover-copy">
@@ -45,113 +43,92 @@
 
                 <div class="dimension" aria-hidden="true">
                   <span class="dimension-line"></span>
-                  <span class="dimension-label" data-deck-field="dimension">UIDEV / 2026</span>
+                  <span class="dimension-label"></span>
                   <span class="dimension-line"></span>
                 </div>
 
-                <span class="stamp" data-auto="stamp"></span>
+                <span class="stamp">FETCH / API</span>
               </div>
 
-              <figure class="qr-plate" data-qr-source="next">
-                <p class="qr-label">SCAN / NEXT</p>
-                <div class="qr-box">
-                  <img data-type="qrcode" alt="" />
-                </div>
-                <figcaption class="qr-caption">
-                  <span data-deck-field="next-label">UIDEV-15</span>
-                  <span data-deck-field="code">UIDEV/14</span>
-                </figcaption>
-              </figure>
+              <figure class="qr" data-qr="next"></figure>
             </div>
           </div>
         </section>
 
-        <!-- 02 / SECTION 01 -->
-        <section class="slide slide-section" data-type="section">
-          <div class="slide-body">
-            <div class="section-layout">
-              <div class="section-number" data-auto="section-number" aria-hidden="true">01</div>
-              <div class="section-copy">
-                <h1>ОСНОВЫ</h1>
-                <p class="lead">API, JSON и инструменты, с которых начинается работа с сетью.</p>
+        <!-- 02 / API THEME -->
+        <section>
+          <section class="slide layout-theme">
+            <div class="slide-body">
+              <div class="theme-layout">
+                <div class="theme-number" aria-hidden="true"></div>
+                <div class="theme-copy">
+                  <h1>API</h1>
+                  <p class="lead">Правила и протоколы, по которым программы общаются.</p>
+                </div>
               </div>
             </div>
-            <div class="section-meta" aria-hidden="true">
-              <span data-deck-field="code">UIDEV / 14</span><br />
-              <span data-deck-field="date">2026-04-12</span> /
-              <span data-deck-field="revision">REV 2.0</span>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 03 / API -->
-        <section
-          class="slide slide-api"
-          data-type="api"
-          data-command="fetch /api --json"
-          data-tags="JSON, HTTP, 200"
-        >
-          <div class="slide-body">
-            <p class="prompt">
-              <span class="prompt-mark" aria-hidden="true">$</span>
-              <span data-auto="command"></span>
-            </p>
+          <section class="slide layout-split">
+            <div class="slide-body">
+              <p class="prompt">
+                <span class="prompt-mark" aria-hidden="true">$</span> fetch /api --json
+              </p>
+              <header class="slide-head">
+                <h1>API</h1>
+                <p class="subtitle">Application Programming Interface</p>
+                <span class="stamp">API / JSON</span>
+              </header>
 
-            <header class="slide-head">
-              <h1>API</h1>
-              <p class="subtitle">Application Programming Interface</p>
-              <span class="stamp" data-auto="stamp"></span>
-            </header>
-
-            <div class="api-layout">
-              <div class="terminal">
-                <div class="terminal-head">
-                  <span>JSON / RESPONSE</span>
-                  <span class="terminal-status">200 OK</span>
-                </div>
-                <pre><code class="language-json" data-trim data-noescape>{
+              <div class="split split-7-5">
+                <div class="split-main">
+                  <div class="terminal">
+                    <div class="terminal-head">
+                      <span>JSON / RESPONSE</span>
+                      <span class="terminal-status">200 OK</span>
+                    </div>
+                    <pre><code class="language-json" data-trim data-noescape>{
   "id": 1,
   "title": "Заголовок поста",
   "body": "Текст поста",
   "userId": 1
 }</code></pre>
-                <div class="terminal-foot">
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                  JSON / APPLICATION
-                </div>
-              </div>
-
-              <div class="api-side">
-                <p class="definition">
-                  это набор правил и протоколов, которые позволяют различным программам общаться
-                  друг с другом
-                </p>
-
-                <div class="callout">
-                  <b>Web API</b> — это API, доступный через интернет по протоколу HTTP
+                    <div class="terminal-foot">
+                      <span class="terminal-cursor" aria-hidden="true"></span>
+                      JSON / APPLICATION
+                    </div>
+                  </div>
                 </div>
 
-                <p class="note">Обмен данными происходит при помощи JSON формата</p>
+                <div class="split-aside">
+                  <p class="definition">
+                    это набор правил и протоколов, которые позволяют различным программам общаться
+                    друг с другом
+                  </p>
+                  <div class="callout">
+                    <b>Web API</b> — это API, доступный через интернет по протоколу HTTP
+                  </div>
+                  <p class="note">Обмен данными происходит при помощи JSON формата</p>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 04 / JSON -->
-        <section class="slide slide-content" data-type="content" data-tags="OBJECT, ARRAY, STRING">
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>JSON</h1>
-              <p class="subtitle">JavaScript Object Notation</p>
-            </header>
+          <section class="slide layout-split">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>JSON</h1>
+                <p class="subtitle">JavaScript Object Notation</p>
+              </header>
 
-            <div class="api-layout">
-              <div class="terminal">
-                <div class="terminal-head">
-                  <span>JSON / STRUCTURE</span>
-                  <span class="terminal-status">TEXT</span>
-                </div>
-                <pre><code class="language-json" data-trim data-noescape>{
+              <div class="split split-7-5">
+                <div class="split-main">
+                  <div class="terminal">
+                    <div class="terminal-head">
+                      <span>JSON / STRUCTURE</span>
+                      <span class="terminal-status">TEXT</span>
+                    </div>
+                    <pre><code class="language-json" data-trim data-noescape>{
   "student": {
     "name": "Иван Петров",
     "age": 15,
@@ -160,240 +137,285 @@
     "skills": ["HTML", "CSS", "JavaScript"]
   }
 }</code></pre>
-                <div class="terminal-foot">
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                  APPLICATION / JSON
-                </div>
-              </div>
-
-              <div class="api-side">
-                <p class="definition">
-                  текстовый формат представления и обмена структурированными данными
-                </p>
-
-                <div class="callout">
-                  Основан на парах <b>«ключ — значение»</b> и поддерживается практически во всех
-                  языках.
+                    <div class="terminal-foot">
+                      <span class="terminal-cursor" aria-hidden="true"></span>
+                      APPLICATION / JSON
+                    </div>
+                  </div>
                 </div>
 
-                <p class="note">
-                  JSON универсален: один формат для браузера, сервера и мобильного клиента.
-                </p>
+                <div class="split-aside">
+                  <p class="definition">
+                    текстовый формат представления и обмена структурированными данными
+                  </p>
+                  <div class="callout">
+                    Основан на парах <b>«ключ — значение»</b> и поддерживается практически во всех
+                    языках.
+                  </div>
+                  <p class="note">
+                    JSON универсален: один формат для браузера, сервера и мобильного клиента.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 05 / HTTP CLIENT -->
-        <section class="slide slide-content" data-type="content">
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>HTTP КЛИЕНТ</h1>
-              <p class="subtitle">Инструменты для запросов</p>
-            </header>
+          <section class="slide layout-split">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>JSON / КОНТАКТЫ</h1>
+                <p class="subtitle">Вложенные объекты</p>
+              </header>
 
-            <p class="lead">
-              Программа, которая отправляет HTTP-запросы к серверу и получает ответы.
-            </p>
+              <div class="split split-7-5">
+                <div class="split-main">
+                  <div class="terminal">
+                    <div class="terminal-head">
+                      <span>JSON / NESTED</span>
+                      <span class="terminal-status">OBJECT</span>
+                    </div>
+                    <pre><code class="language-json" data-trim data-noescape>{
+  "contacts": {
+    "email": "ivan@example.com",
+    "phone": "+7-900-123-45-67"
+  }
+}</code></pre>
+                    <div class="terminal-foot">
+                      <span class="terminal-cursor" aria-hidden="true"></span>
+                      NESTED / OBJECT
+                    </div>
+                  </div>
+                </div>
 
-            <div class="rows content-rows">
-              <div class="row">
-                <span class="row-key">BRUNO</span>
-                <span class="row-value"
-                  ><strong>Bruno</strong> — локальный клиент с коллекциями в Git.</span
-                >
-              </div>
-              <div class="row">
-                <span class="row-key">POSTMAN</span>
-                <span class="row-value"
-                  ><strong>Postman</strong> — коллекции, окружения и тесты.</span
-                >
-              </div>
-              <div class="row">
-                <span class="row-key">INSOMNIA</span>
-                <span class="row-value"
-                  ><strong>Insomnia</strong> — лёгкий клиент для REST и GraphQL.</span
-                >
-              </div>
-              <div class="row">
-                <span class="row-key">CURL</span>
-                <span class="row-value"
-                  ><strong>curl</strong> — запрос одной командой в терминале.</span
-                >
+                <div class="split-aside">
+                  <p class="definition">
+                    Объект может содержать другой объект — так строятся вложенные структуры.
+                  </p>
+                  <div class="callout">Вложенность помогает группировать связанные поля.</div>
+                  <p class="note">Читайте вложенные значения по цепочке ключей.</p>
+                </div>
               </div>
             </div>
+          </section>
 
-            <p class="note" style="margin-top: 32px">
-              Встроенный клиент браузера тоже подходит, но не показывает все заголовки.
-            </p>
-          </div>
-        </section>
+          <section class="slide layout-stack">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>HTTP КЛИЕНТ</h1>
+                <p class="subtitle">Инструменты для запросов</p>
+              </header>
 
-        <!-- 06 / FETCH -->
-        <section class="slide slide-content" data-type="content" data-tags="PROMISE, ASYNC, HTTP">
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>FETCH</h1>
-              <p class="subtitle">Современный способ HTTP-запросов в JavaScript</p>
-            </header>
-
-            <div class="api-layout">
-              <div class="terminal">
-                <div class="terminal-head">
-                  <span>FETCH / REQUEST</span>
-                  <span class="terminal-status">PROMISE</span>
-                </div>
-                <pre><code class="language-js" data-trim data-noescape>const response = await fetch(url)
-const data = await response.json()</code></pre>
-                <div class="terminal-foot">
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                  ASYNC / AWAIT
-                </div>
-              </div>
-
-              <div class="api-side">
-                <p class="definition">современный способ выполнения HTTP-запросов в JavaScript</p>
-
-                <div class="callout">
-                  <b>fetch()</b> возвращает Promise и не блокирует основной поток.
-                </div>
-
-                <p class="note">Ответ нужно явно прочитать одним из методов Response.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 07 / SECTION 02 -->
-        <section class="slide slide-section" data-type="section">
-          <div class="slide-body">
-            <div class="section-layout">
-              <div class="section-number" data-auto="section-number" aria-hidden="true">02</div>
-              <div class="section-copy">
-                <h1>АСИНХРОННОСТЬ</h1>
-                <p class="lead">Promise, async/await и порядок выполнения операций.</p>
-              </div>
-            </div>
-            <div class="section-meta" aria-hidden="true">
-              <span data-deck-field="code">UIDEV / 14</span><br />
-              <span data-deck-field="date">2026-04-12</span> /
-              <span data-deck-field="revision">REV 2.0</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- 08 / ASYNC -->
-        <section
-          class="slide slide-content"
-          data-type="content"
-          data-tags="EVENT LOOP, CALLBACK, TIMER"
-        >
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>АСИНХРОННОСТЬ</h1>
-              <p class="subtitle">Не блокируем основной поток</p>
-            </header>
-
-            <div class="api-layout">
-              <div class="terminal">
-                <div class="terminal-head">
-                  <span>EVENT LOOP</span>
-                  <span class="terminal-status">ASYNC</span>
-                </div>
-                <pre><code class="language-js" data-trim data-noescape>setTimeout(() => console.log("Я второй"), 60000)
-console.log("Я первый")</code></pre>
-                <div class="terminal-foot">
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                  NON-BLOCKING
-                </div>
-              </div>
-
-              <div class="api-side">
-                <p class="definition">
-                  возможность выполнять операции, не блокируя основной поток программы
-                </p>
-
-                <div class="callout">
-                  JavaScript однопоточный: долгие задачи блокировали бы весь остальной код.
-                </div>
-
-                <p class="note">Таймер завершится позже, но console.log выполнится сразу.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 09 / PROMISE -->
-        <section
-          class="slide slide-promise"
-          data-type="promise"
-          data-tags="PENDING, FULFILLED, REJECTED"
-        >
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>PROMISE</h1>
-              <p class="concept-intro">
-                объект в JavaScript, который представляет результат асинхронной операции
+              <p class="lead">
+                Программа, которая отправляет HTTP-запросы к серверу и получает ответы.
               </p>
-            </header>
 
-            <div class="two-col">
-              <div>
-                <p class="col-title">СОСТОЯНИЯ</p>
-                <div class="item-list">
-                  <div class="item">
-                    <div class="item-term">pending</div>
-                    <div class="item-desc">операция ещё выполняется</div>
-                  </div>
-                  <div class="item">
-                    <div class="item-term">fulfilled</div>
-                    <div class="item-desc">операция завершилась успешно, есть результат</div>
-                  </div>
-                  <div class="item">
-                    <div class="item-term">rejected</div>
-                    <div class="item-desc">операция завершилась с ошибкой</div>
-                  </div>
+              <div class="rows" style="margin-top: 28px">
+                <div class="row">
+                  <span class="row-key">БРАУЗЕР</span>
+                  <span class="row-value">Встроенный клиент и DevTools.</span>
+                </div>
+                <div class="row">
+                  <span class="row-key">POSTMAN</span>
+                  <span class="row-value">Коллекции, окружения и тесты.</span>
+                </div>
+                <div class="row">
+                  <span class="row-key">BRUNO</span>
+                  <span class="row-value">Локальный клиент с коллекциями в Git.</span>
+                </div>
+                <div class="row">
+                  <span class="row-key">INSOMNIA</span>
+                  <span class="row-value">Лёгкий клиент для REST и GraphQL.</span>
+                </div>
+                <div class="row">
+                  <span class="row-key">CURL</span>
+                  <span class="row-value">Запрос одной командой в терминале.</span>
                 </div>
               </div>
+            </div>
+          </section>
 
-              <div class="two-col-divider" aria-hidden="true"></div>
+          <section class="slide layout-split">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>FETCH</h1>
+                <p class="subtitle">Современный способ HTTP-запросов в JavaScript</p>
+              </header>
 
-              <div>
-                <p class="col-title">ОСНОВНЫЕ МЕТОДЫ</p>
-                <div class="item-list">
-                  <div class="item">
-                    <div class="item-term">.then(result =&gt; { ... })</div>
-                    <div class="item-desc">выполняется при успешном завершении</div>
+              <div class="split split-7-5">
+                <div class="split-main">
+                  <div class="terminal">
+                    <div class="terminal-head">
+                      <span>FETCH / REQUEST</span>
+                      <span class="terminal-status">PROMISE</span>
+                    </div>
+                    <pre><code class="language-js" data-trim data-noescape>const response = await fetch(url)
+const data = await response.json()</code></pre>
+                    <div class="terminal-foot">
+                      <span class="terminal-cursor" aria-hidden="true"></span>
+                      ASYNC / AWAIT
+                    </div>
                   </div>
-                  <div class="item">
-                    <div class="item-term">.catch(error =&gt; { ... })</div>
-                    <div class="item-desc">выполняется при ошибке</div>
+                </div>
+
+                <div class="split-aside">
+                  <p class="definition">современный способ выполнения HTTP-запросов в JavaScript</p>
+                  <div class="callout">
+                    <b>fetch()</b> возвращает Promise и не блокирует основной поток.
                   </div>
-                  <div class="item">
-                    <div class="item-term">.finally(() =&gt; { ... })</div>
-                    <div class="item-desc">выполняется в любом случае</div>
+                  <p class="note">Ответ нужно явно прочитать одним из методов Response.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- 03 / ASYNC THEME -->
+        <section>
+          <section class="slide layout-theme">
+            <div class="slide-body">
+              <div class="theme-layout">
+                <div class="theme-number" aria-hidden="true"></div>
+                <div class="theme-copy">
+                  <h1>ASYNC</h1>
+                  <p class="lead">Операции, которые не блокируют основной поток.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide layout-split">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>АСИНХРОННОСТЬ</h1>
+                <p class="subtitle">Не блокируем основной поток</p>
+              </header>
+
+              <div class="split split-7-5">
+                <div class="split-main">
+                  <div class="terminal">
+                    <div class="terminal-head">
+                      <span>EVENT LOOP</span>
+                      <span class="terminal-status">ASYNC</span>
+                    </div>
+                    <pre><code class="language-js" data-trim data-noescape>setTimeout(() =&gt; console.log("Я второй"), 60000)
+console.log("Я первый")</code></pre>
+                    <div class="terminal-foot">
+                      <span class="terminal-cursor" aria-hidden="true"></span>
+                      NON-BLOCKING
+                    </div>
+                  </div>
+                </div>
+
+                <div class="split-aside">
+                  <p class="definition">
+                    возможность выполнять операции, не блокируя основной поток программы
+                  </p>
+                  <div class="callout">
+                    JavaScript однопоточный: долгие задачи блокировали бы весь остальной код.
+                  </div>
+                  <p class="note">Таймер завершится позже, но console.log выполнится сразу.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide layout-columns">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>PROMISE</h1>
+                <p class="concept-intro">
+                  объект в JavaScript, который представляет результат асинхронной операции
+                </p>
+              </header>
+
+              <div class="two-col">
+                <div>
+                  <p class="col-title">СОСТОЯНИЯ</p>
+                  <div class="item-list">
+                    <div class="item">
+                      <div class="item-term">pending</div>
+                      <div class="item-desc">операция ещё выполняется</div>
+                    </div>
+                    <div class="item">
+                      <div class="item-term">fulfilled</div>
+                      <div class="item-desc">операция завершилась успешно, есть результат</div>
+                    </div>
+                    <div class="item">
+                      <div class="item-term">rejected</div>
+                      <div class="item-desc">операция завершилась с ошибкой</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="two-col-divider" aria-hidden="true"></div>
+
+                <div>
+                  <p class="col-title">ОСНОВНЫЕ МЕТОДЫ</p>
+                  <div class="item-list">
+                    <div class="item">
+                      <div class="item-term">.then(result =&gt; { ... })</div>
+                      <div class="item-desc">выполняется при успешном завершении</div>
+                    </div>
+                    <div class="item">
+                      <div class="item-term">.catch(error =&gt; { ... })</div>
+                      <div class="item-desc">выполняется при ошибке</div>
+                    </div>
+                    <div class="item">
+                      <div class="item-term">.finally(() =&gt; { ... })</div>
+                      <div class="item-desc">выполняется в любом случае</div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 10 / PROMISE CHAIN -->
-        <section class="slide slide-content" data-type="content" data-tags="THEN, CATCH, FINALLY">
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>ЦЕПОЧКА PROMISE</h1>
-              <p class="subtitle">Каждый метод возвращает новый Promise</p>
-            </header>
+          <section class="slide layout-code">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>PROMISE / СОЗДАНИЕ</h1>
+                <p class="subtitle">Конструктор и состояния</p>
+              </header>
 
-            <div class="code-focus">
-              <div class="terminal">
-                <div class="terminal-head">
-                  <span>PROMISE / CHAIN</span>
-                  <span class="terminal-status">ASYNC</span>
+              <div class="code-focus">
+                <div class="terminal">
+                  <div class="terminal-head">
+                    <span>PROMISE / CREATE</span>
+                    <span class="terminal-status">ASYNC</span>
+                  </div>
+                  <pre><code class="language-js" data-trim data-noescape>const fetchData = new Promise((resolve, reject) =&gt; {
+  setTimeout(() =&gt; {
+    const success = true
+    if (success) {
+      resolve("Данные получены!")
+    } else {
+      reject("Ошибка")
+    }
+  }, 2000)
+})</code></pre>
+                  <div class="terminal-foot">
+                    <span class="terminal-cursor" aria-hidden="true"></span>
+                    RESOLVE / REJECT
+                  </div>
                 </div>
-                <pre><code class="language-js" data-trim data-noescape>fetchData
+              </div>
+            </div>
+          </section>
+
+          <section class="slide layout-code">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>PROMISE / ЦЕПОЧКА</h1>
+                <p class="subtitle">Каждый метод возвращает новый Promise</p>
+              </header>
+
+              <div class="code-focus">
+                <div class="terminal">
+                  <div class="terminal-head">
+                    <span>PROMISE / CHAIN</span>
+                    <span class="terminal-status">ASYNC</span>
+                  </div>
+                  <pre><code class="language-js" data-trim data-noescape>fetchData
   .then(result =&gt; {
     console.log(result)
   })
@@ -403,193 +425,180 @@ console.log("Я первый")</code></pre>
   .finally(() =&gt; {
     console.log("Операция завершена")
   })</code></pre>
-                <div class="terminal-foot">
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                  THEN / CATCH / FINALLY
+                  <div class="terminal-foot">
+                    <span class="terminal-cursor" aria-hidden="true"></span>
+                    THEN / CATCH / FINALLY
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 11 / ASYNC FUNCTIONS -->
-        <section class="slide slide-content" data-type="content" data-tags="AWAIT, ASYNC, PROMISE">
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>ASYNC / AWAIT</h1>
-              <p class="subtitle">Асинхронная функция всегда возвращает Promise</p>
-            </header>
+          <section class="slide layout-code">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>ASYNC / AWAIT</h1>
+                <p class="subtitle">Асинхронная функция всегда возвращает Promise</p>
+              </header>
 
-            <div class="code-focus">
-              <div class="terminal">
-                <div class="terminal-head">
-                  <span>ASYNC / FUNCTION</span>
-                  <span class="terminal-status">AWAIT</span>
-                </div>
-                <pre><code class="language-js" data-trim data-noescape>function fetchData() {
+              <div class="code-focus">
+                <div class="terminal">
+                  <div class="terminal-head">
+                    <span>ASYNC / FUNCTION</span>
+                    <span class="terminal-status">AWAIT</span>
+                  </div>
+                  <pre><code class="language-js" data-trim data-noescape>function fetchData() {
   return new Promise(resolve =&gt; {
     setTimeout(() =&gt; resolve("Данные получены!"), 2000)
   })
 }
 
 async function main() {
-  console.log("Первый")
   const result = await fetchData()
   console.log(result, "Второй")
 }</code></pre>
-                <div class="terminal-foot">
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                  ASYNC / MAIN
+                  <div class="terminal-foot">
+                    <span class="terminal-cursor" aria-hidden="true"></span>
+                    ASYNC / MAIN
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 12 / THEN VS AWAIT -->
-        <section class="slide slide-errors" data-type="errors" data-tags="THEN, AWAIT, READABILITY">
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>ДВА ПОДХОДА</h1>
-              <p class="subtitle">Один и тот же запрос, разная читаемость</p>
-            </header>
+          <section class="slide layout-compare">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>THEN VS AWAIT</h1>
+                <p class="subtitle">Один и тот же запрос, разная читаемость</p>
+              </header>
 
-            <div class="compare-grid">
-              <div class="code-panel is-bad">
-                <div class="panel-label"><span>THEN</span><span>CHAIN</span></div>
-                <pre><code class="language-js" data-trim data-noescape>function getData() {
+              <div class="compare-grid">
+                <div class="code-panel is-bad">
+                  <div class="panel-label"><span>THEN</span><span>CHAIN</span></div>
+                  <pre><code class="language-js" data-trim data-noescape>function getData() {
   return fetch(url)
     .then(response =&gt; response.json())
     .then(data =&gt; {
       console.log(data)
     })
 }</code></pre>
-                <div class="code-note">Вложенность растёт вместе с логикой.</div>
-              </div>
+                  <div class="code-note">Вложенность растёт вместе с логикой.</div>
+                </div>
 
-              <div class="code-panel is-good">
-                <div class="panel-label"><span>ASYNC / AWAIT</span><span>LINEAR</span></div>
-                <pre><code class="language-js" data-trim data-noescape>async function getData() {
+                <div class="code-panel is-good">
+                  <div class="panel-label"><span>ASYNC / AWAIT</span><span>LINEAR</span></div>
+                  <pre><code class="language-js" data-trim data-noescape>async function getData() {
   const response = await fetch(url)
   const data = await response.json()
   console.log(data)
 }</code></pre>
-                <div class="code-note">Код читается сверху вниз.</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 13 / RESPONSE -->
-        <section class="slide slide-content" data-type="content" data-tags="JSON, TEXT, BLOB">
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>RESPONSE</h1>
-              <p class="subtitle">Что возвращает fetch</p>
-            </header>
-
-            <p class="lead">
-              Когда мы делаем запрос через fetch, он возвращает объект Response. У этого объекта
-              есть методы для чтения тела ответа.
-            </p>
-
-            <div class="rows content-rows">
-              <div class="row">
-                <span class="row-key">.json()</span>
-                <span class="row-value"
-                  >читает тело и преобразует его в JavaScript-объект или массив</span
-                >
-              </div>
-              <div class="row">
-                <span class="row-key">.text()</span>
-                <span class="row-value">читает тело как строку: HTML, XML или обычный текст</span>
-              </div>
-              <div class="row">
-                <span class="row-key">.blob()</span>
-                <span class="row-value"
-                  >возвращает Blob для файлов, изображений, видео и аудио</span
-                >
-              </div>
-            </div>
-
-            <p class="note" style="margin-top: 28px">
-              Тело ответа можно прочитать только один раз.
-            </p>
-          </div>
-        </section>
-
-        <!-- 14 / SECTION 03 -->
-        <section class="slide slide-section" data-type="section">
-          <div class="slide-body">
-            <div class="section-layout">
-              <div class="section-number" data-auto="section-number" aria-hidden="true">03</div>
-              <div class="section-copy">
-                <h1>ОШИБКИ</h1>
-                <p class="lead">Сеть, HTTP-статусы и конструкции try/catch/finally.</p>
-              </div>
-            </div>
-            <div class="section-meta" aria-hidden="true">
-              <span data-deck-field="code">UIDEV / 14</span><br />
-              <span data-deck-field="date">2026-04-12</span> /
-              <span data-deck-field="revision">REV 2.0</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- 15 / ERROR HANDLING -->
-        <section
-          class="slide slide-content"
-          data-type="content"
-          data-tags="HTTP, NETWORK, RESPONSE.OK"
-        >
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>ОБРАБОТКА ОШИБОК</h1>
-              <p class="subtitle">fetch не бросает исключение при 404 или 500</p>
-            </header>
-
-            <p class="lead">
-              Даже если сервер вернул код ошибки HTTP, fetch не бросает исключение автоматически.
-            </p>
-
-            <div class="rows content-rows">
-              <div class="row">
-                <span class="row-key">СЕТЕВЫЕ</span>
-                <span class="row-value"
-                  >запрос не дошёл до сервера: нет интернета, DNS или обрыв соединения</span
-                >
-              </div>
-              <div class="row">
-                <span class="row-key">HTTP</span>
-                <span class="row-value">сервер ответил, но с кодом ошибки: 404, 500 и другие</span>
-              </div>
-            </div>
-
-            <div class="callout" style="margin-top: 32px">
-              Проверяйте <b>response.ok</b> до чтения тела ответа.
-            </div>
-          </div>
-        </section>
-
-        <!-- 16 / PROMISE ERRORS -->
-        <section
-          class="slide slide-content"
-          data-type="content"
-          data-tags="CATCH, FINALLY, RESPONSE.OK"
-        >
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>ОШИБКИ / PROMISE</h1>
-              <p class="subtitle">Проверка response.ok внутри цепочки</p>
-            </header>
-
-            <div class="code-focus">
-              <div class="terminal">
-                <div class="terminal-head">
-                  <span>PROMISE / ERRORS</span>
-                  <span class="terminal-status">CATCH</span>
+                  <div class="code-note">Код читается сверху вниз.</div>
                 </div>
-                <pre><code class="language-js" data-trim data-noescape>fetch(url)
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- 04 / RESPONSE THEME -->
+        <section>
+          <section class="slide layout-theme">
+            <div class="slide-body">
+              <div class="theme-layout">
+                <div class="theme-number" aria-hidden="true"></div>
+                <div class="theme-copy">
+                  <h1>RESPONSE</h1>
+                  <p class="lead">Что возвращает fetch и как обрабатывать ошибки.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide layout-stack">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>RESPONSE</h1>
+                <p class="subtitle">Что возвращает fetch</p>
+              </header>
+
+              <p class="lead">
+                Когда мы делаем запрос через fetch, он возвращает объект Response. У этого объекта
+                есть методы для чтения тела ответа.
+              </p>
+
+              <div class="rows" style="margin-top: 28px">
+                <div class="row">
+                  <span class="row-key">.json()</span>
+                  <span class="row-value">
+                    читает тело и преобразует его в JavaScript-объект или массив
+                  </span>
+                </div>
+                <div class="row">
+                  <span class="row-key">.text()</span>
+                  <span class="row-value">
+                    читает тело как строку: HTML, XML или обычный текст
+                  </span>
+                </div>
+                <div class="row">
+                  <span class="row-key">.blob()</span>
+                  <span class="row-value">
+                    возвращает Blob для файлов, изображений, видео и аудио
+                  </span>
+                </div>
+              </div>
+
+              <p class="note" style="margin-top: 28px">
+                Тело ответа можно прочитать только один раз.
+              </p>
+            </div>
+          </section>
+
+          <section class="slide layout-stack">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>ОШИБКИ</h1>
+                <p class="subtitle">fetch не бросает исключение при 404 или 500</p>
+              </header>
+
+              <p class="lead">
+                Даже если сервер вернул код ошибки HTTP, fetch не бросает исключение автоматически.
+              </p>
+
+              <div class="rows" style="margin-top: 28px">
+                <div class="row">
+                  <span class="row-key">СЕТЕВЫЕ</span>
+                  <span class="row-value">
+                    запрос не дошёл до сервера: нет интернета, DNS или обрыв соединения
+                  </span>
+                </div>
+                <div class="row">
+                  <span class="row-key">HTTP</span>
+                  <span class="row-value">
+                    сервер ответил, но с кодом ошибки: 404, 500 и другие
+                  </span>
+                </div>
+              </div>
+
+              <div class="callout" style="margin-top: 32px">
+                Проверяйте <b>response.ok</b> до чтения тела ответа.
+              </div>
+            </div>
+          </section>
+
+          <section class="slide layout-code">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>ОШИБКИ / PROMISE</h1>
+                <p class="subtitle">Проверка response.ok внутри цепочки</p>
+              </header>
+
+              <div class="code-focus">
+                <div class="terminal">
+                  <div class="terminal-head">
+                    <span>PROMISE / ERRORS</span>
+                    <span class="terminal-status">CATCH</span>
+                  </div>
+                  <pre><code class="language-js" data-trim data-noescape>fetch(url)
   .then(response =&gt; {
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`)
@@ -599,30 +608,29 @@ async function main() {
   .then(data =&gt; console.log(data))
   .catch(error =&gt; console.error(error))
   .finally(() =&gt; console.log("Готово"))</code></pre>
-                <div class="terminal-foot">
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                  CATCH / FINALLY
+                  <div class="terminal-foot">
+                    <span class="terminal-cursor" aria-hidden="true"></span>
+                    CATCH / FINALLY
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 17 / TRY CATCH FINALLY -->
-        <section class="slide slide-content" data-type="content" data-tags="TRY, CATCH, FINALLY">
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>TRY / CATCH / FINALLY</h1>
-              <p class="subtitle">Один линейный сценарий для async-функции</p>
-            </header>
+          <section class="slide layout-code">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>TRY / CATCH / FINALLY</h1>
+                <p class="subtitle">Один линейный сценарий для async-функции</p>
+              </header>
 
-            <div class="code-focus">
-              <div class="terminal">
-                <div class="terminal-head">
-                  <span>ASYNC / ERRORS</span>
-                  <span class="terminal-status">TRY</span>
-                </div>
-                <pre><code class="language-js" data-trim data-noescape>async function fetchData() {
+              <div class="code-focus">
+                <div class="terminal">
+                  <div class="terminal-head">
+                    <span>ASYNC / ERRORS</span>
+                    <span class="terminal-status">TRY</span>
+                  </div>
+                  <pre><code class="language-js" data-trim data-noescape>async function fetchData() {
   try {
     const response = await fetch(url)
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
@@ -633,88 +641,96 @@ async function main() {
     console.log("Запрос завершён")
   }
 }</code></pre>
-                <div class="terminal-foot">
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                  FINALLY / ALWAYS
+                  <div class="terminal-foot">
+                    <span class="terminal-cursor" aria-hidden="true"></span>
+                    FINALLY / ALWAYS
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </section>
+
+          <section class="slide layout-code">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>СХЕМА</h1>
+                <p class="subtitle">try / catch / finally</p>
+              </header>
+
+              <div class="code-focus">
+                <div class="terminal">
+                  <div class="terminal-head">
+                    <span>ERROR / PATTERN</span>
+                    <span class="terminal-status">SCHEMA</span>
+                  </div>
+                  <pre><code class="language-js" data-trim data-noescape>try {
+  // Код, который может вызвать ошибку
+} catch (error) {
+  // Код, который выполняется при ошибке
+} finally {
+  // Код, который выполнится в любом случае
+}</code></pre>
+                  <div class="terminal-foot">
+                    <span class="terminal-cursor" aria-hidden="true"></span>
+                    TRY / CATCH / FINALLY
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
         </section>
 
-        <!-- 18 / SECTION 04 -->
-        <section class="slide slide-section" data-type="section">
-          <div class="slide-body">
-            <div class="section-layout">
-              <div class="section-number" data-auto="section-number" aria-hidden="true">04</div>
-              <div class="section-copy">
-                <h1>ДАННЫЕ</h1>
-                <p class="lead">Рендер, состояния загрузки и обратная связь для пользователя.</p>
+        <!-- 05 / DATA THEME -->
+        <section>
+          <section class="slide layout-theme">
+            <div class="slide-body">
+              <div class="theme-layout">
+                <div class="theme-number" aria-hidden="true"></div>
+                <div class="theme-copy">
+                  <h1>ДАННЫЕ</h1>
+                  <p class="lead">Рендер, состояния загрузки и скелеты.</p>
+                </div>
               </div>
             </div>
-            <div class="section-meta" aria-hidden="true">
-              <span data-deck-field="code">UIDEV / 14</span><br />
-              <span data-deck-field="date">2026-04-12</span> /
-              <span data-deck-field="revision">REV 2.0</span>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 19 / RENDER DATA -->
-        <section class="slide slide-states" data-type="states" data-tags="FETCH, DOM, RENDER">
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>РЕНДЕР ДАННЫХ</h1>
-              <p class="subtitle">Три шага от ответа до интерфейса</p>
-            </header>
+          <section class="slide layout-split">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>РЕНДЕР ДАННЫХ</h1>
+                <p class="subtitle">Три шага от ответа до интерфейса</p>
+              </header>
 
-            <div class="state-grid">
-              <div class="state-card is-loading">
-                <div class="state-label">
-                  <span>01 / FETCH</span><span class="state-glyph">→</span>
+              <div class="split split-5-7">
+                <div class="split-aside">
+                  <div class="rows" style="margin-top: 0">
+                    <div class="row">
+                      <span class="row-key">01</span>
+                      <span class="row-value"
+                        ><strong>FETCH</strong> — получаем JSON и читаем тело ответа.</span
+                      >
+                    </div>
+                    <div class="row">
+                      <span class="row-key">02</span>
+                      <span class="row-value"><strong>BUILD</strong> — создаём DOM-элементы.</span>
+                    </div>
+                    <div class="row">
+                      <span class="row-key">03</span>
+                      <span class="row-value"
+                        ><strong>PAINT</strong> — наполняем данными и вставляем.</span
+                      >
+                    </div>
+                  </div>
+                  <p class="note">Не вставляйте непроверенный HTML через innerHTML.</p>
                 </div>
-                <h3>Получаем JSON</h3>
-                <p>Читаем тело ответа методом <code>.json()</code>.</p>
-              </div>
 
-              <div class="state-card">
-                <div class="state-label">
-                  <span>02 / BUILD</span><span class="state-glyph">+</span>
-                </div>
-                <h3>Создаём элементы</h3>
-                <p>Строим DOM через <code>createElement()</code>.</p>
-              </div>
-
-              <div class="state-card">
-                <div class="state-label">
-                  <span>03 / PAINT</span><span class="state-glyph">✓</span>
-                </div>
-                <h3>Наполняем данными</h3>
-                <p>Вставляем узлы через <code>append()</code>.</p>
-              </div>
-            </div>
-
-            <p class="note" style="margin-top: 28px">
-              Не вставляйте непроверенный HTML через innerHTML.
-            </p>
-          </div>
-        </section>
-
-        <!-- 20 / RENDER CODE -->
-        <section class="slide slide-content" data-type="content" data-tags="DOM, USERS, RENDER">
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>РЕНДЕР / КОД</h1>
-              <p class="subtitle">Собираем список пользователей</p>
-            </header>
-
-            <div class="code-focus">
-              <div class="terminal">
-                <div class="terminal-head">
-                  <span>DOM / RENDER</span>
-                  <span class="terminal-status">USERS</span>
-                </div>
-                <pre><code class="language-js" data-trim data-noescape>const response = await fetch("/users")
+                <div class="split-main">
+                  <div class="terminal">
+                    <div class="terminal-head">
+                      <span>DOM / RENDER</span>
+                      <span class="terminal-status">USERS</span>
+                    </div>
+                    <pre><code class="language-js" data-trim data-noescape>const response = await fetch("/users")
 const users = await response.json()
 
 const list = document.querySelector("#user-list")
@@ -725,64 +741,65 @@ for (const user of users) {
   item.textContent = `${user.name} (${user.email})`
   list.append(item)
 }</code></pre>
-                <div class="terminal-foot">
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                  DOM / SAFE
+                    <div class="terminal-foot">
+                      <span class="terminal-cursor" aria-hidden="true"></span>
+                      DOM / SAFE
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 21 / LOADING STATES -->
-        <section class="slide slide-states" data-type="states" data-tags="LOADING, SUCCESS, ERROR">
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>СОСТОЯНИЯ ЗАГРУЗКИ</h1>
-              <p class="subtitle">Пользователь не должен видеть пустую страницу</p>
-            </header>
+          <section class="slide layout-grid">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>СОСТОЯНИЯ</h1>
+                <p class="subtitle">Загрузка, успех, ошибка</p>
+              </header>
 
-            <div class="state-grid">
-              <div class="state-card is-loading">
-                <div class="state-label">
-                  <span>LOADING</span><span class="state-glyph">…</span>
+              <div class="state-grid">
+                <div class="state-card is-loading">
+                  <div class="state-label">
+                    <span>LOADING</span><span class="state-glyph">…</span>
+                  </div>
+                  <h3>Запрос выполняется</h3>
+                  <p>Показываем скелет или индикатор загрузки.</p>
                 </div>
-                <h3>Запрос выполняется</h3>
-                <p>Показываем скелет или индикатор загрузки.</p>
-              </div>
 
-              <div class="state-card is-success">
-                <div class="state-label">
-                  <span>SUCCESS</span><span class="state-glyph">✓</span>
+                <div class="state-card is-success">
+                  <div class="state-label">
+                    <span>SUCCESS</span><span class="state-glyph">✓</span>
+                  </div>
+                  <h3>Данные получены</h3>
+                  <p>Отображаем результат и снимаем загрузку.</p>
                 </div>
-                <h3>Данные получены</h3>
-                <p>Отображаем результат и снимаем загрузку.</p>
-              </div>
 
-              <div class="state-card is-error">
-                <div class="state-label"><span>ERROR</span><span class="state-glyph">×</span></div>
-                <h3>Ошибка</h3>
-                <p>Показываем понятное сообщение и повтор.</p>
+                <div class="state-card is-error">
+                  <div class="state-label">
+                    <span>ERROR</span><span class="state-glyph">×</span>
+                  </div>
+                  <h3>Ошибка</h3>
+                  <p>Показываем понятное сообщение и повтор.</p>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 22 / LOADER CODE -->
-        <section class="slide slide-content" data-type="content" data-tags="LOADER, FINALLY, UI">
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>ИНДИКАТОР ЗАГРУЗКИ</h1>
-              <p class="subtitle">Показываем спиннер до получения данных</p>
-            </header>
+          <section class="slide layout-code">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>ИНДИКАТОР</h1>
+                <p class="subtitle">Показываем спиннер до получения данных</p>
+              </header>
 
-            <div class="code-focus">
-              <div class="terminal">
-                <div class="terminal-head">
-                  <span>UI / LOADING</span>
-                  <span class="terminal-status">FINALLY</span>
-                </div>
-                <pre><code class="language-js" data-trim data-noescape>const loader = document.querySelector("#loader")
+              <div class="code-focus">
+                <div class="terminal">
+                  <div class="terminal-head">
+                    <span>UI / LOADING</span>
+                    <span class="terminal-status">FINALLY</span>
+                  </div>
+                  <pre><code class="language-js" data-trim data-noescape>const loader = document.querySelector("#loader")
 loader.hidden = false
 
 try {
@@ -793,27 +810,26 @@ try {
 } finally {
   loader.hidden = true
 }</code></pre>
-                <div class="terminal-foot">
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                  LOADER / ALWAYS OFF
+                  <div class="terminal-foot">
+                    <span class="terminal-cursor" aria-hidden="true"></span>
+                    LOADER / ALWAYS OFF
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 23 / SKELETON -->
-        <section class="slide slide-errors" data-type="errors" data-tags="CSS, DOM, SKELETON">
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>SKELETON</h1>
-              <p class="subtitle">Заглушки вместо спиннера</p>
-            </header>
+          <section class="slide layout-compare">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>SKELETON</h1>
+                <p class="subtitle">Заглушки вместо спиннера</p>
+              </header>
 
-            <div class="compare-grid">
-              <div class="code-panel">
-                <div class="panel-label"><span>CSS</span><span>PULSE</span></div>
-                <pre><code class="language-css" data-trim data-noescape>.skeleton {
+              <div class="compare-grid">
+                <div class="code-panel">
+                  <div class="panel-label"><span>CSS</span><span>PULSE</span></div>
+                  <pre><code class="language-css" data-trim data-noescape>.skeleton {
   height: 20px;
   background: #151b21;
   animation: pulse 1.4s infinite;
@@ -822,12 +838,12 @@ try {
 @keyframes pulse {
   50% { opacity: .4; }
 }</code></pre>
-                <div class="code-note">Мягкая пульсация без градиента.</div>
-              </div>
+                  <div class="code-note">Мягкая пульсация без градиента.</div>
+                </div>
 
-              <div class="code-panel">
-                <div class="panel-label"><span>JS</span><span>DOM</span></div>
-                <pre><code class="language-js" data-trim data-noescape>function showSkeleton(list, count = 3) {
+                <div class="code-panel">
+                  <div class="panel-label"><span>JS</span><span>DOM</span></div>
+                  <pre><code class="language-js" data-trim data-noescape>function showSkeleton(list, count = 3) {
   list.replaceChildren(
     ...Array.from({ length: count }, () =&gt;
       Object.assign(document.createElement("li"), {
@@ -836,99 +852,83 @@ try {
     )
   )
 }</code></pre>
-                <div class="code-note">Три заглушки нужного размера.</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 24 / SECTION 05 -->
-        <section class="slide slide-section" data-type="section">
-          <div class="slide-body">
-            <div class="section-layout">
-              <div class="section-number" data-auto="section-number" aria-hidden="true">05</div>
-              <div class="section-copy">
-                <h1>CORS</h1>
-                <p class="lead">Почему браузер блокирует запросы и как это исправить.</p>
-              </div>
-            </div>
-            <div class="section-meta" aria-hidden="true">
-              <span data-deck-field="code">UIDEV / 14</span><br />
-              <span data-deck-field="date">2026-04-12</span> /
-              <span data-deck-field="revision">REV 2.0</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- 25 / CORS -->
-        <section
-          class="slide slide-api"
-          data-type="api"
-          data-command="cors --trace"
-          data-tags="ORIGIN, HTTP, ACL"
-          data-stamp="CORS / ORIGIN"
-        >
-          <div class="slide-body">
-            <p class="prompt">
-              <span class="prompt-mark" aria-hidden="true">$</span>
-              <span data-auto="command"></span>
-            </p>
-
-            <header class="slide-head">
-              <h1>CORS</h1>
-              <p class="subtitle">Cross-Origin Resource Sharing</p>
-              <span class="stamp" data-auto="stamp"></span>
-            </header>
-
-            <div class="api-layout">
-              <div class="terminal">
-                <div class="terminal-head">
-                  <span>ORIGIN / CHECK</span>
-                  <span class="terminal-status">CORS</span>
+                  <div class="code-note">Три заглушки нужного размера.</div>
                 </div>
-                <pre><code class="language-text" data-trim data-noescape>https://mysite.com:443   ← ваш origin
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- 06 / CORS THEME -->
+        <section>
+          <section class="slide layout-theme">
+            <div class="slide-body">
+              <div class="theme-layout">
+                <div class="theme-number" aria-hidden="true"></div>
+                <div class="theme-copy">
+                  <h1>CORS</h1>
+                  <p class="lead">Почему браузер блокирует запросы.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide layout-split">
+            <div class="slide-body">
+              <p class="prompt">
+                <span class="prompt-mark" aria-hidden="true">$</span> cors --trace
+              </p>
+              <header class="slide-head">
+                <h1>CORS</h1>
+                <p class="subtitle">Cross-Origin Resource Sharing</p>
+                <span class="stamp">CORS / ORIGIN</span>
+              </header>
+
+              <div class="split split-7-5">
+                <div class="split-main">
+                  <div class="terminal">
+                    <div class="terminal-head">
+                      <span>ORIGIN / CHECK</span>
+                      <span class="terminal-status">CORS</span>
+                    </div>
+                    <pre><code class="language-text" data-trim data-noescape>https://mysite.com:443   ← ваш origin
 https://api.other.com    ← другой домен
 http://mysite.com        ← другой протокол
 https://mysite.com:8080  ← другой порт</code></pre>
-                <div class="terminal-foot">
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                  SAME / ORIGIN
+                    <div class="terminal-foot">
+                      <span class="terminal-cursor" aria-hidden="true"></span>
+                      SAME / ORIGIN
+                    </div>
+                  </div>
+                </div>
+
+                <div class="split-aside">
+                  <p class="definition">
+                    механизм безопасности браузера, который ограничивает запросы к другому домену,
+                    протоколу или порту
+                  </p>
+                  <div class="callout">
+                    <b>Origin</b> — это комбинация протокола, домена и порта.
+                  </div>
+                  <p class="note">Совпадение всех трёх частей делает запрос same-origin.</p>
                 </div>
               </div>
-
-              <div class="api-side">
-                <p class="definition">
-                  механизм безопасности браузера, который ограничивает запросы к другому домену,
-                  протоколу или порту
-                </p>
-
-                <div class="callout"><b>Origin</b> — это комбинация протокола, домена и порта.</div>
-
-                <p class="note">Совпадение всех трёх частей делает запрос same-origin.</p>
-              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- 26 / WHY BLOCKED -->
-        <section
-          class="slide slide-content"
-          data-type="content"
-          data-tags="SAME-ORIGIN, POLICY, SECURITY"
-        >
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>ПОЧЕМУ БРАУЗЕР БЛОКИРУЕТ?</h1>
-              <p class="subtitle">Политика одного источника</p>
-            </header>
+          <section class="slide layout-stack">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>ПОЧЕМУ БЛОКИРУЕТ?</h1>
+                <p class="subtitle">Политика одного источника (Same-Origin Policy)</p>
+              </header>
 
-            <p class="lead">
-              Браузер защищает пользователя: скрипт с одного сайта не должен тайно читать данные с
-              другого сайта.
-            </p>
+              <p class="lead">
+                Браузер защищает пользователя: скрипт с одного сайта не должен тайно читать данные с
+                другого сайта.
+              </p>
 
-            <div class="code-focus">
-              <div class="terminal">
+              <div class="terminal" style="margin-top: 28px">
                 <div class="terminal-head">
                   <span>BROWSER / ERROR</span>
                   <span class="terminal-status">CORS</span>
@@ -943,145 +943,133 @@ is present on the requested resource.</code></pre>
                   BLOCKED / BY BROWSER
                 </div>
               </div>
+
+              <p class="note" style="margin-top: 20px">
+                CORS — ограничение браузера, а не сервера. curl и Postman проходят без него.
+              </p>
             </div>
+          </section>
 
-            <p class="note" style="margin-top: 20px">
-              CORS — ограничение браузера, а не сервера. curl и Postman проходят без него.
-            </p>
-          </div>
-        </section>
+          <section class="slide layout-grid">
+            <div class="slide-body">
+              <p class="prompt">
+                <span class="prompt-mark" aria-hidden="true">$</span> cors --trace
+              </p>
+              <header class="slide-head">
+                <h1>КАК ЭТО РАБОТАЕТ</h1>
+                <span class="stamp">CORS / 03</span>
+              </header>
 
-        <!-- 27 / HOW IT WORKS -->
-        <section
-          class="slide slide-process"
-          data-type="process"
-          data-command="cors --trace"
-          data-tags="ORIGIN, HTTP, ACL"
-          data-stamp="CORS / 03"
-        >
-          <div class="slide-body">
-            <p class="prompt">
-              <span class="prompt-mark" aria-hidden="true">$</span>
-              <span data-auto="command"></span>
-            </p>
-
-            <header class="slide-head">
-              <h1>КАК ЭТО РАБОТАЕТ</h1>
-              <span class="stamp" data-auto="stamp"></span>
-            </header>
-
-            <div class="process-grid">
-              <div class="process-step">
-                <div class="process-number">01 / БРАУЗЕР</div>
-                <h3>Отправляет запрос</h3>
-                <p>с заголовком <code>Origin: https://mysite.com</code></p>
-              </div>
-
-              <div class="process-step">
-                <div class="process-number">02 / СЕРВЕР</div>
-                <h3>Отвечает</h3>
-                <p>с заголовком <code>Access-Control-Allow-Origin</code></p>
-              </div>
-
-              <div class="process-step is-ok">
-                <div class="process-number">03 / РАЗРЕШЕНО</div>
-                <h3>OK</h3>
-                <p>
-                  <code>Access-Control-Allow-Origin: https://mysite.com</code><br />
-                  Браузер пропускает ответ.
-                </p>
-              </div>
-
-              <div class="process-step is-blocked">
-                <div class="process-number">04 / ЗАБЛОКИРОВАНО</div>
-                <h3>НЕТ</h3>
-                <p>Заголовок отсутствует или содержит другой origin — браузер блокирует ответ.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 28 / PREFLIGHT -->
-        <section
-          class="slide slide-content"
-          data-type="content"
-          data-tags="OPTIONS, PREFLIGHT, HEADERS"
-        >
-          <div class="slide-body">
-            <header class="slide-head">
-              <h1>PREFLIGHT</h1>
-              <p class="subtitle">Предварительный запрос OPTIONS</p>
-            </header>
-
-            <p class="lead">
-              Перед «опасными» запросами браузер автоматически спрашивает у сервера разрешение.
-            </p>
-
-            <div class="code-focus">
-              <div class="terminal">
-                <div class="terminal-head">
-                  <span>OPTIONS / REQUEST</span>
-                  <span class="terminal-status">PREFLIGHT</span>
+              <div class="grid-2">
+                <div class="cell">
+                  <div class="cell-number">01 / БРАУЗЕР</div>
+                  <h3>Отправляет запрос</h3>
+                  <p>с заголовком <code>Origin: https://mysite.com</code></p>
                 </div>
-                <pre><code class="language-text" data-trim data-noescape>OPTIONS /api/data HTTP/1.1
+                <div class="cell">
+                  <div class="cell-number">02 / СЕРВЕР</div>
+                  <h3>Отвечает</h3>
+                  <p>с заголовком <code>Access-Control-Allow-Origin</code></p>
+                </div>
+                <div class="cell is-ok">
+                  <div class="cell-number">03 / РАЗРЕШЕНО</div>
+                  <h3>OK</h3>
+                  <p>
+                    <code>Access-Control-Allow-Origin: *</code><br />
+                    <code>Access-Control-Allow-Origin: https://mysite.com</code><br />
+                    Браузер пропускает ответ.
+                  </p>
+                </div>
+                <div class="cell is-blocked">
+                  <div class="cell-number">04 / ЗАБЛОКИРОВАНО</div>
+                  <h3>НЕТ</h3>
+                  <p>Заголовок отсутствует или содержит другой origin — браузер блокирует ответ.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide layout-split">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>PREFLIGHT</h1>
+                <p class="subtitle">Предварительный запрос OPTIONS</p>
+              </header>
+
+              <div class="split split-7-5">
+                <div class="split-main">
+                  <div class="terminal">
+                    <div class="terminal-head">
+                      <span>OPTIONS / REQUEST</span>
+                      <span class="terminal-status">PREFLIGHT</span>
+                    </div>
+                    <pre><code class="language-text" data-trim data-noescape>OPTIONS /api/data HTTP/1.1
 Origin: https://mysite.com
 Access-Control-Request-Method: POST
 Access-Control-Request-Headers: Content-Type</code></pre>
-                <div class="terminal-foot">
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                  OPTIONS / PREFLIGHT
+                    <div class="terminal-foot">
+                      <span class="terminal-cursor" aria-hidden="true"></span>
+                      OPTIONS / PREFLIGHT
+                    </div>
+                  </div>
+                </div>
+
+                <div class="split-aside">
+                  <p class="definition">
+                    Перед «опасными» запросами браузер автоматически спрашивает у сервера
+                    разрешение.
+                  </p>
+                  <div class="callout">
+                    Preflight нужен для <b>POST</b>, <b>PUT</b>, <b>DELETE</b> и нестандартных
+                    заголовков.
+                  </div>
+                  <p class="note">Простые GET-запросы его не требуют.</p>
                 </div>
               </div>
             </div>
+          </section>
 
-            <p class="note" style="margin-top: 20px">
-              Preflight нужен для POST, PUT, DELETE и нестандартных заголовков. Простые GET-запросы
-              его не требуют.
-            </p>
-          </div>
+          <section class="slide layout-stack">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>ЧТО ДЕЛАТЬ?</h1>
+                <p class="subtitle">Два рабочих пути</p>
+              </header>
+
+              <div class="rows" style="margin-top: 28px">
+                <div class="row">
+                  <span class="row-key">ПРАВИЛЬНО</span>
+                  <span class="row-value">
+                    Попросить бэкенд добавить заголовок
+                    <code>Access-Control-Allow-Origin</code>.
+                  </span>
+                </div>
+                <div class="row">
+                  <span class="row-key">DEV</span>
+                  <span class="row-value">
+                    Использовать прокси в dev-сервере:
+                    <code>server.proxy['/api'] = 'http://localhost:3000'</code>.
+                  </span>
+                </div>
+              </div>
+
+              <div class="callout" style="margin-top: 32px">
+                Не отключайте CORS расширениями браузера: это убирает защиту для всех сайтов.
+              </div>
+
+              <p class="note" style="margin-top: 28px">
+                В Vite прокси настраивается в <code>vite.config.js</code>, в webpack — через
+                <code>devServer.proxy</code>.
+              </p>
+            </div>
+          </section>
         </section>
 
-        <!-- 29 / WHAT TO DO -->
-        <section class="slide slide-content" data-type="content" data-tags="SERVER, PROXY, DEV">
+        <!-- 07 / CLOSING -->
+        <section class="slide layout-closing" data-omit-outline>
           <div class="slide-body">
-            <header class="slide-head">
-              <h1>ЧТО ДЕЛАТЬ С CORS?</h1>
-              <p class="subtitle">Два рабочих пути</p>
-            </header>
-
-            <div class="rows content-rows">
-              <div class="row">
-                <span class="row-key">ПРАВИЛЬНО</span>
-                <span class="row-value">
-                  Попросить бэкенд добавить заголовок
-                  <code>Access-Control-Allow-Origin</code>.
-                </span>
-              </div>
-              <div class="row">
-                <span class="row-key">DEV</span>
-                <span class="row-value">
-                  Использовать прокси в dev-сервере:
-                  <code>server.proxy['/api'] = 'http://localhost:3000'</code>.
-                </span>
-              </div>
-            </div>
-
-            <div class="callout" style="margin-top: 32px">
-              Не отключайте CORS расширениями браузера: это убирает защиту для всех сайтов.
-            </div>
-
-            <p class="note" style="margin-top: 28px">
-              В Vite прокси настраивается в <code>vite.config.js</code>, в webpack — через
-              <code>devServer.proxy</code>.
-            </p>
-          </div>
-        </section>
-
-        <!-- 30 / CLOSING -->
-        <section class="slide slide-closing" data-type="closing">
-          <div class="slide-body">
-            <div class="closing-layout">
-              <div class="closing-copy">
+            <div class="cover-layout">
+              <div class="cover-copy">
                 <h1>СПАСИБО</h1>
                 <p class="subtitle">Вопросы?</p>
                 <span class="accent-line" aria-hidden="true"></span>
@@ -1089,23 +1077,14 @@ Access-Control-Request-Headers: Content-Type</code></pre>
 
                 <div class="dimension" aria-hidden="true">
                   <span class="dimension-line"></span>
-                  <span class="dimension-label" data-deck-field="code">UIDEV/14</span>
+                  <span class="dimension-label"></span>
                   <span class="dimension-line"></span>
                 </div>
 
-                <span class="stamp" data-auto="stamp"></span>
+                <span class="stamp">END / UIDEV / 14</span>
               </div>
 
-              <figure class="qr-plate" data-qr-source="next">
-                <p class="qr-label">SCAN / NEXT</p>
-                <div class="qr-box">
-                  <img data-type="qrcode" alt="" />
-                </div>
-                <figcaption class="qr-caption">
-                  <span data-deck-field="next-label">UIDEV-15</span>
-                  <span data-deck-field="code">UIDEV/14</span>
-                </figcaption>
-              </figure>
+              <figure class="qr" data-qr="next"></figure>
             </div>
           </div>
         </section>

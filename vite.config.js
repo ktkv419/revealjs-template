@@ -24,7 +24,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 1600,
     rollupOptions: {
       input: {
-        template: resolve(root, 'index.html'),
+        index: resolve(root, 'index.html'),
         uidev14: resolve(root, 'uidev-14.html'),
       },
     },

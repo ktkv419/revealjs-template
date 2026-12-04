@@ -3,15 +3,11 @@
  *
  *   <script type="application/json" id="deck-config">{ ... }</script>
  *
- * Everything else (deck code, slide numbers, rails, status, QR captions) is
- * derived from that block and from the slides themselves.
+ * Everything else (deck code, tab title, theme outline, numbering, date, QR
+ * captions) is derived from that block and from the slide structure.
  */
 
 const FALLBACK_ID = 'presentation'
-
-function today() {
-  return new Date().toISOString().slice(0, 10)
-}
 
 function asObject(value) {
   return value && typeof value === 'object' && !Array.isArray(value) ? value : {}
@@ -19,6 +15,24 @@ function asObject(value) {
 
 function asString(value, fallback = '') {
   return typeof value === 'string' && value.trim() ? value.trim() : fallback
+}
+
+export function padNumber(value, length = 2) {
+  return String(value).padStart(length, '0')
+}
+
+export function currentIsoDate() {
+  const date = new Date()
+  return `${date.getFullYear()}-${padNumber(date.getMonth() + 1)}-${padNumber(date.getDate())}`
+}
+
+export function currentYear() {
+  return String(new Date().getFullYear())
+}
+
+export function currentTimestamp() {
+  const date = new Date()
+  return `${date.getFullYear()}-${padNumber(date.getMonth() + 1)}-${padNumber(date.getDate())} ${padNumber(date.getHours())}:${padNumber(date.getMinutes())}`
 }
 
 export function deriveDeckCode(id) {
@@ -45,10 +59,6 @@ export function displayDeckCode(code) {
     .trim()
 }
 
-export function padNumber(value, length = 2) {
-  return String(value).padStart(length, '0')
-}
-
 export function readDeckConfig() {
   const element = document.getElementById('deck-config')
   let raw = {}
@@ -62,7 +72,6 @@ export function readDeckConfig() {
   }
 
   const id = asString(raw.id, asString(document.documentElement.dataset.deckId, FALLBACK_ID))
-  const date = asString(raw.date, today())
   const next = asObject(raw.next)
   const nextUrl = asString(next.url, asString(raw.next, ''))
 
@@ -71,9 +80,6 @@ export function readDeckConfig() {
     code: asString(raw.code, deriveDeckCode(id)),
     title: asString(raw.title),
     lang: asString(raw.lang, document.documentElement.lang || 'ru'),
-    date,
-    year: asString(raw.year, date.slice(0, 4)),
-    revision: asString(raw.revision, '1.0'),
     next: {
       label: asString(next.label),
       url: nextUrl,
@@ -83,5 +89,6 @@ export function readDeckConfig() {
   }
 
   config.displayCode = displayDeckCode(config.code)
+  config.family = config.code.split('/')[0]
   return config
 }

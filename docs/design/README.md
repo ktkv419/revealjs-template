@@ -1,9 +1,11 @@
 # Technical Modernism — design handoff
 
 > **Implementation status:** implemented in [`index.html`](../../index.html) and
-> [`uidev-14.html`](../../uidev-14.html). The handoff below remains the visual
-> reference; see the root [`README.md`](../../README.md) for the current
-> architecture, authoring contract and commands.
+> [`uidev-14.html`](../../uidev-14.html). The shipped implementation uses generic
+> layout presets instead of the `slide-api`-style archetypes shown in this
+> handoff. The handoff remains the visual reference; see the root
+> [`README.md`](../../README.md) and [`docs/AUTHORING.md`](../AUTHORING.md) for
+> the current architecture and authoring contract.
 
 **Status:** design locked, implementation completed in this repository.  
 **Chosen direction:** **Versatile / TV-safe** — G1 texture with small G4 terminal accents.  

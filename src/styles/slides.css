@@ -1,51 +1,55 @@
 /*
- * Slide archetypes and their compositions.
+ * Informational slide layouts.
+ *
+ * These are entity-agnostic presets: cover, theme divider, split, stack,
+ * grid, table, compare, code and agenda. Transition layouts live in
+ * transitions.css.
  */
 
 .slide h1 {
   text-wrap: balance;
 }
 
+.slide-body > .kicker {
+  margin-bottom: 18px;
+}
+
 /* --------------------------------------------------------------------------
  * Shared title sizes
  * -------------------------------------------------------------------------- */
 
-.slide-cover h1,
-.slide-closing h1 {
+.layout-cover h1,
+.layout-closing h1 {
   font-size: 164px;
   font-weight: 800;
   line-height: 0.84;
   letter-spacing: -0.07em;
 }
 
-.slide-api h1 {
-  font-size: 96px;
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.06em;
-}
-
-.slide-section h1 {
+.layout-theme h1 {
   font-size: 128px;
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.055em;
 }
 
-.slide-content h1,
-.slide-promise h1,
-.slide-process h1,
-.slide-table h1,
-.slide-errors h1,
-.slide-states h1 {
+.layout-split h1,
+.layout-stack h1,
+.layout-columns h1,
+.layout-grid h1,
+.layout-table h1,
+.layout-compare h1,
+.layout-code h1,
+.layout-agenda h1,
+.layout-diagram h1 {
   font-size: 64px;
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.05em;
 }
 
-.slide-cover .subtitle,
-.slide-closing .subtitle {
+.layout-cover .subtitle,
+.layout-closing .subtitle {
   font-size: 34px;
 }
 
@@ -53,8 +57,7 @@
  * Cover / closing
  * -------------------------------------------------------------------------- */
 
-.cover-layout,
-.closing-layout {
+.cover-layout {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 24px;
@@ -62,8 +65,7 @@
   min-height: 0;
 }
 
-.cover-copy,
-.closing-copy {
+.cover-copy {
   display: flex;
   flex-direction: column;
   grid-column: span 8;
@@ -71,54 +73,37 @@
   min-height: 0;
 }
 
-.cover-copy h1,
-.closing-copy h1 {
+.cover-copy h1 {
   margin-top: 18px;
 }
 
-.cover-copy .subtitle,
-.closing-copy .subtitle {
+.cover-copy .subtitle {
   margin-top: 20px;
 }
 
-.cover-copy .lead,
-.closing-copy .lead {
+.cover-copy .lead {
   max-width: 620px;
 }
 
-.cover-copy .dimension,
-.closing-copy .dimension {
+.cover-copy .dimension {
   margin-top: 34px;
 }
 
-.cover-copy .stamp,
-.closing-copy .stamp {
+.cover-copy .stamp {
   align-self: flex-start;
   margin-top: 28px;
 }
 
-.cover-layout .qr-plate,
-.closing-layout .qr-plate {
+.cover-layout .qr {
   grid-column: span 4;
-}
-
-.slide-cover .qr-plate,
-.slide-closing .qr-plate {
-  padding-top: 32px;
-}
-
-/* On the cover the QR plate is a sibling of the copy, so its own border is
- * the only divider. Keep the caption aligned to the 240 px plate. */
-.slide-cover .qr-caption,
-.slide-closing .qr-caption {
-  width: 240px;
+  margin-top: 32px;
 }
 
 /* --------------------------------------------------------------------------
- * Section divider
+ * Theme divider
  * -------------------------------------------------------------------------- */
 
-.section-layout {
+.theme-layout {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 24px;
@@ -127,7 +112,7 @@
   min-height: 0;
 }
 
-.section-number {
+.theme-number {
   grid-column: span 4;
   color: transparent;
   font-family: var(--font-display);
@@ -139,39 +124,26 @@
   user-select: none;
 }
 
-.section-copy {
+.theme-copy {
   grid-column: span 8;
   align-self: center;
   padding-left: 24px;
 }
 
-.section-copy h1 {
+.theme-copy h1 {
   margin-top: 18px;
 }
 
-.section-copy .lead {
+.theme-copy .lead {
   margin-top: 28px;
   max-width: 720px;
 }
 
-.section-meta {
-  position: absolute;
-  right: var(--margin-x);
-  bottom: calc(var(--content-bottom) + 8px);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 15px;
-  line-height: 1.5;
-  letter-spacing: 0.08em;
-  text-align: right;
-  text-transform: uppercase;
-}
-
 /* --------------------------------------------------------------------------
- * API / code slide
+ * Split layout
  * -------------------------------------------------------------------------- */
 
-.api-layout {
+.split {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 24px;
@@ -181,36 +153,177 @@
   align-items: start;
 }
 
-.api-layout .terminal {
+.split-main {
   grid-column: span 7;
+  grid-row: 1;
+  min-width: 0;
 }
 
-.api-side {
+.split-aside {
   grid-column: span 5;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   gap: 24px;
-  border-left: 1px solid var(--line-strong);
-  padding-left: 32px;
   min-height: 0;
+  padding-left: 32px;
+  border-left: 1px solid var(--line-strong);
 }
 
-.definition {
+.split.split-5-7 .split-main {
+  grid-column: 6 / span 7;
+}
+
+.split.split-5-7 .split-aside {
+  grid-column: 1 / span 5;
+  grid-row: 1;
+  padding-left: 0;
+  padding-right: 32px;
+  border-left: 0;
+  border-right: 1px solid var(--line-strong);
+}
+
+.split.split-6-6 .split-main,
+.split.split-6-6 .split-aside {
+  grid-column: span 6;
+}
+
+.split.split-6-6 .split-aside {
+  padding-left: 32px;
+}
+
+.split .definition {
   margin: 0;
   color: var(--text-secondary);
   font-size: 32px;
   line-height: 1.45;
 }
 
-.api-side .callout {
+.split-aside .callout {
   font-size: 28px;
 }
 
-.api-side .note {
-  margin-top: 0;
+/* --------------------------------------------------------------------------
+ * Grid layouts (2-up / 3-up)
+ * -------------------------------------------------------------------------- */
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  margin-top: 32px;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
 }
 
-/* Full-width code focus for slides whose main artefact is a code block. */
+.grid-2 > .cell {
+  position: relative;
+  min-height: 220px;
+  padding: 22px 24px;
+  border-right: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.grid-3 > .cell {
+  min-height: 280px;
+  padding: 24px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raised);
+}
+
+.cell-number {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cell h3 {
+  margin: 12px 0 10px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.cell p {
+  color: var(--text-secondary);
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+.cell code {
+  display: inline;
+  padding: 2px 6px;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.cell.is-ok::after,
+.cell.is-blocked::after {
+  content: '';
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 12px;
+  height: 12px;
+}
+
+.cell.is-ok::after {
+  background: var(--accent);
+}
+
+.cell.is-blocked::after {
+  border: 1px solid var(--text-muted);
+}
+
+.cell.is-blocked {
+  background: var(--bg-raised);
+}
+
+/* --------------------------------------------------------------------------
+ * Data table
+ * -------------------------------------------------------------------------- */
+
+.table-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* --------------------------------------------------------------------------
+ * Compare / states
+ * -------------------------------------------------------------------------- */
+
+.errors-layout,
+.states-layout,
+.stack-layout,
+.code-layout,
+.agenda-layout,
+.diagram-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* --------------------------------------------------------------------------
+ * Full-width code focus
+ * -------------------------------------------------------------------------- */
+
 .code-focus {
   display: flex;
   flex: 1 1 auto;
@@ -226,77 +339,95 @@
   min-height: 0;
 }
 
-/* A named list of terms without the two-column split. */
-.content-rows {
-  margin-top: 24px;
-}
-
 /* --------------------------------------------------------------------------
- * Promise / concept slide
+ * Agenda
  * -------------------------------------------------------------------------- */
 
-.concept-intro {
-  max-width: 1000px;
-  margin-top: 10px;
-  color: var(--text-secondary);
+.reveal .agenda {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 48px;
+  margin-top: 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.agenda-index {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.agenda-title {
+  color: var(--text-primary);
+  font-family: var(--font-display);
   font-size: 30px;
-  line-height: 1.4;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 /* --------------------------------------------------------------------------
- * Process slide
+ * Diagram
  * -------------------------------------------------------------------------- */
 
-.process-layout {
-  display: flex;
-  flex-direction: column;
+.diagram {
   flex: 1 1 auto;
   min-height: 0;
+  margin-top: 28px;
+  padding: 24px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-panel);
+  overflow: auto;
 }
 
-/* --------------------------------------------------------------------------
- * Table slide
- * -------------------------------------------------------------------------- */
-
-.table-layout {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
+.diagram .mermaid {
+  display: grid;
+  min-height: 100%;
+  place-items: center;
 }
 
-/* --------------------------------------------------------------------------
- * Errors / bad-good slide
- * -------------------------------------------------------------------------- */
-
-.errors-layout {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
+.diagram .mermaid svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: 100% !important;
 }
 
-/* --------------------------------------------------------------------------
- * States slide
- * -------------------------------------------------------------------------- */
-
-.states-layout {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
+.diagram .mermaid .node rect,
+.diagram .mermaid .node circle,
+.diagram .mermaid .node polygon,
+.diagram .mermaid .node path {
+  fill: var(--bg-panel) !important;
+  stroke: var(--line-strong) !important;
+  filter: none !important;
+  rx: 0;
+  ry: 0;
 }
 
-/* --------------------------------------------------------------------------
- * Closing
- * -------------------------------------------------------------------------- */
-
-.slide-closing .closing-copy {
-  padding-top: 32px;
+.diagram .mermaid .nodeLabel,
+.diagram .mermaid text {
+  color: var(--text-primary);
+  fill: var(--text-primary);
+  font-family: var(--font-mono);
 }
 
-/* --------------------------------------------------------------------------
- * Small screens: reveal scales the 1600 × 900 canvas, so no additional
- * breakpoints are needed for the presentation itself. The tools UI is
- * handled separately.
- * -------------------------------------------------------------------------- */
+.diagram .mermaid .edgePath path {
+  stroke: var(--line-strong) !important;
+  stroke-width: 1.5px;
+}
+
+.diagram .mermaid .arrowheadPath {
+  fill: var(--line-strong);
+  stroke: var(--line-strong);
+}

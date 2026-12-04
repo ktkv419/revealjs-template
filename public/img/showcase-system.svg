@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640">
+  <rect width="1200" height="640" fill="#151b21"/>
+  <g fill="none" stroke="#242d35" stroke-width="1">
+    <path d="M80 80h1040M80 160h1040M80 240h1040M80 320h1040M80 400h1040M80 480h1040M80 560h1040"/>
+    <path d="M80 80v480M240 80v480M400 80v480M560 80v480M720 80v480M880 80v480M1040 80v480M1120 80v480"/>
+  </g>
+  <g fill="#0d1115" stroke="#242d35" stroke-width="2">
+    <rect x="120" y="180" width="240" height="100"/>
+    <rect x="480" y="180" width="240" height="100"/>
+    <rect x="840" y="180" width="240" height="100"/>
+    <rect x="480" y="400" width="240" height="100"/>
+  </g>
+  <g fill="#f1f3f4" font-family="'IBM Plex Mono', monospace" font-size="22" letter-spacing="2">
+    <text x="148" y="225">HTML</text>
+    <text x="508" y="225">CHROME</text>
+    <text x="868" y="225">CSS</text>
+    <text x="508" y="445">VITE</text>
+  </g>
+  <g fill="#737f89" font-family="'IBM Plex Mono', monospace" font-size="14" letter-spacing="2">
+    <text x="148" y="255">SLIDES / CONTENT</text>
+    <text x="508" y="255">RAILS / STATUS</text>
+    <text x="868" y="255">TOKENS / LAYOUT</text>
+    <text x="508" y="475">BUILD / DEV</text>
+  </g>
+  <g fill="none" stroke="#ff633d" stroke-width="2">
+    <path d="M360 230h120M720 230h120M600 280v120"/>
+  </g>
+  <g fill="#ff633d">
+    <rect x="116" y="176" width="12" height="12"/>
+    <rect x="476" y="176" width="12" height="12"/>
+    <rect x="836" y="176" width="12" height="12"/>
+    <rect x="476" y="396" width="12" height="12"/>
+  </g>
+  <g fill="#737f89" font-family="'IBM Plex Mono', monospace" font-size="14" letter-spacing="2">
+    <text x="80" y="620">FIG. 01 / STATIC BUILD</text>
+    <text x="1010" y="620">SYSTEM / BUILD</text>
+  </g>
+</svg>
