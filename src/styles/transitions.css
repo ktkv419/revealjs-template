@@ -1,49 +1,27 @@
 /*
- * Transition layouts for low-data slides: one idea, one sentence, strong
- * composition. These are intentionally more decorative than the informational
- * presets, but they use the same tokens and construction language.
+ * Transition layouts for low-data slides.
+ *
+ * Plain <p> elements are the authoring surface. Their order inside the slide
+ * determines the typographic role: first display line, optional accent line,
+ * final note/source. No per-element classes are needed.
  */
 
-/* --------------------------------------------------------------------------
- * Statement
- * -------------------------------------------------------------------------- */
-
-.layout-statement .slide-body {
+.layout-statement .slide-body,
+.layout-quote .slide-body,
+.layout-blueprint .slide-body,
+.layout-poster .slide-body,
+.layout-metric .slide-body {
   justify-content: center;
 }
 
-.statement-ghost {
-  position: absolute;
-  right: -32px;
-  top: 48px;
-  z-index: 0;
-  color: transparent;
-  font-family: var(--font-display);
-  font-size: 360px;
-  font-weight: 800;
-  line-height: 0.78;
-  letter-spacing: -0.08em;
-  -webkit-text-stroke: 1px var(--line-strong);
-  opacity: 0.55;
-  pointer-events: none;
-  user-select: none;
-}
-
-.statement-copy {
-  position: relative;
-  z-index: 2;
-  max-width: 1100px;
-}
-
-.layout-statement h1 {
-  font-size: 112px;
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
-}
-
-.layout-statement .accent-line {
-  margin: 32px 0 22px;
+.layout-statement .slide-body > p,
+.layout-quote .slide-body > p,
+.layout-blueprint .slide-body > p,
+.layout-poster .slide-body > p,
+.layout-metric .slide-body > p,
+.layout-status .slide-body > p {
+  margin: 0;
+  text-wrap: balance;
 }
 
 .layout-statement .kicker,
@@ -59,14 +37,75 @@
 }
 
 /* --------------------------------------------------------------------------
+ * Statement
+ * -------------------------------------------------------------------------- */
+
+.layout-statement::before {
+  content: attr(data-ghost);
+  position: absolute;
+  right: -32px;
+  top: 48px;
+  z-index: 0;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: 240px;
+  font-weight: 800;
+  line-height: 0.78;
+  letter-spacing: -0.08em;
+  -webkit-text-stroke: 1px var(--line-strong);
+  opacity: 0.55;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.layout-statement .slide-body > p {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 112px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.layout-statement .slide-body > p:only-of-type {
+  font-size: 128px;
+}
+
+.layout-statement .slide-body > p:nth-of-type(2):not(:last-of-type) {
+  color: var(--accent);
+}
+
+.layout-statement .slide-body > p:last-of-type:not(:only-of-type) {
+  margin-top: 30px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.layout-statement .slide-body > p:only-of-type::after,
+.layout-statement .slide-body > p:nth-last-of-type(2)::after {
+  content: '';
+  display: block;
+  width: 96px;
+  height: 2px;
+  margin-top: 32px;
+  background: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
  * Quote
  * -------------------------------------------------------------------------- */
 
-.layout-quote .slide-body {
-  justify-content: center;
-}
-
-.quote-mark {
+.layout-quote .slide-body::before {
+  content: '“';
   position: absolute;
   left: -18px;
   top: 56px;
@@ -81,51 +120,47 @@
   user-select: none;
 }
 
-.quote-copy {
+.layout-quote .slide-body > p {
   position: relative;
   z-index: 2;
   max-width: 1180px;
-}
-
-.layout-quote h1 {
+  color: var(--text-primary);
+  font-family: var(--font-display);
   font-size: 64px;
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.03em;
 }
 
-.quote-source {
+.layout-quote .slide-body > p:last-of-type:not(:only-of-type) {
   margin-top: 28px;
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 16px;
+  font-weight: 400;
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 /* --------------------------------------------------------------------------
- * Terminal transition
+ * Terminal
  * -------------------------------------------------------------------------- */
 
 .layout-terminal .slide-body {
   justify-content: center;
 }
 
-.terminal-large {
+.layout-terminal .terminal {
   width: 100%;
   max-width: 1200px;
-  border: 1px solid var(--line-strong);
-  background: var(--bg-panel);
+  margin: auto;
 }
 
-.terminal-large .terminal-head,
-.terminal-large .terminal-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+.layout-terminal .terminal::before {
+  content: 'SYS / COMMAND';
   padding: 16px 24px;
+  border-bottom: 1px solid var(--line-strong);
   color: var(--text-panel-muted);
   font-family: var(--font-mono);
   font-size: 15px;
@@ -134,20 +169,20 @@
   text-transform: uppercase;
 }
 
-.terminal-large .terminal-head {
-  border-bottom: 1px solid var(--line-strong);
-}
-
-.terminal-large .terminal-foot {
+.layout-terminal .terminal::after {
+  content: 'READY';
+  padding: 16px 24px;
   border-top: 1px solid var(--line-soft);
+  color: var(--text-panel-muted);
+  font-family: var(--font-mono);
   font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.terminal-body {
-  padding: 40px 32px;
-}
-
-.terminal-command {
+.layout-terminal .terminal p:first-of-type {
+  padding: 40px 32px 0;
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: 48px;
@@ -155,125 +190,83 @@
   letter-spacing: -0.02em;
 }
 
-.terminal-command .prompt-mark {
+.layout-terminal .terminal p:first-of-type::before {
+  content: '$ ';
   color: var(--accent);
 }
 
-.terminal-output {
-  margin-top: 24px;
+.layout-terminal .terminal p:first-of-type::after {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 17px;
+  margin-left: 8px;
+  background: var(--accent);
+  vertical-align: baseline;
+  animation: cursor-blink 1.1s steps(2, end) infinite;
+}
+
+.layout-terminal .terminal p:last-of-type:not(:only-of-type) {
+  padding: 24px 32px 40px;
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 28px;
   line-height: 1.4;
 }
 
-.layout-terminal .note {
-  margin-top: 24px;
-}
-
 /* --------------------------------------------------------------------------
  * Blueprint
  * -------------------------------------------------------------------------- */
 
-.layout-blueprint .slide-body {
-  justify-content: center;
-}
-
-.blueprint-lines {
+.layout-blueprint .slide-body::before {
+  content: '';
   position: absolute;
   inset: 0;
   z-index: 0;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 49.95%,
+      var(--line-strong) 49.95%,
+      var(--line-strong) 50.05%,
+      transparent 50.05%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.95%,
+      var(--line-strong) 49.95%,
+      var(--line-strong) 50.05%,
+      transparent 50.05%
+    );
+  opacity: 0.55;
   pointer-events: none;
 }
 
-.blueprint-lines::before,
-.blueprint-lines::after {
+.layout-blueprint .slide-body::after {
   content: '';
   position: absolute;
-  background: var(--line-strong);
-  opacity: 0.55;
-}
-
-.blueprint-lines::before {
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-}
-
-.blueprint-lines::after {
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 1px;
-}
-
-.blueprint-frame {
-  position: absolute;
   left: 50%;
   top: 50%;
+  z-index: 0;
   width: 760px;
   height: 440px;
   border: 1px solid var(--line-strong);
+  background-image:
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent));
+  background-position:
+    -6px -6px,
+    calc(100% + 6px) calc(100% + 6px);
+  background-repeat: no-repeat;
+  background-size: 12px 12px;
   transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
-.blueprint-frame::before,
-.blueprint-frame::after {
-  content: '';
+.layout-blueprint::after {
+  content: 'FIG. 01 / SYSTEM MAP';
   position: absolute;
-  width: 12px;
-  height: 12px;
-  background: var(--accent);
-}
-
-.blueprint-frame::before {
-  top: -6px;
-  left: -6px;
-}
-
-.blueprint-frame::after {
-  bottom: -6px;
-  right: -6px;
-}
-
-.blueprint-ruler {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 9px;
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--line-strong) 0,
-    var(--line-strong) 1px,
-    transparent 1px,
-    transparent 20px
-  );
-  opacity: 0.6;
-}
-
-.blueprint-copy {
-  position: relative;
-  z-index: 2;
-  max-width: 900px;
-}
-
-.layout-blueprint h1 {
-  font-size: 96px;
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
-}
-
-.layout-blueprint .note {
-  margin-top: 24px;
-}
-
-.blueprint-label {
-  position: absolute;
-  right: 0;
-  bottom: 0;
+  right: var(--margin-x);
+  bottom: calc(var(--content-bottom) + 8px);
   z-index: 2;
   color: var(--text-muted);
   font-family: var(--font-mono);
@@ -283,15 +276,46 @@
   text-transform: uppercase;
 }
 
+.layout-blueprint .slide-body > p {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.layout-blueprint .slide-body > p:last-of-type:not(:only-of-type) {
+  margin-top: 24px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 /* --------------------------------------------------------------------------
  * Poster
  * -------------------------------------------------------------------------- */
 
-.layout-poster .slide-body {
-  justify-content: center;
+.layout-poster .slide-body::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 240px;
+  height: 240px;
+  background: var(--accent);
+  pointer-events: none;
 }
 
-.poster-word {
+.layout-poster .slide-body > p {
   position: relative;
   z-index: 2;
   color: var(--text-primary);
@@ -302,21 +326,11 @@
   letter-spacing: -0.08em;
 }
 
-.poster-word .accent {
+.layout-poster .slide-body > p:nth-of-type(2):not(:last-of-type) {
   color: var(--accent);
 }
 
-.poster-block {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-  width: 240px;
-  height: 240px;
-  background: var(--accent);
-}
-
-.poster-line {
+.layout-poster .slide-body > p:last-of-type:not(:only-of-type) {
   position: absolute;
   left: 0;
   bottom: 8px;
@@ -325,6 +339,7 @@
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 18px;
+  font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -335,20 +350,15 @@
  * -------------------------------------------------------------------------- */
 
 .layout-metric .slide-body {
-  justify-content: center;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  align-items: end;
+  column-gap: 18px;
 }
 
-.metric-label {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 15px;
-  line-height: 1.3;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.metric-value {
-  margin-top: 18px;
+.layout-metric .slide-body > p:nth-of-type(1) {
+  grid-column: 1;
   color: var(--text-primary);
   font-family: var(--font-display);
   font-size: 240px;
@@ -357,87 +367,126 @@
   letter-spacing: -0.08em;
 }
 
-.metric-unit {
-  margin-left: 18px;
+.layout-metric .slide-body > p:nth-of-type(2) {
+  grid-column: 2;
+  align-self: end;
+  padding-bottom: 24px;
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 40px;
   font-weight: 400;
+  line-height: 1.2;
   letter-spacing: 0;
 }
 
-.metric-caption {
+.layout-metric .slide-body > p:nth-of-type(3) {
+  grid-column: 1 / -1;
   max-width: 800px;
-  margin-top: 28px;
+  margin-top: 24px;
   color: var(--text-secondary);
+  font-family: var(--font-body);
   font-size: 32px;
+  font-weight: 400;
   line-height: 1.45;
 }
 
-.layout-metric .accent-line {
-  margin: 28px 0 18px;
-}
-
-/* --------------------------------------------------------------------------
- * Status board
- * -------------------------------------------------------------------------- */
-
-.status-board {
-  margin-top: 36px;
-  border-top: 1px solid var(--line-strong);
-}
-
-.status-row {
-  display: grid;
-  grid-template-columns: 160px 1fr 140px;
-  gap: 24px;
-  align-items: center;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line-soft);
+.layout-metric .slide-body > p:nth-of-type(4) {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+  color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 22px;
-  line-height: 1.3;
-}
-
-.status-key {
-  color: var(--accent);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.status-value {
-  color: var(--text-primary);
-}
-
-.status-value.is-ok {
-  color: var(--accent);
-}
-
-.status-value.is-blocked {
-  color: var(--text-muted);
-}
-
-.status-note {
-  color: var(--text-muted);
-  text-align: right;
+.layout-metric .slide-body > p:nth-of-type(3)::after {
+  content: '';
+  display: block;
+  width: 96px;
+  height: 2px;
+  margin-top: 28px;
+  background: var(--accent);
 }
 
 /* --------------------------------------------------------------------------
- * Figure
+ * Status
  * -------------------------------------------------------------------------- */
 
-.layout-figure .slide-body {
-  min-height: 0;
+.layout-status .slide-body > p {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
 }
 
-.layout-figure h1 {
-  font-size: 64px;
+.layout-status .slide-body > p:first-of-type {
+  margin-top: 36px;
+  border-top: 1px solid var(--line-strong);
+}
+
+/* --------------------------------------------------------------------------
+ * Empty screen
+ * -------------------------------------------------------------------------- */
+
+.layout-empty .slide-body {
+  justify-content: flex-end;
+}
+
+.layout-empty .kicker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+}
+
+.layout-empty .slide-body > p {
+  max-width: 520px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.layout-empty::before {
+  content: '';
+  position: absolute;
+  top: 80px;
+  right: 80px;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+}
+
+.layout-empty::after {
+  content: attr(data-ghost);
+  position: absolute;
+  right: 80px;
+  bottom: 100px;
+  z-index: 0;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: 240px;
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.05em;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+  -webkit-text-stroke: 1px var(--line-strong);
+  opacity: 0.5;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
 }
 
-.layout-status h1 {
+.layout-empty h1 {
   font-size: 64px;
   font-weight: 800;
   line-height: 1.02;

@@ -236,7 +236,7 @@ function ensureKicker(slide, text) {
   let kicker = host.querySelector('.kicker')
 
   if (!kicker) {
-    kicker = document.createElement('p')
+    kicker = document.createElement('div')
     kicker.className = 'kicker'
     host.prepend(kicker)
   }
@@ -327,6 +327,7 @@ function injectChrome(deck, model) {
   const slide = model.element
 
   if (!slide.classList.contains('slide')) slide.classList.add('slide')
+  slide.dataset.ghost = model.title
 
   if (!slide.querySelector('.slide-grid')) slide.prepend(createGrid())
   if (!slide.querySelector('.status-rail')) {

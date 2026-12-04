@@ -130,7 +130,7 @@ Slide-specific things stay authored:
 | `layout-code`                                          | Full-width code focus                           |
 | `layout-agenda`                                        | Generated theme agenda                          |
 | `layout-diagram`                                       | Mermaid diagram                                 |
-| `layout-figure`                                        | SVG, screenshot or image figure                 |
+| `layout-media`                                         | Full-height image, iframe or video + caption    |
 
 ### Transition / low-data
 
@@ -145,6 +145,10 @@ For one idea and one or two sentences.
 | `layout-poster`    | Oversized word stack and accent block    |
 | `layout-metric`    | One giant number and caption             |
 | `layout-status`    | System/release status board              |
+| `layout-empty`     | Deliberately empty pause screen          |
+
+Transition text is plain `<p>`. The occurrence sets the role: display line,
+accent line, then note/source/caption. No inner classes are needed.
 
 ## Components
 
@@ -155,8 +159,9 @@ For one idea and one or two sentences.
 - loading / success / error state cards
 - data table, timeline, stat strip, type scale
 - QR plate generated locally
-- Mermaid diagram, figure/image frame
-- statement, quote, terminal, blueprint, poster, metric and status transitions
+- Mermaid diagram, full-height media (image / iframe / video)
+- Empty pause screen with a generated ghost word
+- statement, quote, terminal, blueprint, poster, metric, status and empty transitions
 
 Full markup and options: [`docs/AUTHORING.md`](docs/AUTHORING.md).
 

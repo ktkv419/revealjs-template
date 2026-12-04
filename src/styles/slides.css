@@ -41,7 +41,8 @@
 .layout-compare h1,
 .layout-code h1,
 .layout-agenda h1,
-.layout-diagram h1 {
+.layout-diagram h1,
+.layout-media h1 {
   font-size: 64px;
   font-weight: 800;
   line-height: 1.02;
@@ -267,7 +268,7 @@
   background: var(--bg-panel);
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 19px;
+  font-size: 22px;
   line-height: 1.4;
 }
 
@@ -382,19 +383,36 @@
  * -------------------------------------------------------------------------- */
 
 .diagram {
+  position: relative;
   flex: 1 1 auto;
   min-height: 0;
   margin-top: 28px;
-  padding: 24px;
+  padding: 24px 24px 56px;
   border: 1px solid var(--line-strong);
   background: var(--bg-panel);
-  overflow: auto;
+  overflow: hidden;
 }
 
 .diagram .mermaid {
   display: grid;
   min-height: 100%;
   place-items: center;
+}
+
+.diagram-meta {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .diagram .mermaid svg {
@@ -423,11 +441,72 @@
 }
 
 .diagram .mermaid .edgePath path {
-  stroke: var(--line-strong) !important;
+  stroke: var(--accent) !important;
   stroke-width: 1.5px;
 }
 
+.diagram .mermaid .node:first-of-type rect,
+.diagram .mermaid .node:first-of-type circle,
+.diagram .mermaid .node:first-of-type polygon,
+.diagram .mermaid .node:first-of-type path {
+  stroke: var(--accent) !important;
+}
+
 .diagram .mermaid .arrowheadPath {
-  fill: var(--line-strong);
-  stroke: var(--line-strong);
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+ * Media
+ * -------------------------------------------------------------------------- */
+
+.layout-media .slide-body {
+  min-height: 0;
+}
+
+.layout-media .slide-body > img,
+.layout-media .slide-body > iframe,
+.layout-media .slide-body > video {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-panel);
+  object-fit: contain;
+}
+
+.layout-media .slide-body > iframe {
+  height: 100%;
+}
+
+.layout-media .slide-body > p {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.split-main > img,
+.split-aside > img,
+.split-main > video,
+.split-aside > video {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-panel);
+  object-fit: contain;
+}
+
+.split-main > iframe,
+.split-aside > iframe {
+  display: block;
+  width: 100%;
+  min-height: 420px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-panel);
 }

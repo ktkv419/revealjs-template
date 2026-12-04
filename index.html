@@ -166,11 +166,8 @@
 
           <section class="slide layout-quote" data-title="ЦИТАТА">
             <div class="slide-body">
-              <div class="quote-mark" aria-hidden="true">“</div>
-              <div class="quote-copy">
-                <h1>Сначала сделайте так, чтобы это работало. Потом — чтобы это было понятно.</h1>
-                <footer class="quote-source">— Правило инженерной презентации</footer>
-              </div>
+              <p>Сначала сделайте так, чтобы это работало. Потом — чтобы это было понятно.</p>
+              <p>— Правило инженерной презентации</p>
             </div>
           </section>
         </section>
@@ -373,17 +370,17 @@
                   <thead>
                     <tr>
                       <th>Метрика</th>
-                      <th class="num">Было</th>
-                      <th class="num">Стало</th>
-                      <th class="num">Δ</th>
+                      <th>Было</th>
+                      <th>Стало</th>
+                      <th>Δ</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <td>Шрифты</td>
-                      <td class="num">39 МБ</td>
-                      <td class="num after">0,25 МБ</td>
-                      <td class="num delta">−99%</td>
+                      <td>39 МБ</td>
+                      <td class="after">0,25 МБ</td>
+                      <td class="delta">−99%</td>
                     </tr>
                     <tr>
                       <td>QR-код</td>
@@ -449,19 +446,27 @@
             </div>
           </section>
 
-          <section class="slide layout-figure">
+          <section class="slide layout-media">
             <div class="slide-body">
               <header class="slide-head">
-                <h1>СХЕМА</h1>
+                <h1>ИЗОБРАЖЕНИЕ</h1>
                 <p class="subtitle">SVG, скриншоты и диаграммы</p>
               </header>
 
-              <figure class="figure">
-                <div class="figure-frame">
-                  <img src="img/showcase-system.svg" alt="Схема статической сборки презентации" />
-                </div>
-                <figcaption class="figure-caption">STATIC ARCHITECTURE / VITE</figcaption>
-              </figure>
+              <img src="img/showcase-system.svg" alt="Схема статической сборки презентации" />
+              <p>STATIC ARCHITECTURE / VITE</p>
+            </div>
+          </section>
+
+          <section class="slide layout-media">
+            <div class="slide-body">
+              <header class="slide-head">
+                <h1>IFRAME</h1>
+                <p class="subtitle">Локальная страница внутри слайда</p>
+              </header>
+
+              <iframe src="embed-demo.html" title="Демонстрационный iframe" loading="lazy"></iframe>
+              <p>EMBED / LOCAL DEMO</p>
             </div>
           </section>
 
@@ -479,6 +484,10 @@ flowchart LR
   B --> C[Layouts]
   C --> D[Deck]
                 </pre>
+                <div class="diagram-meta" aria-hidden="true">
+                  <span>FIG. 01 / DATA FLOW</span>
+                  <span>MERMAID / LAZY</span>
+                </div>
               </div>
 
               <p class="note" style="margin-top: 20px">Mermaid не входит в основной бандл.</p>
@@ -502,68 +511,42 @@ flowchart LR
 
           <section class="slide layout-statement" data-title="ПРИНЦИП">
             <div class="slide-body">
-              <div class="statement-ghost" aria-hidden="true">SIGNAL</div>
-              <div class="statement-copy">
-                <h1>Технологии должны объяснять себя.</h1>
-                <span class="accent-line" aria-hidden="true"></span>
-                <p class="note">Один экран. Одна мысль. Без лишнего шума.</p>
-              </div>
+              <p>Технологии должны объяснять себя.</p>
+              <p>Один экран. Одна мысль. Без лишнего шума.</p>
             </div>
           </section>
 
           <section class="slide layout-terminal" data-title="ЗАПУСК">
             <div class="slide-body">
-              <h1 class="sr-only">ЗАПУСК</h1>
-              <div class="terminal-large">
-                <div class="terminal-head">
-                  <span>SYS / COMMAND</span>
-                  <span class="terminal-status">OK</span>
-                </div>
-                <div class="terminal-body">
-                  <p class="terminal-command">
-                    <span class="prompt-mark" aria-hidden="true">$</span> deploy --prod
-                  </p>
-                  <p class="terminal-output">Сборка завершена. 0 ошибок.</p>
-                </div>
-                <div class="terminal-foot">
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                  READY
-                </div>
+              <div class="terminal">
+                <p>deploy --prod</p>
+                <p>Сборка завершена. 0 ошибок.</p>
               </div>
-              <p class="note">Одна команда. Один результат.</p>
             </div>
           </section>
 
           <section class="slide layout-blueprint" data-title="АРХИТЕКТУРА">
             <div class="slide-body">
-              <div class="blueprint-lines" aria-hidden="true">
-                <span class="blueprint-ruler"></span>
-                <span class="blueprint-frame"></span>
-              </div>
-              <div class="blueprint-copy">
-                <h1>Сначала схема. Потом код.</h1>
-                <p class="note">Архитектура — это управление сложностью.</p>
-              </div>
-              <div class="blueprint-label" aria-hidden="true">FIG. 01 / SYSTEM MAP</div>
+              <p>Сначала схема. Потом код.</p>
+              <p>Архитектура — это управление сложностью.</p>
             </div>
           </section>
 
           <section class="slide layout-poster" data-title="СИГНАЛ">
             <div class="slide-body">
-              <h1 class="poster-word">BUILD<br /><span class="accent">SHIP</span><br />REPEAT</h1>
-              <div class="poster-block" aria-hidden="true"></div>
-              <p class="poster-line">Один цикл. Три шага. Никакого шума.</p>
+              <p>BUILD</p>
+              <p>SHIP</p>
+              <p>REPEAT</p>
+              <p>Один цикл. Три шага. Никакого шума.</p>
             </div>
           </section>
 
           <section class="slide layout-metric" data-title="РЕЗУЛЬТАТ">
             <div class="slide-body">
-              <h1 class="sr-only">РЕЗУЛЬТАТ</h1>
-              <p class="metric-label">PRODUCTION / BUILD</p>
-              <div class="metric-value">0<span class="metric-unit">errors</span></div>
-              <p class="metric-caption">Сборка проходит без предупреждений и ошибок.</p>
-              <span class="accent-line" aria-hidden="true"></span>
-              <p class="note">CI / PIPELINE</p>
+              <p>0</p>
+              <p>errors</p>
+              <p>Сборка проходит без предупреждений и ошибок.</p>
+              <p>CI / PIPELINE</p>
             </div>
           </section>
 
@@ -574,25 +557,15 @@ flowchart LR
                 <p class="subtitle">Три проверки перед запуском</p>
               </header>
 
-              <div class="status-board">
-                <div class="status-row">
-                  <span class="status-key">BUILD</span>
-                  <span class="status-value is-ok">OK</span>
-                  <span class="status-note">2.4 s</span>
-                </div>
-                <div class="status-row">
-                  <span class="status-key">TESTS</span>
-                  <span class="status-value is-ok">OK</span>
-                  <span class="status-note">128</span>
-                </div>
-                <div class="status-row">
-                  <span class="status-key">DEPLOY</span>
-                  <span class="status-value is-ok">READY</span>
-                  <span class="status-note">0 blockers</span>
-                </div>
-              </div>
-
-              <p class="note" style="margin-top: 28px">Ни одного открытого блокера.</p>
+              <p>BUILD / OK / 2.4 S</p>
+              <p>TESTS / OK / 128</p>
+              <p>DEPLOY / READY / 0 BLOCKERS</p>
+            </div>
+          </section>
+          <section class="slide layout-empty" data-title="ПАУЗА">
+            <div class="slide-body">
+              <h1 class="sr-only">ПАУЗА</h1>
+              <p>Пауза. Вопросы после блока.</p>
             </div>
           </section>
         </section>

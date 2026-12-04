@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Embed demo</title>
+    <style>
+      :root {
+        --bg: #080a0c;
+        --panel: #151b21;
+        --line: #242d35;
+        --text: #f1f3f4;
+        --muted: #737f89;
+        --accent: #ff633d;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      }
+
+      main {
+        display: flex;
+        flex-direction: column;
+        width: min(860px, 100%);
+        max-height: 100%;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--panel);
+      }
+
+      header,
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 16px;
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+      }
+
+      .body {
+        padding: 28px 28px 32px;
+      }
+
+      .label {
+        margin: 0;
+        color: var(--accent);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 12px 0 0;
+        font-family: 'Manrope', ui-sans-serif, sans-serif;
+        font-size: clamp(40px, 6vw, 72px);
+        font-weight: 800;
+        line-height: 0.92;
+        letter-spacing: -0.06em;
+      }
+
+      .bar {
+        width: 96px;
+        height: 2px;
+        margin: 20px 0 16px;
+        background: var(--accent);
+      }
+
+      p {
+        max-width: 52ch;
+        margin: 0;
+        color: #b9c1c8;
+        font-family: ui-sans-serif, sans-serif;
+        font-size: 16px;
+        line-height: 1.4;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <header>
+        <span>EMBED / 01</span>
+        <span>LOCAL / IFRAME</span>
+      </header>
+
+      <div class="body">
+        <p class="label">EMBEDDED PAGE</p>
+        <h1>IFRAME<br />READY</h1>
+        <div class="bar"></div>
+        <p>
+          Это отдельная локальная страница. Она лежит в <code>public/</code> и вставляется в слайд
+          через обычный <code>&lt;iframe&gt;</code>.
+        </p>
+      </div>
+
+      <footer>
+        <span>STATIC / HTML</span>
+        <span class="dot" aria-hidden="true"></span>
+      </footer>
+    </main>
+  </body>
+</html>

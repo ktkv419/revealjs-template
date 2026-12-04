@@ -90,7 +90,7 @@ Informational:
 `layout-cover`, `layout-closing`, `layout-theme`, `layout-split`,
 `layout-stack`, `layout-columns`, `layout-grid`, `layout-table`,
 `layout-compare`, `layout-code`, `layout-agenda`, `layout-diagram`,
-`layout-figure`.
+`layout-media`.
 
 Split modifiers:
 
@@ -99,10 +99,14 @@ Split modifiers:
 Transition / low-data:
 
 `layout-statement`, `layout-quote`, `layout-terminal`, `layout-blueprint`,
-`layout-poster`, `layout-metric`, `layout-status`.
+`layout-poster`, `layout-metric`, `layout-status`, `layout-empty`.
 
 Do not create a new layout for a one-off slide. Compose existing components
 inside the closest preset.
+
+Transition layouts use plain `<p>` elements. The first and middle paragraphs are
+display type, the second is accent when it is not the last, and the last is the
+note/source/caption. Do not add inner classes to transition text.
 
 ## Verification
 
@@ -116,7 +120,7 @@ Then audit in a browser:
 
 - every slide at 1600 × 900
 - no horizontal or vertical overflow inside `.slide-body`
-- no clipped `pre`, `.terminal`, `.diagram`, `.figure` or `.status-board`
+- no clipped `pre`, `.terminal`, `.diagram`, media or iframe
 - no console errors or 404s
 - status rail shows previous / current / next themes
 - QR images render and have alt text
