@@ -8,14 +8,14 @@ The visual exploration lives outside the reveal.js template:
 
 Git tags:
 
-| Tag | Meaning |
-| --- | --- |
-| `best-e1` | earlier known-good fallback |
+| Tag                   | Meaning                           |
+| --------------------- | --------------------------------- |
+| `best-e1`             | earlier known-good fallback       |
 | `chosen-versatile-v1` | Versatile before the TV-safe pass |
-| `chosen-versatile-tv` | **current chosen design** |
-| `round-07` | TV-safe readability round |
-| `round-06` | Versatile vs Designer comparison |
-| `round-05` | G1–G4 style matrix on API/CORS |
+| `chosen-versatile-tv` | **current chosen design**         |
+| `round-07`            | TV-safe readability round         |
+| `round-06`            | Versatile vs Designer comparison  |
+| `round-05`            | G1–G4 style matrix on API/CORS    |
 
 Key files in the lab:
 
@@ -69,12 +69,12 @@ conceptual brief.
 
 ## Fonts
 
-| Family | Source | Licence | Cyrillic |
-| --- | --- | --- | --- |
-| Manrope | <https://fonts.google.com/specimen/Manrope> | OFL | yes |
-| IBM Plex Sans | <https://fonts.google.com/specimen/IBM+Plex+Sans> | OFL | yes |
-| IBM Plex Mono | <https://fonts.google.com/specimen/IBM+Plex+Mono> | OFL | yes |
-| Saira Stencil One | <https://fonts.google.com/specimen/Saira+Stencil+One> | OFL | **no** |
+| Family            | Source                                                | Licence | Cyrillic |
+| ----------------- | ----------------------------------------------------- | ------- | -------- |
+| Manrope           | <https://fonts.google.com/specimen/Manrope>           | OFL     | yes      |
+| IBM Plex Sans     | <https://fonts.google.com/specimen/IBM+Plex+Sans>     | OFL     | yes      |
+| IBM Plex Mono     | <https://fonts.google.com/specimen/IBM+Plex+Mono>     | OFL     | yes      |
+| Saira Stencil One | <https://fonts.google.com/specimen/Saira+Stencil+One> | OFL     | **no**   |
 
 Do not use:
 

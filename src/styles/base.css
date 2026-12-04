@@ -1,0 +1,233 @@
+/*
+ * Base layer: reset, reveal.js overrides and document typography.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-canvas);
+}
+
+body {
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 32px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+::selection {
+  color: var(--text-primary);
+  background: var(--selection-bg);
+}
+
+.reveal-viewport,
+.reveal .backgrounds,
+.reveal .slide-background {
+  background: var(--bg-canvas);
+}
+
+.reveal {
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  height: 100%;
+  padding: 0;
+  text-align: left;
+  line-height: inherit;
+}
+
+.reveal .slides section > section {
+  height: 100%;
+}
+
+/*
+ * The rail is the navigation chrome. Keep reveal.js' own controls out of the
+ * composition: they would sit on top of the status rail and the bottom rail.
+ */
+.reveal .controls,
+.reveal .progress,
+.reveal .slide-number,
+.reveal .pause-overlay .resume-button {
+  display: none !important;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  text-shadow: none;
+  word-wrap: break-word;
+}
+
+.reveal p,
+.reveal ul,
+.reveal ol,
+.reveal dl {
+  margin: 0;
+}
+
+.reveal p {
+  line-height: 1.45;
+  text-align: left;
+}
+
+.reveal ul,
+.reveal ol {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.reveal li {
+  margin: 0;
+}
+
+.reveal a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.reveal a:hover,
+.reveal a:focus-visible {
+  color: var(--text-primary);
+  text-shadow: none;
+}
+
+.reveal strong,
+.reveal b {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.reveal em,
+.reveal i {
+  font-style: italic;
+}
+
+.reveal code {
+  font-family: var(--font-mono);
+  font-size: 0.62em;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.reveal pre {
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.reveal pre code {
+  display: block;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  white-space: pre;
+  word-wrap: normal;
+}
+
+.reveal table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: inherit;
+}
+
+.reveal table th,
+.reveal table td {
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+
+.reveal img,
+.reveal video,
+.reveal iframe {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+
+.reveal figure,
+.reveal figcaption {
+  margin: 0;
+}
+
+.reveal .r-frame {
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+
+.reveal :focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.reveal .fragment {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--fragment-duration) var(--ease-out),
+    transform var(--fragment-duration) var(--ease-out);
+}
+
+.reveal .fragment.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal .mermaid > pre {
+  visibility: hidden;
+}
+
+.reveal .mermaid[data-mermaid-error] > pre {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .fragment {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

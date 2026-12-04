@@ -1,0 +1,75 @@
+/*
+ * Technical Modernism — Signal edition tokens.
+ *
+ * Components consume these semantic values only. A future edition should
+ * override this block, not the component rules.
+ */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #080a0c;
+  --bg-raised: #0d1115;
+  --bg-panel: #151b21;
+
+  /* Construction */
+  --line-strong: #242d35;
+  --line-soft: #1a222a;
+
+  /* Type */
+  --text-primary: #f1f3f4;
+  --text-secondary: #b9c1c8;
+  --text-muted: #737f89;
+  --text-panel-muted: #8a96a0;
+
+  /* Signal */
+  --accent: #ff633d;
+  --accent-soft: rgb(255 99 61 / 0.12);
+  --accent-contrast: #080a0c;
+
+  /* Code */
+  --code-key: #f1f3f4;
+  --code-value: #9aa5ce;
+  --code-string: #b9c1c8;
+  --code-prompt: #ff633d;
+  --code-comment: #8a96a0;
+
+  /* State */
+  --status-ok: #b6e65a;
+  --status-warn: #ffb020;
+  --status-danger: #f04452;
+
+  /* Controls */
+  --focus-ring: #ff633d;
+  --selection-bg: rgb(255 99 61 / 0.25);
+
+  /* QR */
+  --qr-light: #f1f3f4;
+  --qr-dark: #080a0c;
+
+  /* Type families */
+  --font-display: 'Manrope', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-stencil: 'Saira Stencil One', sans-serif;
+
+  /* Canvas */
+  --slide-w: 1600px;
+  --slide-h: 900px;
+  --margin-x: 80px;
+  --margin-y: 64px;
+  --gutter: 24px;
+  --cols: 12;
+
+  /* Chrome geometry */
+  --rail-top: 40px;
+  --rail-bottom: 40px;
+  --status-top: 64px;
+  --content-top: 120px;
+  --content-bottom: 100px;
+  --grid-top: 64px;
+  --grid-bottom: 64px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fragment-duration: 180ms;
+}

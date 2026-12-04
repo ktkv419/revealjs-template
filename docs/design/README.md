@@ -1,7 +1,11 @@
 # Technical Modernism — design handoff
 
-**Status:** design locked, implementation not started.  
-**Branch:** `design-handoff` (docs-only commit; main is untouched).  
+> **Implementation status:** implemented in [`index.html`](../../index.html) and
+> [`uidev-14.html`](../../uidev-14.html). The handoff below remains the visual
+> reference; see the root [`README.md`](../../README.md) for the current
+> architecture, authoring contract and commands.
+
+**Status:** design locked, implementation completed in this repository.  
 **Chosen direction:** **Versatile / TV-safe** — G1 texture with small G4 terminal accents.  
 **Archived:** Designer mode (one-off speech variant).  
 **Target display:** 60-inch 16:9 TV, typical classroom, 4–6 m viewing distance.
@@ -24,14 +28,14 @@ The design lab is tagged:
 
 ## Read this first
 
-| Document | What it covers |
-| --- | --- |
-| [design-system.md](design-system.md) | Tokens, grid, typography, chrome, components, rules |
-| [slide-archetypes.md](slide-archetypes.md) | Cover, API, CORS and the rest of the slide library |
+| Document                                   | What it covers                                                        |
+| ------------------------------------------ | --------------------------------------------------------------------- |
+| [design-system.md](design-system.md)       | Tokens, grid, typography, chrome, components, rules                   |
+| [slide-archetypes.md](slide-archetypes.md) | Cover, API, CORS and the rest of the slide library                    |
 | [content-uidev-14.md](content-uidev-14.md) | Exact Russian copy for the locked screens and the rest of the lecture |
-| [readability.md](readability.md) | 60-inch TV math, type sizes, contrast, density rules |
-| [implementation.md](implementation.md) | reveal.js config, CSS architecture, plugins, QA |
-| [references.md](references.md) | Source deck, lab files, fonts, licenses, screenshots |
+| [readability.md](readability.md)           | 60-inch TV math, type sizes, contrast, density rules                  |
+| [implementation.md](implementation.md)     | reveal.js config, CSS architecture, plugins, QA                       |
+| [references.md](references.md)             | Source deck, lab files, fonts, licenses, screenshots                  |
 
 ## The design in one paragraph
 

@@ -1,0 +1,35 @@
+/*
+ * Print / PDF.
+ *
+ * The deck is dark by design. Keep the canvas and rails visible when the
+ * browser prints backgrounds; reveal.js handles the page geometry.
+ */
+
+@media print {
+  html,
+  body,
+  .reveal-viewport,
+  .reveal .backgrounds,
+  .reveal .slide-background,
+  .slide {
+    background: var(--bg-canvas) !important;
+  }
+
+  .reveal .controls,
+  .reveal .progress,
+  .reveal .slide-number,
+  .reveal .searchbox,
+  #customcontrols,
+  div.palette,
+  div.boardhandle {
+    display: none !important;
+  }
+
+  .slide {
+    break-inside: avoid;
+  }
+
+  .slide-grid {
+    opacity: 0.13;
+  }
+}

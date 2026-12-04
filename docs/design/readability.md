@@ -20,15 +20,15 @@ Decorative chrome can be smaller, but it must not carry essential information.
 
 ## Type sizes: current vs TV-safe
 
-| Element | Current | TV-safe | mm on TV (current → TV-safe) | @ 4 m | @ 6 m |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| API body | 25 px | **32 px** | 20.8 → 26.6 | 17.8 → 22.8′ | 11.9 → 15.2′ |
-| API code | 19 px | **22 px** | 15.8 → 18.3 | 13.6 → 15.7′ | 9.0 → 10.5′ |
-| CORS body | 20 px | **26 px** | 16.6 → 21.6 | 14.3 → 18.5′ | 9.5 → 12.4′ |
-| CORS code | 16 px | **19 px** | 13.3 → 15.8 | 11.4 → 13.6′ | 7.6 → 9.0′ |
-| API note | 12 px | **16 px** | 10.0 → 13.3 | 8.6 → 11.4′ | 5.7 → 7.6′ |
-| Status rail | 11 px | **14 px** | 9.1 → 11.6 | 7.8 → 10.0′ | 5.2 → 6.7′ |
-| Top rail | 18 px | 18 px | 14.9 | 12.8′ | 8.6′ |
+| Element     | Current |   TV-safe | mm on TV (current → TV-safe) |        @ 4 m |        @ 6 m |
+| ----------- | ------: | --------: | ---------------------------: | -----------: | -----------: |
+| API body    |   25 px | **32 px** |                  20.8 → 26.6 | 17.8 → 22.8′ | 11.9 → 15.2′ |
+| API code    |   19 px | **22 px** |                  15.8 → 18.3 | 13.6 → 15.7′ |  9.0 → 10.5′ |
+| CORS body   |   20 px | **26 px** |                  16.6 → 21.6 | 14.3 → 18.5′ |  9.5 → 12.4′ |
+| CORS code   |   16 px | **19 px** |                  13.3 → 15.8 | 11.4 → 13.6′ |   7.6 → 9.0′ |
+| API note    |   12 px | **16 px** |                  10.0 → 13.3 |  8.6 → 11.4′ |   5.7 → 7.6′ |
+| Status rail |   11 px | **14 px** |                   9.1 → 11.6 |  7.8 → 10.0′ |   5.2 → 6.7′ |
+| Top rail    |   18 px |     18 px |                         14.9 |        12.8′ |         8.6′ |
 
 ### Verdict
 
@@ -42,18 +42,18 @@ Decorative chrome can be smaller, but it must not carry essential information.
 
 Measured on the chosen palette:
 
-| Pair | Ratio | Verdict |
-| --- | ---: | --- |
-| Primary `#F1F3F4` on canvas | 17.81:1 | excellent |
-| Secondary `#B9C1C8` on canvas | 10.88:1 | excellent |
-| Muted `#737F89` on canvas | 4.84:1 | passes for metadata |
-| Accent `#FF633D` on canvas | 6.71:1 | passes |
-| Primary `#F1F3F4` on panel | 15.58:1 | excellent |
-| Secondary `#B9C1C8` on panel | 9.52:1 | excellent |
-| Muted `#737F89` on panel | 4.23:1 | **avoid for essential text** |
-| Panel-muted `#8A96A0` on panel | 5.74:1 | use for terminal chrome |
-| Code value `#9AA5CE` on panel | 7.14:1 | use for JSON values |
-| Accent on callout | 5.93:1 | passes |
+| Pair                           |   Ratio | Verdict                      |
+| ------------------------------ | ------: | ---------------------------- |
+| Primary `#F1F3F4` on canvas    | 17.81:1 | excellent                    |
+| Secondary `#B9C1C8` on canvas  | 10.88:1 | excellent                    |
+| Muted `#737F89` on canvas      |  4.84:1 | passes for metadata          |
+| Accent `#FF633D` on canvas     |  6.71:1 | passes                       |
+| Primary `#F1F3F4` on panel     | 15.58:1 | excellent                    |
+| Secondary `#B9C1C8` on panel   |  9.52:1 | excellent                    |
+| Muted `#737F89` on panel       |  4.23:1 | **avoid for essential text** |
+| Panel-muted `#8A96A0` on panel |  5.74:1 | use for terminal chrome      |
+| Code value `#9AA5CE` on panel  |  7.14:1 | use for JSON values          |
+| Accent on callout              |  5.93:1 | passes                       |
 
 **Rule:** `--text-muted` is for non-essential canvas metadata. On `--bg-panel`,
 use `--text-panel-muted` or `--code-value`.

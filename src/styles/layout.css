@@ -1,0 +1,184 @@
+/*
+ * Canvas, 12-column construction grid, rails and status rail.
+ */
+
+.slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 32px;
+  line-height: 1.45;
+}
+
+/* The grid is decorative and shares the content origin. */
+.slide-grid {
+  position: absolute;
+  inset: var(--grid-top) var(--margin-x) var(--grid-bottom);
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: var(--gutter);
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+.slide-grid span {
+  border-left: 1px solid var(--line-soft);
+}
+
+.slide-grid span:last-child {
+  border-right: 1px solid var(--line-soft);
+}
+
+.slide-grid::before,
+.slide-grid::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line-soft);
+}
+
+.slide-grid::before {
+  top: 0;
+}
+
+.slide-grid::after {
+  bottom: 0;
+}
+
+.slide-body {
+  position: absolute;
+  left: var(--margin-x);
+  right: var(--margin-x);
+  top: var(--content-top);
+  bottom: var(--content-bottom);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.slide-body > * {
+  flex: 0 0 auto;
+}
+
+.slide-head {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.slide-head h1 {
+  margin-top: 22px;
+}
+
+.rail {
+  position: absolute;
+  left: var(--margin-x);
+  right: var(--margin-x);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rail-top {
+  top: var(--rail-top);
+}
+
+.rail-bottom {
+  bottom: var(--rail-bottom);
+}
+
+.rail-group {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-width: 0;
+}
+
+.rail-group > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rail .rail-strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.status-rail {
+  position: absolute;
+  left: var(--margin-x);
+  right: var(--margin-x);
+  top: var(--status-top);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+}
+
+.status-item.is-current {
+  color: var(--text-primary);
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  background: var(--accent);
+}
+
+.status-sep {
+  color: var(--line-strong);
+  flex: none;
+}
+
+/* Shared vertical rhythm */
+.stack-8 > * + * {
+  margin-top: 8px;
+}
+
+.stack-16 > * + * {
+  margin-top: 16px;
+}
+
+.stack-24 > * + * {
+  margin-top: 24px;
+}
+
+.stack-32 > * + * {
+  margin-top: 32px;
+}

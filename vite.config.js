@@ -1,11 +1,13 @@
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
-import tailwindcss from '@tailwindcss/vite'
+
+const root = fileURLToPath(new URL('.', import.meta.url))
 
 export default defineConfig({
   // Relative base keeps the build portable across GitHub Pages, Netlify,
   // Vercel and plain static hosting without hard-coding a repository name.
   base: './',
-  plugins: [tailwindcss()],
   server: {
     host: true,
     port: 8000,
@@ -20,5 +22,11 @@ export default defineConfig({
     sourcemap: false,
     // Mermaid's diagram engines are large but lazy-loaded in separate chunks.
     chunkSizeWarningLimit: 1600,
+    rollupOptions: {
+      input: {
+        template: resolve(root, 'index.html'),
+        uidev14: resolve(root, 'uidev-14.html'),
+      },
+    },
   },
 })

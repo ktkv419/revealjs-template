@@ -1,185 +1,407 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1a1b26" />
+    <meta name="theme-color" content="#080a0c" />
     <meta
       name="description"
-      content="A modern reveal.js presentation template with a Tokyo Night theme."
+      content="Шаблон презентации Technical Modernism на reveal.js 6 и Vite."
     />
 
-    <title>reveal.js template</title>
+    <title>Шаблон — Technical Modernism</title>
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <script type="module" src="/src/main.js"></script>
+
+    <script type="application/json" id="deck-config">
+      {
+        "id": "template",
+        "title": "ШАБЛОН",
+        "lang": "ru",
+        "date": "2026-12-05",
+        "revision": "1.0",
+        "next": {
+          "label": "REVEAL.JS",
+          "url": "https://revealjs.com"
+        },
+        "repo": "https://github.com/ktkv419/revealjs-template"
+      }
+    </script>
   </head>
 
   <body>
     <div class="reveal">
       <div class="slides">
-        <section>
-          <h1>Beautiful presentations</h1>
-          <h2>New features</h2>
-          <ul>
-            <li>Nerd icons </li>
-            <li>
-              <code class="js"> (inline) => code("highlighting") </code>
-            </li>
-            <li>Automatic QR Code generation</li>
-            <li>and much more!</li>
-          </ul>
-        </section>
-        <section>
-          <h1>CUSTOM TOKYONIGHT THEME</h1>
-          <h2 class="fragment">THAT HAS</h2>
-          <h3 class="fragment">MULTI</h3>
-          <h4 class="fragment">LEVEL</h4>
-          <h5 class="fragment">HEADING</h5>
-          <h6 class="fragment">COLORS</h6>
-          <h6>
-            Thanks to this project
-            <a href="https://github.com/tcmmichaelb139/obsidian-tokyonight">  </a>
-            for the colorscheme!
-          </h6>
-        </section>
-        <section>
-          <section>
-            <h1>Tailwind CSS</h1>
-            <div class="grid grid-cols-2 gap-8">
-              <div>
-                <h5>Lorem, ipsum.</h5>
-                <p>
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Error quod fugiat harum
-                  modi laboriosam dignissimos, maxime possimus? Error, nihil in.
+        <!-- 01 / COVER -->
+        <section class="slide slide-cover" data-type="cover">
+          <div class="slide-body">
+            <div class="cover-layout">
+              <div class="cover-copy">
+                <h1>ШАБЛОН</h1>
+                <p class="subtitle">Reveal.js 6, Vite и один HTML-файл</p>
+                <span class="accent-line" aria-hidden="true"></span>
+                <p class="lead">
+                  Пишите слайды в index.html — навигация, нумерация и метаданные соберутся сами.
                 </p>
+
+                <div class="dimension" aria-hidden="true">
+                  <span class="dimension-line"></span>
+                  <span class="dimension-label" data-deck-field="dimension">TEMPLATE / 2026</span>
+                  <span class="dimension-line"></span>
+                </div>
+
+                <span class="stamp" data-auto="stamp"></span>
               </div>
-              <div>
-                <h5>Lorem, ipsum.</h5>
-                <p>
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Error quod fugiat harum
-                  modi laboriosam dignissimos, maxime possimus? Error, nihil in.
+
+              <figure class="qr-plate" data-qr-source="next">
+                <p class="qr-label">SCAN / NEXT</p>
+                <div class="qr-box">
+                  <img data-type="qrcode" alt="" />
+                </div>
+                <figcaption class="qr-caption">
+                  <span data-deck-field="next-label">REVEAL.JS</span>
+                  <span data-deck-field="code">TEMPLATE</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 / SECTION -->
+        <section class="slide slide-section" data-type="section">
+          <div class="slide-body">
+            <div class="section-layout">
+              <div class="section-number" data-auto="section-number" aria-hidden="true">01</div>
+              <div class="section-copy">
+                <h1>СТРУКТУРА</h1>
+                <p class="lead">
+                  Один HTML-файл, несколько архетипов слайдов и общий слой оформления.
                 </p>
-              </div>
-              <div class="col-span-2">
-                <h5>Lorem, ipsum.</h5>
-                <p>
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Error quod fugiat harum
-                  modi laboriosam dignissimos, maxime possimus? Error, nihil in.
+                <p class="note" style="margin-top: 24px">
+                  Пример: <a href="uidev-14.html">uidev-14.html</a>
                 </p>
               </div>
             </div>
-          </section>
-          <section>
-            <h1>Custom classes</h1>
-            <div class="grid grid-cols-3 gap-8">
-              <div class="border-r">
-                <h5>border-r</h5>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Illum, soluta!</p>
-              </div>
-              <div class="border-o">
-                <h5>border-o</h5>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Illum, soluta!</p>
-              </div>
-              <div class="border-y">
-                <h5>border-y</h5>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Illum, soluta!</p>
-              </div>
+            <div class="section-meta" aria-hidden="true">
+              <span data-deck-field="code">TEMPLATE</span> / <span data-deck-field="year">2026</span
+              ><br />
+              <span data-deck-field="date">2026-12-05</span> /
+              <span data-deck-field="revision">REV 1.0</span>
             </div>
-          </section>
+          </div>
         </section>
-        <section>
-          <section data-auto-animate>
-            <h1>New code highlighting!</h1>
-            <div>
-              Now also has Tokyo Night
-              <code>highlight.js</code>
-              highlighting implementation
-            </div>
-            <pre><code data-trim data-noescape>
-var foo = {
-    bar: function () {
-             alert("Hello, World!");
-         }
-};	
-					</code></pre>
-          </section>
-          <section data-auto-animate>
-            <h1>New code highlighting!</h1>
-            <h5>Inline code highlighting is now also supported!</h5>
-            <p>
-              Just wrap your code with
-              <code>&lt;code&gt;</code>
-              tag and get highlighting like this
-              <code class="js"> const foo = () => {return bar} </code>
-              !
+
+        <!-- 03 / API -->
+        <section
+          class="slide slide-api"
+          data-type="api"
+          data-command="fetch /api --json"
+          data-tags="JSON, HTTP, 200"
+        >
+          <div class="slide-body">
+            <p class="prompt">
+              <span class="prompt-mark" aria-hidden="true">$</span>
+              <span data-auto="command"></span>
             </p>
-          </section>
-        </section>
-        <section>
-          <h1>Mermaid for beautiful diagrams!</h1>
-          <div class="mermaid">
-            <pre>
-						erDiagram
-    CUSTOMER ||--o{ ORDER : ""
-    CUSTOMER {
-        string name
-        string custNumber
-        string sector
-    }
-    ORDER ||--|{ LINE-ITEM : contains
-    ORDER {
-        int orderNumber
-        string deliveryAddress
-    }
-    LINE-ITEM {
-        string productCode
-        int quantity
-        float pricePerUnit
-    }
-    ORDER ||--|{ STUDENT : contains
-    STUDENT {
-        int orderNumber
-        string deliveryAddress
-    }
-						</pre>
+
+            <header class="slide-head">
+              <h1>API</h1>
+              <p class="subtitle">Application Programming Interface</p>
+              <span class="stamp" data-auto="stamp"></span>
+            </header>
+
+            <div class="api-layout">
+              <div class="terminal">
+                <div class="terminal-head">
+                  <span>JSON / RESPONSE</span>
+                  <span class="terminal-status">200 OK</span>
+                </div>
+                <pre><code class="language-json" data-trim data-noescape>{
+  "id": 1,
+  "title": "Заголовок поста",
+  "body": "Текст поста",
+  "userId": 1
+}</code></pre>
+                <div class="terminal-foot">
+                  <span class="terminal-cursor" aria-hidden="true"></span>
+                  JSON / APPLICATION
+                </div>
+              </div>
+
+              <div class="api-side">
+                <p class="definition">
+                  это набор правил и протоколов, которые позволяют различным программам общаться
+                  друг с другом
+                </p>
+
+                <div class="callout">
+                  <b>Web API</b> — это API, доступный через интернет по протоколу HTTP
+                </div>
+
+                <p class="note">Обмен данными происходит при помощи JSON формата</p>
+              </div>
+            </div>
           </div>
-          <h4>
-            Check documentation
-            <a href="https://mermaid.js.org/config/usage.html"> here </a>
-            !
-          </h4>
         </section>
-        <section>
-          <h1>Now supports Nerd font icons!</h1>
-          <div>Nerdy project that adds icons to font itself</div>
-          <h6>
-            Checkout their site for icons like this
-            <a href="https://www.nerdfonts.com/">󰖟</a>
-            !
-          </h6>
-        </section>
-        <section>
-          <h1>Automatic QR code generation</h1>
-          <div>
-            Add
-            <code class="html">data-type="qrcode"</code>
-            to an image and set its
-            <code class="html">src</code>
-            (or
-            <code class="html">data-qr</code>
-            ) to the URL or text to encode. Codes are generated locally.
+
+        <!-- 04 / PROMISE -->
+        <section
+          class="slide slide-promise"
+          data-type="promise"
+          data-tags="PENDING, FULFILLED, REJECTED"
+        >
+          <div class="slide-body">
+            <header class="slide-head">
+              <h1>PROMISE</h1>
+              <p class="concept-intro">
+                объект в JavaScript, который представляет результат асинхронной операции
+              </p>
+            </header>
+
+            <div class="two-col">
+              <div>
+                <p class="col-title">СОСТОЯНИЯ</p>
+                <div class="item-list">
+                  <div class="item">
+                    <div class="item-term">pending</div>
+                    <div class="item-desc">операция ещё выполняется</div>
+                  </div>
+                  <div class="item">
+                    <div class="item-term">fulfilled</div>
+                    <div class="item-desc">операция завершилась успешно, есть результат</div>
+                  </div>
+                  <div class="item">
+                    <div class="item-term">rejected</div>
+                    <div class="item-desc">операция завершилась с ошибкой</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="two-col-divider" aria-hidden="true"></div>
+
+              <div>
+                <p class="col-title">ОСНОВНЫЕ МЕТОДЫ</p>
+                <div class="item-list">
+                  <div class="item">
+                    <div class="item-term">.then(result =&gt; { ... })</div>
+                    <div class="item-desc">выполняется, если операция завершилась успешно</div>
+                  </div>
+                  <div class="item">
+                    <div class="item-term">.catch(error =&gt; { ... })</div>
+                    <div class="item-desc">выполняется, если произошла ошибка</div>
+                  </div>
+                  <div class="item">
+                    <div class="item-term">.finally(() =&gt; { ... })</div>
+                    <div class="item-desc">выполняется в любом случае</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <img
-            class="r-stretch"
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
-            alt="QR code linking to revealjs.com"
-            data-type="qrcode"
-            data-qr="https://revealjs.com"
-          />
         </section>
-        <section>
-          <h1>New changes on the way!</h1>
+
+        <!-- 05 / PROCESS -->
+        <section
+          class="slide slide-process"
+          data-type="process"
+          data-command="cors --trace"
+          data-tags="ORIGIN, HTTP, ACL"
+        >
+          <div class="slide-body">
+            <p class="prompt">
+              <span class="prompt-mark" aria-hidden="true">$</span>
+              <span data-auto="command"></span>
+            </p>
+
+            <header class="slide-head">
+              <h1>КАК ЭТО РАБОТАЕТ</h1>
+              <span class="stamp" data-auto="stamp"></span>
+            </header>
+
+            <div class="process-grid">
+              <div class="process-step">
+                <div class="process-number">01 / БРАУЗЕР</div>
+                <h3>Отправляет запрос</h3>
+                <p>с заголовком <code>Origin: https://mysite.com</code></p>
+              </div>
+
+              <div class="process-step">
+                <div class="process-number">02 / СЕРВЕР</div>
+                <h3>Отвечает</h3>
+                <p>с заголовком <code>Access-Control-Allow-Origin</code></p>
+              </div>
+
+              <div class="process-step is-ok">
+                <div class="process-number">03 / РАЗРЕШЕНО</div>
+                <h3>OK</h3>
+                <p>
+                  <code>Access-Control-Allow-Origin: https://mysite.com</code><br />
+                  Браузер пропускает ответ.
+                </p>
+              </div>
+
+              <div class="process-step is-blocked">
+                <div class="process-number">04 / ЗАБЛОКИРОВАНО</div>
+                <h3>НЕТ</h3>
+                <p>Заголовок отсутствует или содержит другой origin — браузер блокирует ответ.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 / TABLE -->
+        <section class="slide slide-table" data-type="table">
+          <div class="slide-body">
+            <header class="slide-head">
+              <h1>МЕТРИКИ</h1>
+              <p class="subtitle">Что изменилось в шаблоне</p>
+            </header>
+
+            <div class="table-layout">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Метрика</th>
+                    <th class="num">Было</th>
+                    <th class="num">Стало</th>
+                    <th class="num">Δ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Шрифты</td>
+                    <td class="num">39 МБ</td>
+                    <td class="num after">0,25 МБ</td>
+                    <td class="num delta">−99%</td>
+                  </tr>
+                  <tr>
+                    <td>QR-код</td>
+                    <td>внешний API</td>
+                    <td class="after">локально</td>
+                    <td class="delta">0 запросов</td>
+                  </tr>
+                  <tr>
+                    <td>Mermaid</td>
+                    <td>2,9 МБ</td>
+                    <td class="after">лениво</td>
+                    <td class="delta">по требованию</td>
+                  </tr>
+                  <tr>
+                    <td>Chrome</td>
+                    <td>вручную</td>
+                    <td class="after">из h1</td>
+                    <td class="delta">автоматически</td>
+                  </tr>
+                  <tr>
+                    <td>HTML</td>
+                    <td>несколько файлов</td>
+                    <td class="after">один файл</td>
+                    <td class="delta">проще</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <p class="note">Данные шаблона, не вымышленная телеметрия.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07 / ERRORS -->
+        <section class="slide slide-errors" data-type="errors" data-tags="FETCH, HTTP, TRY-CATCH">
+          <div class="slide-body">
+            <header class="slide-head">
+              <h1>ОБРАБОТКА ОШИБОК</h1>
+              <span class="stamp" data-auto="stamp"></span>
+            </header>
+
+            <div class="compare-grid">
+              <div class="code-panel is-bad">
+                <div class="panel-label"><span>НИ НАДА</span><span>FETCH</span></div>
+                <pre><code class="language-js" data-trim data-noescape>fetch(url)
+  .then(response =&gt; response.json())
+  .then(data =&gt; console.log(data))</code></pre>
+                <div class="code-note">Нет проверки <code>response.ok</code>.</div>
+              </div>
+
+              <div class="code-panel is-good">
+                <div class="panel-label"><span>ЛУЧШЕ ТАК</span><span>FETCH</span></div>
+                <pre><code class="language-js" data-trim data-noescape>const response = await fetch(url)
+if (!response.ok) {
+  throw new Error(`HTTP ${response.status}`)
+}
+const data = await response.json()</code></pre>
+                <div class="code-note">HTTP-ошибка становится исключением.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08 / STATES -->
+        <section class="slide slide-states" data-type="states">
+          <div class="slide-body">
+            <header class="slide-head">
+              <h1>ТРИ СОСТОЯНИЯ</h1>
+              <p class="subtitle">Пользователь не должен видеть пустую страницу</p>
+            </header>
+
+            <div class="state-grid">
+              <div class="state-card is-loading">
+                <div class="state-label">
+                  <span>LOADING</span><span class="state-glyph">…</span>
+                </div>
+                <h3>Запрос выполняется</h3>
+                <p>Показываем скелет или индикатор загрузки.</p>
+              </div>
+
+              <div class="state-card is-success">
+                <div class="state-label">
+                  <span>SUCCESS</span><span class="state-glyph">✓</span>
+                </div>
+                <h3>Данные получены</h3>
+                <p>Отображаем результат и снимаем загрузку.</p>
+              </div>
+
+              <div class="state-card is-error">
+                <div class="state-label"><span>ERROR</span><span class="state-glyph">×</span></div>
+                <h3>Ошибка</h3>
+                <p>Показываем понятное сообщение и повтор.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 09 / CLOSING -->
+        <section class="slide slide-closing" data-type="closing">
+          <div class="slide-body">
+            <div class="closing-layout">
+              <div class="closing-copy">
+                <h1>СПАСИБО</h1>
+                <p class="subtitle">Вопросы?</p>
+                <span class="accent-line" aria-hidden="true"></span>
+                <p class="lead">Материалы и следующая лекция — по QR-коду.</p>
+
+                <div class="dimension" aria-hidden="true">
+                  <span class="dimension-line"></span>
+                  <span class="dimension-label" data-deck-field="code">TEMPLATE</span>
+                  <span class="dimension-line"></span>
+                </div>
+
+                <span class="stamp" data-auto="stamp"></span>
+              </div>
+
+              <figure class="qr-plate" data-qr-source="next">
+                <p class="qr-label">SCAN / NEXT</p>
+                <div class="qr-box">
+                  <img data-type="qrcode" alt="" />
+                </div>
+                <figcaption class="qr-caption">
+                  <span data-deck-field="next-label">REVEAL.JS</span>
+                  <span data-deck-field="code">TEMPLATE</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
         </section>
       </div>
     </div>

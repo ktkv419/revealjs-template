@@ -1,0 +1,298 @@
+/*
+ * Slide archetypes and their compositions.
+ */
+
+/* --------------------------------------------------------------------------
+ * Shared title sizes
+ * -------------------------------------------------------------------------- */
+
+.slide-cover h1,
+.slide-closing h1 {
+  font-size: 164px;
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.07em;
+}
+
+.slide-api h1 {
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.slide-section h1 {
+  font-size: 128px;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.slide-content h1,
+.slide-promise h1,
+.slide-process h1,
+.slide-table h1,
+.slide-errors h1,
+.slide-states h1 {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+.slide-cover .subtitle,
+.slide-closing .subtitle {
+  font-size: 34px;
+}
+
+/* --------------------------------------------------------------------------
+ * Cover / closing
+ * -------------------------------------------------------------------------- */
+
+.cover-layout,
+.closing-layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.cover-copy,
+.closing-copy {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 8;
+  padding-top: 32px;
+  min-height: 0;
+}
+
+.cover-copy h1,
+.closing-copy h1 {
+  margin-top: 18px;
+}
+
+.cover-copy .subtitle,
+.closing-copy .subtitle {
+  margin-top: 20px;
+}
+
+.cover-copy .lead,
+.closing-copy .lead {
+  max-width: 620px;
+}
+
+.cover-copy .dimension,
+.closing-copy .dimension {
+  margin-top: 34px;
+}
+
+.cover-copy .stamp,
+.closing-copy .stamp {
+  align-self: flex-start;
+  margin-top: 28px;
+}
+
+.cover-layout .qr-plate,
+.closing-layout .qr-plate {
+  grid-column: span 4;
+}
+
+.slide-cover .qr-plate,
+.slide-closing .qr-plate {
+  padding-top: 32px;
+}
+
+/* On the cover the QR plate is a sibling of the copy, so its own border is
+ * the only divider. Keep the caption aligned to the 240 px plate. */
+.slide-cover .qr-caption,
+.slide-closing .qr-caption {
+  width: 240px;
+}
+
+/* --------------------------------------------------------------------------
+ * Section divider
+ * -------------------------------------------------------------------------- */
+
+.section-layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  align-items: center;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.section-number {
+  grid-column: span 4;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: 320px;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+  -webkit-text-stroke: 1px var(--line-strong);
+  user-select: none;
+}
+
+.section-copy {
+  grid-column: span 8;
+  align-self: center;
+  padding-left: 24px;
+}
+
+.section-copy h1 {
+  margin-top: 18px;
+}
+
+.section-copy .lead {
+  margin-top: 28px;
+  max-width: 720px;
+}
+
+.section-meta {
+  position: absolute;
+  right: var(--margin-x);
+  bottom: calc(var(--content-bottom) + 8px);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+ * API / code slide
+ * -------------------------------------------------------------------------- */
+
+.api-layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 32px;
+  align-items: start;
+}
+
+.api-layout .terminal {
+  grid-column: span 7;
+}
+
+.api-side {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-left: 1px solid var(--line-strong);
+  padding-left: 32px;
+  min-height: 0;
+}
+
+.definition {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 32px;
+  line-height: 1.45;
+}
+
+.api-side .callout {
+  font-size: 28px;
+}
+
+.api-side .note {
+  margin-top: 0;
+}
+
+/* Full-width code focus for slides whose main artefact is a code block. */
+.code-focus {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 28px;
+  overflow: hidden;
+}
+
+.code-focus .terminal,
+.code-focus .code-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* A named list of terms without the two-column split. */
+.content-rows {
+  margin-top: 24px;
+}
+
+/* --------------------------------------------------------------------------
+ * Promise / concept slide
+ * -------------------------------------------------------------------------- */
+
+.concept-intro {
+  max-width: 1000px;
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 30px;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+ * Process slide
+ * -------------------------------------------------------------------------- */
+
+.process-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* --------------------------------------------------------------------------
+ * Table slide
+ * -------------------------------------------------------------------------- */
+
+.table-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* --------------------------------------------------------------------------
+ * Errors / bad-good slide
+ * -------------------------------------------------------------------------- */
+
+.errors-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* --------------------------------------------------------------------------
+ * States slide
+ * -------------------------------------------------------------------------- */
+
+.states-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* --------------------------------------------------------------------------
+ * Closing
+ * -------------------------------------------------------------------------- */
+
+.slide-closing .closing-copy {
+  padding-top: 32px;
+}
+
+/* --------------------------------------------------------------------------
+ * Small screens: reveal scales the 1600 × 900 canvas, so no additional
+ * breakpoints are needed for the presentation itself. The tools UI is
+ * handled separately.
+ * -------------------------------------------------------------------------- */

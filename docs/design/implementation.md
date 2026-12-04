@@ -1,5 +1,9 @@
 # Implementation handoff — reveal.js
 
+> **Status:** implemented. This document is retained as the implementation
+> reference; the current source in `src/` and the two deck HTML files are
+> authoritative.
+
 This document is for the next session. It describes what to build, not a finished
 implementation. No reveal.js code has been changed by the design work.
 
@@ -24,17 +28,17 @@ The template repo is already on the modern foundation:
 - Tailwind 4 available, but not required for the layout system
 - no Gulp and no Tailwind CDN
 
-The design layer is still the Tokyo Night theme. It should be **replaced**, not
-restyled. The main files to replace or rewrite are:
+The design layer has been replaced by the Signal theme. The main files that were
+replaced or rewritten are:
 
-| File | Action |
-| --- | --- |
-| `src/styles/tokyo-night.css` | replace with the new token/base/theme layer |
-| `src/styles/highlight-tokyo-night.css` | replace with the new code theme |
-| `src/styles/fonts.css` | add Manrope, IBM Plex Sans/Mono and Saira Stencil One |
-| `src/main.js` | new reveal config, plugin set and font imports |
-| `index.html` | replace the demo content with uidev-14 |
-| `src/styles/chalkboard-overrides.css` | remove or turn into optional tools styling |
+| File                                   | Action                                                |
+| -------------------------------------- | ----------------------------------------------------- |
+| `src/styles/tokyo-night.css`           | replace with the new token/base/theme layer           |
+| `src/styles/highlight-tokyo-night.css` | replace with the new code theme                       |
+| `src/styles/fonts.css`                 | add Manrope, IBM Plex Sans/Mono and Saira Stencil One |
+| `src/main.js`                          | new reveal config, plugin set and font imports        |
+| `index.html`                           | replace the demo content with uidev-14                |
+| `src/styles/chalkboard-overrides.css`  | remove or turn into optional tools styling            |
 
 The design itself is framework-independent; the tokens and layouts work with any
 reveal.js 6 setup. If the working tree is ever reset to the old reveal.js 5/Gulp
@@ -116,8 +120,8 @@ If the deck is Russian, set `<html lang="ru">`.
 ```html
 <section class="slide slide-api">
   <div class="slide-grid" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span> <span></span
+    ><span></span><span></span><span></span><span></span><span></span>
   </div>
 
   <header class="rail rail-top">
@@ -235,12 +239,12 @@ The values are documented, not final code. Keep them in `tokens.css`, not in
 
 Self-host WOFF2 subsets wherever possible:
 
-| Family | Weights | Subsets | Licence |
-| --- | --- | --- | --- |
-| Manrope | 600/700/800 | Latin + Cyrillic | OFL |
-| IBM Plex Sans | 400/500/600 | Latin + Cyrillic | OFL |
-| IBM Plex Mono | 400/500 | Latin + Cyrillic | OFL |
-| Saira Stencil One | 400 | Latin only | OFL |
+| Family            | Weights     | Subsets          | Licence |
+| ----------------- | ----------- | ---------------- | ------- |
+| Manrope           | 600/700/800 | Latin + Cyrillic | OFL     |
+| IBM Plex Sans     | 400/500/600 | Latin + Cyrillic | OFL     |
+| IBM Plex Mono     | 400/500     | Latin + Cyrillic | OFL     |
+| Saira Stencil One | 400         | Latin only       | OFL     |
 
 Google Fonts references:
 

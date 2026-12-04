@@ -65,12 +65,12 @@ Keep the language Russian. Verify Cyrillic rendering in Manrope and IBM Plex.
 - Prompt: `$ cors --trace`
 - Stamp: `CORS / 03`
 
-| Step | Label | Headline | Body |
-| --- | --- | --- | --- |
-| 01 | `БРАУЗЕР` | `Отправляет запрос` | `с заголовком Origin: https://mysite.com` |
-| 02 | `СЕРВЕР` | `Отвечает` | `с заголовком Access-Control-Allow-Origin` |
-| 03 | `РАЗРЕШЕНО` | `OK` | `Access-Control-Allow-Origin: https://mysite.com` + `Браузер пропускает ответ.` |
-| 04 | `ЗАБЛОКИРОВАНО` | `НЕТ` | `Заголовок отсутствует или содержит другой origin — браузер блокирует ответ.` |
+| Step | Label           | Headline            | Body                                                                            |
+| ---- | --------------- | ------------------- | ------------------------------------------------------------------------------- |
+| 01   | `БРАУЗЕР`       | `Отправляет запрос` | `с заголовком Origin: https://mysite.com`                                       |
+| 02   | `СЕРВЕР`        | `Отвечает`          | `с заголовком Access-Control-Allow-Origin`                                      |
+| 03   | `РАЗРЕШЕНО`     | `OK`                | `Access-Control-Allow-Origin: https://mysite.com` + `Браузер пропускает ответ.` |
+| 04   | `ЗАБЛОКИРОВАНО` | `НЕТ`               | `Заголовок отсутствует или содержит другой origin — браузер блокирует ответ.`   |
 
 - Allowed mark: filled orange 12 px square.
 - Blocked mark: hollow muted 12 px square.

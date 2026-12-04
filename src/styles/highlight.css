@@ -1,0 +1,87 @@
+/*
+ * Code highlighting for the Signal edition.
+ * Replaces the old Tokyo Night highlight theme.
+ */
+
+.hljs {
+  color: var(--code-string);
+  background: transparent;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: var(--code-comment);
+  font-style: normal;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-section,
+.hljs-link,
+.hljs-doctag,
+.hljs-type,
+.hljs-name,
+.hljs-strong {
+  color: var(--accent);
+}
+
+.hljs-string,
+.hljs-title,
+.hljs-attr,
+.hljs-attribute,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition,
+.hljs-template-tag,
+.hljs-template-variable {
+  color: var(--code-string);
+}
+
+.hljs-number,
+.hljs-regexp,
+.hljs-variable,
+.hljs-selector-attr,
+.hljs-selector-pseudo,
+.hljs-selector-class,
+.hljs-selector-id,
+.hljs-meta,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-params {
+  color: var(--code-value);
+}
+
+.hljs-subst,
+.hljs-function,
+.hljs-class .hljs-title,
+.hljs-title.class_,
+.hljs-title.function_ {
+  color: var(--code-key);
+}
+
+.hljs-punctuation,
+.hljs-operator {
+  color: var(--code-key);
+}
+
+.hljs-deletion {
+  color: var(--status-danger);
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 600;
+}
+
+/* Inline code should read as a chip, not as a broken sentence. */
+.reveal p code,
+.reveal li code,
+.reveal td code {
+  padding: 1px 5px;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+}

@@ -1,14 +1,16 @@
-import '@fontsource-variable/fira-code'
-
 import './styles/fonts.css'
-import './styles/tailwind.css'
 import 'reveal.js/reset.css'
 import 'reveal.js/reveal.css'
-import './styles/tokyo-night.css'
-import './styles/highlight-tokyo-night.css'
+import './styles/tokens.css'
+import './styles/base.css'
+import './styles/layout.css'
+import './styles/components.css'
+import './styles/slides.css'
+import './styles/highlight.css'
 import './vendor/chalkboard/style.css'
 import './vendor/customcontrols/style.css'
-import './styles/chalkboard-overrides.css'
+import './styles/tools.css'
+import './styles/print.css'
 
 import Reveal from 'reveal.js'
 import RevealHighlight from 'reveal.js/plugin/highlight'
@@ -24,49 +26,14 @@ import './vendor/customcontrols/plugin.js'
 
 import mermaidPlugin from './plugins/mermaid.js'
 import qrcodePlugin from './plugins/qrcode.js'
+import { readDeckConfig } from './deck/config.js'
+import { applyDeckChrome } from './deck/chrome.js'
 
-const colors = {
-  blue0: 'rgb(61, 89, 161)',
-  blue: 'rgb(122, 162, 247)',
-  cyan: 'rgb(125, 207, 255)',
-  magenta: 'rgb(187, 154, 247)',
-  orange: 'rgb(255, 158, 100)',
-  yellow: 'rgb(224, 175, 104)',
-  green: 'rgb(158, 206, 106)',
-  teal: 'rgb(26, 188, 156)',
-  red: 'rgb(255, 117, 127)',
-  red1: 'rgb(219, 75, 75)',
-  fg: 'rgb(192, 202, 245)',
-  bg: 'rgb(26, 27, 38)',
-}
+const deck = readDeckConfig()
+applyDeckChrome(deck)
 
-const markerCursor = 'url("img/boardmarker-black.png"), auto'
-const chalkCursor = 'url("img/chalk-white.png"), auto'
-const SPONGE_SRC = 'img/sponge.png'
-
-// The plugin starts on color index 0. Keep the visible foreground first and
-// the background-colored swatch last so the first stroke is never invisible.
-const boardmarkers = [
-  colors.fg,
-  colors.blue,
-  colors.red,
-  colors.green,
-  colors.yellow,
-  colors.teal,
-  colors.orange,
-  colors.bg,
-].map((color) => ({ color, cursor: markerCursor }))
-
-const chalks = [
-  colors.fg,
-  colors.blue,
-  colors.red,
-  colors.green,
-  colors.yellow,
-  colors.teal,
-  colors.orange,
-  colors.bg,
-].map((color) => ({ color, cursor: chalkCursor }))
+const toolsEnabled = document.body.classList.contains('tools-enabled')
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Reveal 6's ESM build does not create a global by itself. Expose it for
 // console access and for slides that use inline Reveal.* calls.
@@ -74,8 +41,8 @@ window.Reveal = Reveal
 
 const highlightPlugin = RevealHighlight()
 
-// reveal.js 6 only highlights block code by default. The original template
-// also highlighted inline <code> elements, so keep that behaviour.
+// reveal.js 6 only highlights block code by default. The template also
+// highlights inline <code> elements.
 const inlineHighlightPlugin = () => ({
   id: 'inline-highlight',
   init(reveal) {
@@ -92,7 +59,40 @@ const inlineHighlightPlugin = () => ({
   },
 })
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const TOOL_COLORS = {
+  primary: '#f1f3f4',
+  accent: '#ff633d',
+  value: '#9aa5ce',
+  ok: '#b6e65a',
+  warn: '#ffb020',
+  danger: '#f04452',
+  canvas: '#080a0c',
+}
+
+const markerCursor = 'url("img/tools/marker.svg") 4 28, auto'
+const chalkCursor = 'url("img/tools/chalk.svg") 4 28, auto'
+const SPONGE_SRC = 'img/tools/eraser.svg'
+
+const boardmarkers = [
+  TOOL_COLORS.primary,
+  TOOL_COLORS.accent,
+  TOOL_COLORS.value,
+  TOOL_COLORS.ok,
+  TOOL_COLORS.warn,
+  TOOL_COLORS.danger,
+  TOOL_COLORS.canvas,
+].map((color) => ({ color, cursor: markerCursor }))
+
+const chalks = [
+  TOOL_COLORS.primary,
+  TOOL_COLORS.accent,
+  TOOL_COLORS.value,
+  TOOL_COLORS.ok,
+  TOOL_COLORS.warn,
+  TOOL_COLORS.danger,
+  TOOL_COLORS.canvas,
+].map((color) => ({ color, cursor: chalkCursor }))
+
 const CHALKBOARD_ERASER_RADIUS = 16
 
 function chalkboardScale() {
@@ -104,7 +104,7 @@ function chalkboardScale() {
 // size of the area erased in slide coordinates. Keep it in slide space and
 // update it through the plugin's public configure() API.
 function syncChalkboardEraser() {
-  if (!Reveal.isReady() || !window.RevealChalkboard) return
+  if (!toolsEnabled || !Reveal.isReady() || !window.RevealChalkboard) return
 
   window.RevealChalkboard.configure({
     eraser: {
@@ -117,54 +117,49 @@ function syncChalkboardEraser() {
 
 function eraserCursor(radius) {
   // The plugin clears a circle centered at pointer + radius. Build a cursor
-  // whose sponge sits exactly on that center and whose hotspot accounts for it.
+  // whose ring sits exactly on that center and whose hotspot accounts for it.
   const size = Math.max(64, Math.ceil(radius * 2 + 16))
   const center = size / 2
-  const spongeWidth = Math.max(24, radius * 2)
-  const spongeHeight = Math.max(16, radius * 1.25)
-  const x = center - spongeWidth / 2
-  const y = center - spongeHeight / 2
   const hotspot = Math.max(0, Math.round(center - radius))
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-      <rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${spongeWidth.toFixed(2)}" height="${spongeHeight.toFixed(2)}" rx="4" fill="#e0af68" stroke="#1a1b26" stroke-width="2"/>
-      <path d="M${(x + 8).toFixed(2)} ${(y + spongeHeight * 0.35).toFixed(2)}h${(spongeWidth - 16).toFixed(2)}M${(x + 8).toFixed(2)} ${(y + spongeHeight * 0.65).toFixed(2)}h${(spongeWidth - 24).toFixed(2)}" stroke="#1a1b26" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="${center}" cy="${center}" r="${radius}" fill="rgba(255,99,61,.08)" stroke="#ff633d" stroke-width="1.5"/>
+      <rect x="${center - 5}" y="${center - 5}" width="10" height="10" fill="#ff633d"/>
     </svg>
   `
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${hotspot} ${hotspot}, auto`
 }
 
 function isEraserCursor(cursor) {
-  return cursor.includes('sponge.png') || cursor.includes('e0af68')
+  return cursor.includes('sponge.png') || cursor.includes('ff633d')
+}
+
+function canvasLayers() {
+  return [
+    document.querySelector('#chalkboard canvas'),
+    document.querySelector('#notescanvas canvas'),
+  ].filter(Boolean)
 }
 
 function syncEraserCursors() {
-  if (!Reveal.isReady()) return
+  if (!toolsEnabled || !Reveal.isReady()) return
 
-  const canvases = [
-    document.querySelector('#chalkboard canvas'),
-    document.querySelector('#notescanvas canvas'),
-  ]
   const radius = CHALKBOARD_ERASER_RADIUS * chalkboardScale()
-
-  canvases.forEach((canvas) => {
-    if (!canvas || !isEraserCursor(canvas.style.cursor)) return
+  canvasLayers().forEach((canvas) => {
+    if (!isEraserCursor(canvas.style.cursor)) return
     canvas.style.cursor = eraserCursor(radius)
   })
 }
 
 function watchEraserCursors() {
-  const canvases = [
-    document.querySelector('#chalkboard canvas'),
-    document.querySelector('#notescanvas canvas'),
-  ]
+  if (!toolsEnabled) return
 
-  canvases.forEach((canvas) => {
-    if (!canvas) return
+  canvasLayers().forEach((canvas) => {
     const sync = () => {
       if (!isEraserCursor(canvas.style.cursor)) return
       canvas.style.cursor = eraserCursor(CHALKBOARD_ERASER_RADIUS * chalkboardScale())
     }
+
     sync()
     new MutationObserver(sync).observe(canvas, {
       attributes: true,
@@ -174,6 +169,10 @@ function watchEraserCursors() {
 }
 
 function enhanceChalkboardPalette() {
+  if (!toolsEnabled) return
+
+  const russian = deck.lang === 'ru'
+
   document.querySelectorAll('.palette li[data-color], .palette li[data-eraser]').forEach((item) => {
     if (item.dataset.enhanced === 'true') return
     item.dataset.enhanced = 'true'
@@ -184,8 +183,12 @@ function enhanceChalkboardPalette() {
       item.setAttribute(
         'aria-label',
         item.hasAttribute('data-eraser')
-          ? 'Eraser'
-          : `Select color ${Number(item.dataset.color) + 1}`,
+          ? russian
+            ? 'Ластик'
+            : 'Eraser'
+          : russian
+            ? `Цвет ${Number(item.dataset.color) + 1}`
+            : `Select color ${Number(item.dataset.color) + 1}`,
       )
     }
 
@@ -204,7 +207,10 @@ function enhanceChalkboardPalette() {
 
   document.querySelectorAll('.boardhandle a').forEach((link) => {
     if (!link.hasAttribute('aria-label')) {
-      link.setAttribute('aria-label', link.title || 'Board navigation')
+      link.setAttribute(
+        'aria-label',
+        link.title || (russian ? 'Навигация по доскам' : 'Board navigation'),
+      )
     }
   })
 }
@@ -216,11 +222,13 @@ function enhanceCustomControls() {
   const toggle = controls.querySelector(':scope > button')
   if (toggle) {
     toggle.setAttribute('type', 'button')
-    toggle.setAttribute('aria-label', toggle.title || 'Show/hide controls')
+    toggle.setAttribute('aria-label', toggle.title || 'Показать или скрыть инструменты')
     toggle.setAttribute('aria-expanded', String(!controls.classList.contains('collapsed')))
+
     const syncExpanded = () => {
       toggle.setAttribute('aria-expanded', String(!controls.classList.contains('collapsed')))
     }
+
     toggle.addEventListener('click', syncExpanded)
     window.addEventListener('resize', syncExpanded, { passive: true })
   }
@@ -240,6 +248,45 @@ function enhanceCustomControls() {
   })
 }
 
+const icon = (paths) => `
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+    ${paths}
+  </svg>
+`
+
+const controls = [
+  {
+    icon: icon('<path d="M5 5l14 14M19 5L5 19"/>'),
+    title: 'Очистить доску (DEL)',
+    action: 'RevealChalkboard.clear();',
+  },
+  {
+    icon: icon('<rect x="3" y="5" width="18" height="14"/><path d="M7 15l4-6 4 6M8 9h8"/>'),
+    title: 'Доска (B)',
+    action: 'RevealChalkboard.toggleChalkboard();',
+  },
+  {
+    icon: icon('<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 13h8M8 17h6"/>'),
+    title: 'Заметки (C)',
+    action: 'RevealChalkboard.toggleNotesCanvas();',
+  },
+]
+
+const plugins = [
+  RevealMarkdown,
+  highlightPlugin,
+  inlineHighlightPlugin(),
+  RevealNotes,
+  RevealSearch,
+  RevealZoom,
+  mermaidPlugin(),
+  qrcodePlugin(),
+]
+
+if (toolsEnabled) {
+  plugins.push(window.RevealChalkboard, window.RevealCustomControls)
+}
+
 window.addEventListener(
   'resize',
   () => {
@@ -250,6 +297,10 @@ window.addEventListener(
 )
 
 Reveal.on('ready', () => {
+  document.body.classList.add('reveal-ready')
+
+  if (!toolsEnabled) return
+
   syncChalkboardEraser()
   watchEraserCursors()
   enhanceChalkboardPalette()
@@ -257,78 +308,68 @@ Reveal.on('ready', () => {
 })
 
 Reveal.initialize({
+  width: 1600,
+  height: 900,
+  margin: 0,
+  center: false,
   hash: true,
+
+  // The rails and status rail are the navigation chrome.
+  controls: false,
+  progress: false,
+  slideNumber: false,
+
+  transition: reducedMotion ? 'none' : 'fade',
+  transitionSpeed: 'fast',
+  backgroundTransition: 'none',
+
   // reveal.js 6 can create slide backgrounds from a window load handler before
   // its own setup has run on narrow screens. Disabling the scroll view keeps
-  // the original scaled-slide mobile behaviour and avoids that upstream race.
+  // the scaled-slide mobile behaviour and avoids that upstream race.
   scrollActivationWidth: null,
-  slideNumber: true,
-  transition: reducedMotion ? 'none' : 'slide',
-  backgroundTransition: reducedMotion ? 'none' : 'fade',
-  plugins: [
-    RevealMarkdown,
-    highlightPlugin,
-    inlineHighlightPlugin(),
-    RevealNotes,
-    RevealSearch,
-    RevealZoom,
-    mermaidPlugin(),
-    qrcodePlugin(),
-    window.RevealChalkboard,
-    window.RevealCustomControls,
-  ],
-  customcontrols: {
-    collapseIcon: '<span aria-hidden="true">\uf077</span>',
-    expandIcon: '<span aria-hidden="true">\uf078</span>',
-    controls: [
-      {
-        icon: '<div>\uf00d</div>',
-        title: 'Clear canvas (DEL)',
-        action: 'RevealChalkboard.clear();',
-      },
-      {
-        icon: '<div>\uf01f</div>',
-        title: 'Toggle chalkboard (B)',
-        action: 'RevealChalkboard.toggleChalkboard();',
-      },
-      {
-        icon: '<div>\uf05f</div>',
-        title: 'Toggle notes canvas (C)',
-        action: 'RevealChalkboard.toggleNotesCanvas();',
-      },
-    ],
-  },
-  chalkboard: {
-    // Notes canvas stays transparent over the slides; the chalkboard uses the
-    // darker board texture. The plugin's canvas grid is disabled so only the
-    // single background grid is visible and stays aligned.
-    background: ['rgba(0, 0, 0, 0)', 'img/blackboard.png'],
-    grid: false,
-    rememberColor: [true, true],
-    boardmarkerWidth: 5,
-    boardmarkers,
-    chalks,
-    eraser: {
-      src: SPONGE_SRC,
-      // Slide-space radius; scaled to the drawing canvas on every resize.
-      radius: 16,
-    },
-  },
+
+  plugins,
+
+  ...(toolsEnabled
+    ? {
+        customcontrols: {
+          collapseIcon: icon('<path d="M6 9l6 6 6-6"/>'),
+          expandIcon: icon('<path d="M6 15l6-6 6 6"/>'),
+          controls,
+        },
+        chalkboard: {
+          // Notes stay transparent over the slide. The board is a solid
+          // near-black surface with a single accent rule; no grid texture.
+          background: ['rgba(0, 0, 0, 0)', 'img/tools/board.svg'],
+          grid: false,
+          rememberColor: [true, true],
+          boardmarkerWidth: 4,
+          chalkWidth: 6,
+          boardmarkers,
+          chalks,
+          eraser: {
+            src: SPONGE_SRC,
+            // Slide-space radius; scaled to the drawing canvas on resize.
+            radius: CHALKBOARD_ERASER_RADIUS,
+          },
+        },
+      }
+    : {}),
+
   mermaid: {
     securityLevel: 'strict',
-    theme: 'dark',
+    theme: 'base',
     themeVariables: {
       darkMode: true,
-      textColor: colors.fg,
-      background: colors.bg,
-      mainBkg: colors.bg,
-      lineColor: colors.fg,
-      fontSize: '12px',
-    },
-    er: {
-      minEntityWidth: 80,
-      minEntityHeight: 50,
-      entityPadding: 8,
+      background: TOOL_COLORS.canvas,
+      primaryColor: '#151b21',
+      primaryTextColor: TOOL_COLORS.primary,
+      primaryBorderColor: '#242d35',
+      secondaryColor: '#151b21',
+      tertiaryColor: '#0d1115',
+      lineColor: '#737f89',
+      fontFamily: 'IBM Plex Mono, monospace',
+      fontSize: '18px',
     },
   },
 })

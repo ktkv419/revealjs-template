@@ -6,21 +6,21 @@ the earlier Tokyo Night visual layer entirely.
 
 ## 1. Canvas and grid
 
-| Property | Value |
-| --- | --- |
-| Aspect ratio | 16:9 |
-| Design canvas | **1600 × 900** |
-| Outer margins | **80 px** left/right, **64 px** top/bottom |
-| Grid | **12 columns** |
-| Gutters | **24 px** |
-| Column width | **98 px** |
-| Content width | **1440 px** |
-| Content area (content slides) | x 80–1520, y 120–800 |
-| Top rail | y 40 |
-| Status rail | y 64 (top border) |
-| Grid overlay | x 80–1520, y 64–836 |
-| Bottom rail | y 860 |
-| Baseline unit | **8 px** |
+| Property                      | Value                                      |
+| ----------------------------- | ------------------------------------------ |
+| Aspect ratio                  | 16:9                                       |
+| Design canvas                 | **1600 × 900**                             |
+| Outer margins                 | **80 px** left/right, **64 px** top/bottom |
+| Grid                          | **12 columns**                             |
+| Gutters                       | **24 px**                                  |
+| Column width                  | **98 px**                                  |
+| Content width                 | **1440 px**                                |
+| Content area (content slides) | x 80–1520, y 120–800                       |
+| Top rail                      | y 40                                       |
+| Status rail                   | y 64 (top border)                          |
+| Grid overlay                  | x 80–1520, y 64–836                        |
+| Bottom rail                   | y 860                                      |
+| Baseline unit                 | **8 px**                                   |
 
 Grid math:
 
@@ -70,35 +70,35 @@ industrial orange. No gradients, no glow, no glass.
 
 ### Semantic tokens
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--bg-canvas` | `#080A0C` | slide background |
-| `--bg-raised` | `#0D1115` | alternate surface |
-| `--bg-panel` | `#151B21` | terminal, code, callout panels |
-| `--line-strong` | `#242D35` | structural rules |
-| `--line-soft` | `#1A222A` | grid, fine rules |
-| `--text-primary` | `#F1F3F4` | headlines, primary text |
-| `--text-secondary` | `#B9C1C8` | body, status rail, notes |
-| `--text-muted` | `#737F89` | metadata on canvas only |
-| `--text-panel-muted` | `#8A96A0` | terminal chrome on the panel (5.74:1) |
-| `--accent` | `#FF633D` | signal, key data, prompt, allowed state |
-| `--accent-soft` | `rgb(255 99 61 / 0.12)` | callout background |
-| `--accent-contrast` | `#080A0C` | text on solid accent |
-| `--code-key` | `#F1F3F4` | JSON keys, code punctuation |
-| `--code-value` | `#9AA5CE` | JSON values (7.14:1 on panel) |
-| `--code-string` | `#B9C1C8` | strings, plain code |
-| `--code-prompt` | `#FF633D` | `$` prompt |
-| `--code-comment` | `#8A96A0` | comments, line numbers |
-| `--focus-ring` | `#FF633D` | keyboard focus |
-| `--selection-bg` | `rgb(255 99 61 / 0.25)` | text selection |
+| Token                | Value                   | Use                                     |
+| -------------------- | ----------------------- | --------------------------------------- |
+| `--bg-canvas`        | `#080A0C`               | slide background                        |
+| `--bg-raised`        | `#0D1115`               | alternate surface                       |
+| `--bg-panel`         | `#151B21`               | terminal, code, callout panels          |
+| `--line-strong`      | `#242D35`               | structural rules                        |
+| `--line-soft`        | `#1A222A`               | grid, fine rules                        |
+| `--text-primary`     | `#F1F3F4`               | headlines, primary text                 |
+| `--text-secondary`   | `#B9C1C8`               | body, status rail, notes                |
+| `--text-muted`       | `#737F89`               | metadata on canvas only                 |
+| `--text-panel-muted` | `#8A96A0`               | terminal chrome on the panel (5.74:1)   |
+| `--accent`           | `#FF633D`               | signal, key data, prompt, allowed state |
+| `--accent-soft`      | `rgb(255 99 61 / 0.12)` | callout background                      |
+| `--accent-contrast`  | `#080A0C`               | text on solid accent                    |
+| `--code-key`         | `#F1F3F4`               | JSON keys, code punctuation             |
+| `--code-value`       | `#9AA5CE`               | JSON values (7.14:1 on panel)           |
+| `--code-string`      | `#B9C1C8`               | strings, plain code                     |
+| `--code-prompt`      | `#FF633D`               | `$` prompt                              |
+| `--code-comment`     | `#8A96A0`               | comments, line numbers                  |
+| `--focus-ring`       | `#FF633D`               | keyboard focus                          |
+| `--selection-bg`     | `rgb(255 99 61 / 0.25)` | text selection                          |
 
 Optional status colours, not used by the Versatile default:
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--status-ok` | `#B6E65A` | positive state if a deck needs it |
-| `--status-warn` | `#FFB020` | warning |
-| `--status-danger` | `#F04452` | critical |
+| Token             | Value     | Use                               |
+| ----------------- | --------- | --------------------------------- |
+| `--status-ok`     | `#B6E65A` | positive state if a deck needs it |
+| `--status-warn`   | `#FFB020` | warning                           |
+| `--status-danger` | `#F04452` | critical                          |
 
 The Versatile default uses orange for both "allowed" and emphasis, plus an
 orange filled square / hollow square distinction. Do not rely on colour alone.
@@ -107,20 +107,20 @@ orange filled square / hollow square distinction. Do not rely on colour alone.
 
 Measured with WCAG relative luminance:
 
-| Pair | Ratio |
-| --- | --- |
-| `--text-primary` on canvas | **17.81:1** |
-| `--text-secondary` on canvas | **10.88:1** |
-| `--text-muted` on canvas | **4.84:1** |
-| `--accent` on canvas | **6.71:1** |
-| `--text-primary` on panel | **15.58:1** |
-| `--text-secondary` on panel | **9.52:1** |
-| `--text-muted` on panel | **4.23:1** — do not use for essential text |
-| `--text-panel-muted` on panel | **5.74:1** |
-| `--code-value` on panel | **7.14:1** |
-| `--accent` on panel | **5.87:1** |
-| `--text-primary` on callout | **15.74:1** |
-| `--accent` on callout | **5.93:1** |
+| Pair                          | Ratio                                      |
+| ----------------------------- | ------------------------------------------ |
+| `--text-primary` on canvas    | **17.81:1**                                |
+| `--text-secondary` on canvas  | **10.88:1**                                |
+| `--text-muted` on canvas      | **4.84:1**                                 |
+| `--accent` on canvas          | **6.71:1**                                 |
+| `--text-primary` on panel     | **15.58:1**                                |
+| `--text-secondary` on panel   | **9.52:1**                                 |
+| `--text-muted` on panel       | **4.23:1** — do not use for essential text |
+| `--text-panel-muted` on panel | **5.74:1**                                 |
+| `--code-value` on panel       | **7.14:1**                                 |
+| `--accent` on panel           | **5.87:1**                                 |
+| `--text-primary` on callout   | **15.74:1**                                |
+| `--accent` on callout         | **5.93:1**                                 |
 
 Rule: `--text-muted` is only for non-essential metadata on the canvas. On the
 dark panel, use `--text-panel-muted` or `--code-value`.
@@ -142,12 +142,12 @@ component rules. A future edition should be a small token override, for example:
 
 ### Families
 
-| Role | Family | Weights | Cyrillic | Notes |
-| --- | --- | --- | --- | --- |
-| Display | **Manrope** | 600/700/800 | yes | headlines, titles |
-| Body | **IBM Plex Sans** | 400/500/600 | yes | paragraphs, definitions |
-| Mono | **IBM Plex Mono** | 400/500 | yes | labels, code, status, metadata |
-| Stencil accent | **Saira Stencil One** | 400 | **no** | Latin-only kickers, stamps |
+| Role           | Family                | Weights     | Cyrillic | Notes                          |
+| -------------- | --------------------- | ----------- | -------- | ------------------------------ |
+| Display        | **Manrope**           | 600/700/800 | yes      | headlines, titles              |
+| Body           | **IBM Plex Sans**     | 400/500/600 | yes      | paragraphs, definitions        |
+| Mono           | **IBM Plex Mono**     | 400/500     | yes      | labels, code, status, metadata |
+| Stencil accent | **Saira Stencil One** | 400         | **no**   | Latin-only kickers, stamps     |
 
 Do **not** use Space Grotesk, Anton or Special Elite for Russian text. They have
 no Cyrillic coverage. Oswald was only used in the archived G3 experiment.
@@ -160,30 +160,30 @@ with `font-display: swap`. Keep the Google Fonts URLs as the fallback reference.
 The target is a 60-inch TV at 4–6 m. Sizes below are design pixels on the
 1600 × 900 canvas. See [readability.md](readability.md) for the angular math.
 
-| Role | Size | Weight | Line height | Tracking | Colour |
-| --- | ---: | ---: | ---: | ---: | --- |
-| Cover title | **164 px** | 800 | 0.84 | -0.07em | primary |
-| API title | **96 px** | 800 | 0.90 | -0.06em | primary |
-| CORS / slide title | **64 px** | 800 | 1.02 | -0.05em | primary |
-| Cover subtitle | **34 px** | 400 | 1.35 | 0 | secondary |
-| Subtitle | **30 px** | 400 | 1.35 | 0 | secondary |
-| API body / definition | **32 px** | 400 | 1.45 | 0 | secondary |
-| CORS body | **26 px** | 400 | 1.40 | 0 | secondary |
-| Callout | **28 px** | 400 | 1.40 | 0 | primary |
-| Code | **22 px** | 400 | 1.55 | 0 | code tokens |
-| Inline code | **19 px** | 400 | 1.40 | 0 | primary |
-| Note / metadata | **16 px** | 400 | 1.50 | 0.08em | secondary, uppercase |
-| Kicker | **18 px** | 400 | 1.30 | 0.12em | accent, uppercase, stencil |
-| Stamp | **13 px** | 400 | 1.20 | 0.12em | accent, uppercase, stencil |
-| Status rail | **14 px** | 400 | 1.00 | 0.06em | secondary, uppercase, mono |
-| Top / bottom rail | **18 px** | 400 | 1.00 | 0.08em | muted, uppercase, mono |
-| Prompt | **16 px** | 400 | 1.40 | 0.02em | secondary, mono |
-| Terminal head | **15 px** | 400 | 1.40 | 0.08em | panel-muted, uppercase |
-| Terminal foot | **14 px** | 400 | 1.40 | 0.08em | panel-muted, uppercase |
-| Process number | **15 px** | 400 | 1.30 | 0.08em | accent, uppercase, mono |
-| Process headline | **30 px** | 700 | 1.05 | -0.02em | primary |
-| Process body | **26 px** | 400 | 1.40 | 0 | secondary |
-| Process inline code | **19 px** | 400 | 1.40 | 0 | primary |
+| Role                  |       Size | Weight | Line height | Tracking | Colour                     |
+| --------------------- | ---------: | -----: | ----------: | -------: | -------------------------- |
+| Cover title           | **164 px** |    800 |        0.84 |  -0.07em | primary                    |
+| API title             |  **96 px** |    800 |        0.90 |  -0.06em | primary                    |
+| CORS / slide title    |  **64 px** |    800 |        1.02 |  -0.05em | primary                    |
+| Cover subtitle        |  **34 px** |    400 |        1.35 |        0 | secondary                  |
+| Subtitle              |  **30 px** |    400 |        1.35 |        0 | secondary                  |
+| API body / definition |  **32 px** |    400 |        1.45 |        0 | secondary                  |
+| CORS body             |  **26 px** |    400 |        1.40 |        0 | secondary                  |
+| Callout               |  **28 px** |    400 |        1.40 |        0 | primary                    |
+| Code                  |  **22 px** |    400 |        1.55 |        0 | code tokens                |
+| Inline code           |  **19 px** |    400 |        1.40 |        0 | primary                    |
+| Note / metadata       |  **16 px** |    400 |        1.50 |   0.08em | secondary, uppercase       |
+| Kicker                |  **18 px** |    400 |        1.30 |   0.12em | accent, uppercase, stencil |
+| Stamp                 |  **13 px** |    400 |        1.20 |   0.12em | accent, uppercase, stencil |
+| Status rail           |  **14 px** |    400 |        1.00 |   0.06em | secondary, uppercase, mono |
+| Top / bottom rail     |  **18 px** |    400 |        1.00 |   0.08em | muted, uppercase, mono     |
+| Prompt                |  **16 px** |    400 |        1.40 |   0.02em | secondary, mono            |
+| Terminal head         |  **15 px** |    400 |        1.40 |   0.08em | panel-muted, uppercase     |
+| Terminal foot         |  **14 px** |    400 |        1.40 |   0.08em | panel-muted, uppercase     |
+| Process number        |  **15 px** |    400 |        1.30 |   0.08em | accent, uppercase, mono    |
+| Process headline      |  **30 px** |    700 |        1.05 |  -0.02em | primary                    |
+| Process body          |  **26 px** |    400 |        1.40 |        0 | secondary                  |
+| Process inline code   |  **19 px** |    400 |        1.40 |        0 | primary                    |
 
 ### Typographic rules
 

@@ -1,0 +1,278 @@
+/*
+ * Presentation tools: chalkboard, custom controls and the search box.
+ *
+ * The annotation layer is opt-in. Add ?tools=1 to the deck URL to show the
+ * toolbar, palette and board handle. The visual language stays line/mono.
+ */
+
+/* --------------------------------------------------------------------------
+ * Annotation overlays
+ * -------------------------------------------------------------------------- */
+
+#notescanvas.overlay,
+#chalkboard.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition:
+    opacity 0.24s ease,
+    visibility 0.24s ease;
+}
+
+#notescanvas.overlay {
+  background: transparent !important;
+}
+
+#chalkboard.overlay {
+  background: var(--bg-raised) !important;
+}
+
+#chalkboard.overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+#chalkboard canvas {
+  background-color: var(--bg-raised) !important;
+  background-image: none !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Palette and board handle
+ * -------------------------------------------------------------------------- */
+
+div.palette,
+div.boardhandle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 27;
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--bg-panel);
+  box-shadow: none;
+  font-size: 0;
+}
+
+div.palette {
+  left: 0;
+}
+
+div.boardhandle {
+  right: 0;
+}
+
+div.palette > ul,
+div.boardhandle > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+div.palette > ul > li,
+div.boardhandle > ul > li {
+  margin: 0;
+  padding: 0;
+}
+
+.palette li[data-color],
+.palette li[data-eraser] {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  cursor: pointer;
+}
+
+.palette li[data-color] > div {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line-strong);
+  background: currentColor;
+  font-size: 0;
+  line-height: 0;
+}
+
+.palette li[data-color]:hover > div,
+.palette li[data-color]:focus-visible > div {
+  border-color: var(--text-primary);
+}
+
+.palette li[data-eraser] img {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+.boardhandle a {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  color: var(--text-secondary);
+  font-size: 0;
+  text-decoration: none;
+}
+
+.boardhandle a::before {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1;
+}
+
+#previousboard::before {
+  content: '←';
+}
+
+#nextboard::before {
+  content: '→';
+}
+
+.boardhandle a:hover,
+.boardhandle a:focus-visible {
+  color: var(--accent);
+}
+
+body:not(.tools-enabled) div.palette,
+body:not(.tools-enabled) div.boardhandle,
+body:not(.tools-enabled) #customcontrols {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+ * Custom controls
+ * -------------------------------------------------------------------------- */
+
+#customcontrols {
+  position: fixed;
+  left: var(--margin-x);
+  bottom: 72px;
+  z-index: 40;
+  font-size: 0;
+  text-align: left;
+}
+
+#customcontrols > ul {
+  position: static;
+  display: flex;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--bg-panel);
+  list-style: none;
+}
+
+#customcontrols ul > li {
+  float: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--line-strong);
+}
+
+#customcontrols ul > li:first-child {
+  border-left: 0;
+}
+
+#customcontrols button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  outline: inherit;
+}
+
+#customcontrols button:hover,
+#customcontrols button:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+#customcontrols button svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+#customcontrols > button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+}
+
+#customcontrols.collapsed > ul {
+  display: none;
+}
+
+#customcontrols:not(.collapsed) #expand-customcontrols {
+  display: none;
+}
+
+#customcontrols.collapsed #collapse-customcontrols {
+  display: none;
+}
+
+@media (min-width: 500px) {
+  #customcontrols > button {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Search
+ * -------------------------------------------------------------------------- */
+
+.reveal .searchbox {
+  top: 100px !important;
+  right: 80px !important;
+}
+
+.reveal .searchbox .searchinput {
+  padding: 10px 12px !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 0 !important;
+  background: var(--bg-panel) !important;
+  box-shadow: none !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 16px !important;
+}
+
+.reveal .searchbox .searchinput::placeholder {
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+ * Print
+ * -------------------------------------------------------------------------- */
+
+@media print {
+  div.palette,
+  div.boardhandle,
+  #customcontrols,
+  .reveal .searchbox {
+    display: none !important;
+  }
+}

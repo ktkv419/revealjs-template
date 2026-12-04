@@ -1,299 +1,210 @@
-# reveal.js template
+# Technical Modernism — reveal.js template
 
-A modern, batteries-included [reveal.js](https://revealjs.com) template with a
-Tokyo Night theme. It is built with Vite, ships its fonts locally, and keeps the
-same visual design as the original `revealjs-template`.
+A presentation template built on **reveal.js 6** and **Vite 8**, with the
+**Technical Modernism / Signal** visual system: near-black surfaces, off-white
+type, a strict 12-column construction grid and one industrial-orange signal.
 
-![Example](.repo/images/showcase.png)
+The repository ships two decks:
 
-[Live demo](https://ktkv419.github.io/revealjs-template/) ·
-[MIT licensed](LICENSE)
+| File                             | Purpose                                                                            |
+| -------------------------------- | ---------------------------------------------------------------------------------- |
+| [`index.html`](index.html)       | Generic Russian-language template that demonstrates every slide archetype          |
+| [`uidev-14.html`](uidev-14.html) | Full example: the old **UI DEV / 14 — FETCH** lecture, rebuilt for TV-safe reading |
 
-> **Design status:** the layout and Tokyo Night palette are intentionally
-> unchanged. The next design pass will land separately.
-
-## What is inside
-
-- **reveal.js 6** loaded as an npm dependency, not a vendored copy.
-- **Vite 8** for the dev server, HMR and production builds.
-- **Tailwind CSS 4** compiled at build time. No `cdn.tailwindcss.com` script.
-- **Tokyo Night** theme with the original heading colors, justified text,
-  slide numbers and bordered callouts.
-- **Local fonts**: Ubuntu Nerd Font in WOFF2 plus Fira Code from Fontsource.
-- **Lazy Mermaid 12**. Decks without diagrams never download Mermaid.
-- **Local QR codes** with the `qrcode` package. No external QR API.
-- **Chalkboard** and **custom controls** kept from the original template.
-- **Search**, **zoom**, **speaker notes**, **markdown**, **PDF export** and
-  **lightbox** support from reveal.js.
-- ESLint, Prettier, GitHub Actions CI and a GitHub Pages deploy workflow.
-
-## Requirements
-
-- Node.js **22.12 or newer** (use `nvm use` or `fnm use`; `.nvmrc` is included)
-- npm 10 or newer
+Both decks share the same runtime, styles and fonts.
 
 ## Quick start
 
 ```bash
 npm install
-npm run dev
-```
-
-Open <http://localhost:8000>.
-
-```bash
-npm run build     # production build in dist/
+npm run dev       # http://localhost:8000
+npm run build     # static production build in dist/
 npm run preview   # preview the production build
-npm run lint      # ESLint
-npm run format    # Prettier write
-npm run check     # lint + format check + build
+npm run check     # lint + formatting + build
 ```
 
-## Project structure
+Requires Node.js 22.12 or newer.
 
-```text
-index.html                  Slide content and page metadata
-src/main.js                 reveal.js initialization and plugin config
-src/styles/tokyo-night.css  Theme and design tokens
-src/styles/fonts.css        Self-hosted font faces
-src/styles/chalkboard-overrides.css  reveal.js 6 chalkboard compatibility
-src/styles/tailwind.css     Tailwind entry point
-src/plugins/qrcode.js       Local QR generation plugin
-src/plugins/mermaid.js      Lazy Mermaid plugin
-src/vendor/                 Pristine chalkboard and custom-controls plugins
-src/assets/fonts/ubuntu/    WOFF2 Nerd Font files
-public/img/                 Chalkboard board, marker, chalk and eraser assets
-```
+## What is automated
 
-Edit `index.html` for slides. Edit `src/main.js` for reveal.js and plugin
-configuration. Edit `src/styles/tokyo-night.css` for the visual theme.
+Edit the deck content and a small JSON block; the runtime builds the rest.
 
-## Writing slides
+- **Deck identity** — the repo/deck id in `#deck-config` becomes the deck code.
+  `uidev-14` → `UIDEV/14`; `template` → `TEMPLATE`.
+- **Slide numbers** — `01 / 30`, computed from the DOM.
+- **Top and bottom rails** — deck code, current section, date and revision.
+- **Status rail** — deck code plus a window of the deck outline, generated from
+  the first `h1` of every top-level slide. The current item is marked.
+- **Kickers** — `01 / API`, `SECTION 02 / …`, `END / UIDEV/14`.
+- **Stamps** — current title plus the next outline title, e.g. `API / JSON`.
+- **QR codes** — generated locally from the URL in `#deck-config`.
+- **Grid, rails and status rail** — injected into every `.slide` automatically.
 
-Slides are plain HTML. A minimal deck looks like this:
+No per-slide navigation or metadata markup is required.
+
+## Authoring a deck
+
+A deck is one HTML file:
 
 ```html
-<section>
-  <h1>Hello</h1>
-  <p>This is a slide.</p>
+<section class="slide slide-api" data-type="api" data-command="fetch /api --json">
+  <div class="slide-body">
+    <p class="prompt">
+      <span class="prompt-mark">$</span>
+      <span data-auto="command"></span>
+    </p>
+
+    <header class="slide-head">
+      <h1>API</h1>
+      <p class="subtitle">Application Programming Interface</p>
+      <span class="stamp" data-auto="stamp"></span>
+    </header>
+
+    <!-- content -->
+  </div>
 </section>
 ```
 
-Vertical slides nest `<section>` elements. Fragments use `class="fragment"`.
-Auto-animate uses `data-auto-animate`. Markdown slides use
-`<section data-markdown>`.
+### Deck config
 
-### Code
-
-Code blocks are highlighted by highlight.js:
+Put this once in the document:
 
 ```html
-<pre><code data-trim data-noescape>
-const answer = 42
-</code></pre>
+<script type="application/json" id="deck-config">
+  {
+    "id": "uidev-14",
+    "title": "FETCH",
+    "lang": "ru",
+    "date": "2026-04-12",
+    "revision": "2.0",
+    "next": {
+      "label": "UIDEV-15",
+      "url": "https://ktkv-presentations.github.io/uidev-15"
+    },
+    "repo": "https://github.com/ktkv-presentations/uidev-14"
+  }
+</script>
 ```
 
-Add `data-line-numbers` to show line numbers. Add
-`data-line-numbers="3-5"` to highlight a range. Inline code is highlighted
-when you add a language class:
+`id` is the source of the deck code. `next` fills the cover/closing QR plate;
+`repo` is available for a repository QR. `date`, `revision` and `year` feed the
+rails, dimensions and captions.
 
-```html
-<code class="js">const answer = 42</code>
+### Slide contract
+
+- Each slide is a `<section class="slide …">` with a `data-type`.
+- The **first `h1` is the title** and the source for the rails and outline.
+- Use `data-title` only when the visible heading must differ.
+- Use `data-tags="JSON, HTTP, 200"` only when the status rail needs extra
+  metadata beyond the deck outline.
+- Use `data-command="fetch /api --json"` for the optional terminal prompt.
+- Use `data-stamp="CORS / 03"` only when the automatic stamp is wrong for the
+  slide.
+- Use `data-deck-field="code|date|year|revision|dimension|next-label|repo"` for
+  metadata placeholders inside content; the runtime fills them from
+  `#deck-config`.
+
+### Slide types
+
+| `data-type` | Composition                                               |
+| ----------- | --------------------------------------------------------- |
+| `cover`     | 8/4 split, large title, QR plate                          |
+| `section`   | outlined 320 px number, large title, supporting line      |
+| `api`       | 7/5 split, code panel left, definition/callout/note right |
+| `content`   | title plus a free layout using the component classes      |
+| `promise`   | two-column concept with states and methods                |
+| `process`   | 2 × 2 process grid with allowed/blocked marks             |
+| `table`     | thin data table, no vertical rules                        |
+| `errors`    | two code panels, bad/good or side-by-side comparisons     |
+| `states`    | three parallel state cards                                |
+| `closing`   | cover echo with QR handover                               |
+
+## Structure
+
+```text
+index.html                  Template deck
+uidev-14.html               Full example deck
+src/
+  main.js                   Reveal config, plugins, tools wiring
+  deck/
+    config.js               Reads #deck-config and derives the deck code
+    chrome.js               Injects grid, rails, status, kicker, stamps, QR
+  plugins/
+    mermaid.js              Lazy Mermaid loader
+    qrcode.js               Local QR generation using the Signal palette
+  styles/
+    tokens.css              Semantic design tokens
+    fonts.css               Self-hosted WOFF2 faces
+    base.css                Reset and reveal overrides
+    layout.css              Canvas, grid, rails, status rail
+    components.css          Terminal, callout, process, table, QR, states
+    slides.css              Archetype compositions
+    highlight.css           Code theme
+    tools.css               Chalkboard/custom-controls/search styling
+    print.css               PDF/print behaviour
+  assets/fonts/             Manrope, IBM Plex Sans/Mono, Saira Stencil One
+public/img/tools/           Generated signal-style tool icons
+docs/design/                Design handoff and reference images
 ```
 
-### Mermaid
+To create a new deck, copy `index.html` and replace the slides and
+`#deck-config`. To build more than one deck, add the HTML file to
+`build.rollupOptions.input` in `vite.config.js`.
 
-Wrap a diagram in `.mermaid`:
+## Tools mode
 
-```html
-<div class="mermaid">graph TD A[Start] --> B[Finish]</div>
+The chalkboard and annotation controls are opt-in so they never collide with
+the rails:
+
+```text
+index.html?tools=1
+uidev-14.html?tools=1
 ```
 
-Mermaid is only downloaded when at least one `.mermaid` element exists. The
-default security level is `strict`; override it with `mermaid.securityLevel`
-in `src/main.js` only if you trust the diagram source.
+In tools mode:
 
-### QR codes
+- `B` toggles the chalkboard;
+- `C` toggles the transparent notes canvas;
+- `DEL` clears the current board;
+- the palette, board handle and compact toolbar use the Signal tokens.
 
-Add `data-type="qrcode"` to an image. The image `src` (or `data-qr`) is the
-value to encode:
+The vendored plugin sources remain unmodified. The visual layer lives in
+`src/styles/tools.css`; cursor and icon assets live in `public/img/tools/`.
 
-```html
-<img src="https://revealjs.com" alt="QR code linking to revealjs.com" data-type="qrcode" />
-```
+## Typography
 
-By default the code uses light modules on the dark slide background, matching
-the original template. For a standard dark-on-light code, add
-`data-qr-invert="false"`. You can also set `data-qr-width`, `data-qr-dark` and
-`data-qr-light`.
+Self-hosted WOFF2 subsets, no Google Fonts request:
 
-### Chalkboard
+- **Manrope** — display and headlines, Cyrillic + Latin;
+- **IBM Plex Sans** — body, Cyrillic + Latin;
+- **IBM Plex Mono** — code, labels, rails, status;
+- **Saira Stencil One** — Latin-only kicker/stamp accent.
 
-- `B` toggles the chalkboard.
-- `C` toggles the notes canvas.
-- `DEL` clears the canvas.
-- The color palette and board controls are on the edges of the slide.
-- The first swatch is the visible foreground color; the background-colored
-  swatch is last so the first stroke is never invisible.
-- The eraser radius is kept in slide space, so it stays consistent when the
-  window is resized.
+Licenses are in [`LICENSES/`](LICENSES) and
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-### Keyboard and navigation
+## Design notes
 
-| Action          | Shortcut                           |
-| --------------- | ---------------------------------- |
-| Next / previous | Arrow keys, space                  |
-| Overview        | `O` or `Esc`                       |
-| Speaker notes   | `S`                                |
-| Fullscreen      | `F`                                |
-| Search          | `Ctrl`/`Cmd` + `Shift` + `F`       |
-| Zoom            | `Alt`/`Ctrl` + click               |
-| PDF export      | open `?print-pdf` and print to PDF |
+- 1600 × 900 canvas, 80 px side margins, 64 px top/bottom, 24 px gutters.
+- 12-column grid aligned to the content origin.
+- TV-safe sizes: API body 32 px, CORS body 26 px, code 22 px, notes 16 px.
+- No rounded cards, shadows, gradients, neon or background texture grid.
+- Status rail is chrome, not a data table.
+- Reduced motion disables cursor blink and fragments.
 
-## Customization
-
-### Theme tokens
-
-The palette lives at the top of `src/styles/tokyo-night.css`:
-
-```css
-:root {
-  --tn-bg: #1a1b26;
-  --tn-fg: #c0caf5;
-  --tn-red: #ff757f;
-  /* ... */
-}
-```
-
-Change those values to recolor the deck. The rest of the theme reads from
-these tokens.
-
-### Tailwind
-
-Tailwind utilities work in `index.html`:
-
-```html
-<div class="grid grid-cols-2 gap-8">
-  <div>Left</div>
-  <div>Right</div>
-</div>
-```
-
-Preflight is intentionally not imported so it cannot reset reveal.js styles.
-The template still provides the original `border-r`, `border-y`, etc. callout
-classes; they are defined in the theme, not Tailwind.
-
-### Fonts
-
-The template uses Ubuntu Nerd Font for text and Fira Code for code. The Nerd
-Font files are the same faces as the original template, converted to WOFF2.
-To swap fonts, update `src/styles/fonts.css` and the `--r-main-font` /
-`--r-code-font` variables.
-
-### Lightbox
-
-reveal.js 6 includes a lightbox. Add `data-preview-image` to an image to open
-it full-screen:
-
-```html
-<img src="diagram.png" alt="System diagram" data-preview-image />
-```
-
-Use `data-preview-video` for video files.
-
-### Math
-
-Math is not enabled by default because reveal.js loads KaTeX from a CDN. To
-enable it, install KaTeX and add the plugin in `src/main.js`:
-
-```bash
-npm install katex
-```
-
-```js
-import RevealMath from 'reveal.js/plugin/math'
-
-// Add RevealMath.KaTeX to the plugins array and configure a local path.
-```
-
-## Notes
-
-- Scroll view is disabled by default (`scrollActivationWidth: null`). reveal.js
-  6.0.2 can throw a background-creation error on narrow screens during startup;
-  remove that option once the upstream race is fixed if you want scroll view.
-- QR codes default to the original light-on-dark style. Use
-  `data-qr-invert="false"` for a standard dark-on-light code.
-- `window.Reveal` is exposed for console access and inline scripts, matching
-  the old UMD template.
-
-## Troubleshooting
-
-### The dev server will not start
-
-Check your Node version with `node -v`. reveal.js 6 needs Node 22.12 or newer.
-If you use `nvm` or `fnm`, run `nvm use` or `fnm use` in the repository root.
-
-### PDF export is blank
-
-Open the deck with `?print-pdf`, wait for the fonts and diagrams to finish
-loading, then use the browser's print dialog and choose "Save as PDF". Do not
-use a shortcut that prints before reveal.js has applied the print layout.
-
-### Inline code is not highlighted
-
-Add the language class to the element:
-
-```html
-<code class="js">const answer = 42</code>
-```
-
-### Icons show as empty boxes
-
-The template uses Ubuntu Nerd Font. If the font fails to load, check
-`src/styles/fonts.css` and confirm the WOFF2 files exist in
-`src/assets/fonts/ubuntu/`.
+The handoff in [`docs/design/`](docs/design/) is the visual reference.
 
 ## Deployment
 
-The included workflow builds the deck and deploys `dist/` to GitHub Pages.
-In the repository settings, set **Pages → Build and deployment → Source** to
-**GitHub Actions**, then push to `main`.
+The GitHub Actions workflow builds with Vite and publishes `dist/` to GitHub
+Pages. The Pages source must be **GitHub Actions** (not the legacy branch
+deployment), because the source HTML imports `/src/main.js`.
 
-For other static hosts, run `npm run build` and upload `dist/`. The Vite base
-is relative, so the build works from a subdirectory.
+For another static host, build and deploy `dist/`. `base: './'` keeps the asset
+paths portable.
 
-### Dependabot
+## Updates
 
-Patch and minor dependency updates are auto-merged after CI passes. Major
-updates are left open for manual review. The automation lives in
-`.github/workflows/dependabot-auto-merge.yml`.
-
-## Migration notes
-
-This rewrite replaces the old Gulp/reveal.js 5.1 setup:
-
-- reveal.js 5.1 → 6.0
-- Gulp + Rollup + Babel → Vite
-- Tailwind CDN → Tailwind 4 build
-- bundled Mermaid 10.8 (2.9 MB, always loaded) → Mermaid 12 (lazy)
-- external QR API → local QR generation
-- 39 MB of TTF fonts → 5.4 MB of WOFF2 fonts
-- inline plugin globals → explicit module setup in `src/main.js`
-- reveal.js 6 removed the `.overlay` rules the chalkboard relied on; the
-  template supplies them in `chalkboard-overrides.css` so the vendor plugin
-  stays pristine and can be replaced with a newer release
-- no tests → CI build, lint and format checks
-
-## Credits
-
-- [reveal.js](https://reveal.js) by Hakim El Hattab
-- [Tokyo Night](https://github.com/folke/tokyonight.nvim) colors
-- [reveal.js-plugins](https://github.com/rajgoel/reveal.js-plugins) by Asvin Goel
-- [Nerd Fonts](https://www.nerdfonts.com)
-- [Fira Code](https://github.com/tonsky/FiraCode)
-
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for license details.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+Dependabot checks npm and GitHub Actions weekly. Patch and minor updates are
+auto-merged after CI passes; major updates remain open for review. See
+[`.github/workflows/dependabot-auto-merge.yml`](.github/workflows/dependabot-auto-merge.yml).

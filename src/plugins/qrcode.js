@@ -1,7 +1,7 @@
 import QRCode from 'qrcode'
 
-const FALLBACK_DARK = '#c0caf5'
-const FALLBACK_LIGHT = '#1a1b26'
+const FALLBACK_DARK = '#080a0c'
+const FALLBACK_LIGHT = '#f1f3f4'
 
 function normalizeColor(value, fallback) {
   const color = String(value || '').trim()
@@ -21,11 +21,8 @@ function themeColors() {
   const style = getComputedStyle(document.documentElement)
 
   return {
-    // The original template intentionally rendered light modules on the
-    // dark slide background. Keep that look by default, but expose
-    // data-qr-invert="false" for a standard dark-on-light code.
-    dark: normalizeColor(style.getPropertyValue('--r-main-color'), FALLBACK_DARK),
-    light: normalizeColor(style.getPropertyValue('--r-background-color'), FALLBACK_LIGHT),
+    dark: normalizeColor(style.getPropertyValue('--qr-dark'), FALLBACK_DARK),
+    light: normalizeColor(style.getPropertyValue('--qr-light'), FALLBACK_LIGHT),
   }
 }
 
@@ -45,9 +42,11 @@ async function renderQRCode(image, defaults) {
   const value = encodedValue(image)
   if (!value) return
 
-  const invert = image.dataset.qrInvert !== 'false'
-  const dark = normalizeColor(image.dataset.qrDark, invert ? defaults.dark : defaults.light)
-  const light = normalizeColor(image.dataset.qrLight, invert ? defaults.light : defaults.dark)
+  // The Signal edition uses dark modules on a light plate. Decks that need
+  // the inverse can set data-qr-invert="true".
+  const invert = image.dataset.qrInvert === 'true'
+  const dark = normalizeColor(image.dataset.qrDark, invert ? defaults.light : defaults.dark)
+  const light = normalizeColor(image.dataset.qrLight, invert ? defaults.dark : defaults.light)
 
   try {
     const dataUrl = await QRCode.toDataURL(value, {
@@ -77,7 +76,7 @@ export default () => ({
 
     images.forEach((image) => {
       image.addEventListener('click', () => {
-        const value = encodedValue(image)
+        const value = image.dataset.qr || image.dataset.qrValue || ''
         if (/^https?:\/\//i.test(value)) {
           window.open(value, '_blank', 'noopener,noreferrer')
         }
