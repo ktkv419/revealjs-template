@@ -1,0 +1,7 @@
+dist
+node_modules
+package-lock.json
+.repo
+DESIGN.md
+src/assets
+src/vendor
