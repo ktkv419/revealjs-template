@@ -223,12 +223,9 @@ function kickerText(deck, model) {
 }
 
 function ensureKicker(slide, text) {
-  const targets = [
-    slide.querySelector('.slide-head'),
-    slide.querySelector('.cover-copy'),
-    slide.querySelector('.theme-copy'),
-    slide.querySelector('.slide-body'),
-  ].filter(Boolean)
+  const targets = [slide.querySelector('.slide-head'), slide.querySelector('.slide-body')].filter(
+    Boolean,
+  )
 
   const host = targets[0]
   if (!host) return
@@ -247,14 +244,16 @@ function ensureKicker(slide, text) {
 
 function fillThemeNumbers(model) {
   const number = padNumber(model.contentThemeOrdinal || model.h)
-  model.element.querySelectorAll('.theme-number').forEach((element) => {
-    element.textContent = number
-  })
+  model.element
+    .querySelectorAll('.layout-theme .slide-body > div:last-child > div:first-child')
+    .forEach((element) => {
+      element.textContent = number
+    })
 }
 
 function fillDimensions(deck, model) {
   const label = `${deck.family} / ${currentYear()}`
-  model.element.querySelectorAll('.dimension-label').forEach((element) => {
+  model.element.querySelectorAll('.dimension > span:nth-child(2)').forEach((element) => {
     element.textContent = label
   })
 }
@@ -265,14 +264,11 @@ function fillAgenda(model) {
 
     model.agenda.forEach((item, index) => {
       const row = document.createElement('li')
-      row.className = 'agenda-item'
 
       const number = document.createElement('span')
-      number.className = 'agenda-index'
       number.textContent = `${padNumber(index + 1)} `
 
       const title = document.createElement('span')
-      title.className = 'agenda-title'
       title.textContent = item.title
 
       row.append(number, title)
@@ -299,12 +295,9 @@ function fillQrPlaceholder(deck, element) {
   element.replaceChildren()
 
   const label = document.createElement('p')
-  label.className = 'qr-label'
   label.textContent = source === 'repo' ? 'SCAN / SOURCE' : 'SCAN / NEXT'
 
   const box = document.createElement('div')
-  box.className = 'qr-box'
-
   const image = document.createElement('img')
   image.dataset.type = 'qrcode'
   image.dataset.qr = value.url
@@ -313,7 +306,6 @@ function fillQrPlaceholder(deck, element) {
   box.append(image)
 
   const caption = document.createElement('figcaption')
-  caption.className = 'qr-caption'
   const left = document.createElement('span')
   left.textContent = value.label || deck.displayCode
   const right = document.createElement('span')

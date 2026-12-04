@@ -62,9 +62,9 @@ A deck is one HTML file with a JSON config and a slide tree.
       <span class="stamp">API / JSON</span>
     </header>
 
-    <div class="split split-7-5">
-      <div class="split-main">…code or primary content…</div>
-      <div class="split-aside">
+    <div>
+      <div>…code or primary content…</div>
+      <div>
         <p class="definition">…</p>
         <div class="callout">…</div>
         <p class="note">…</p>
@@ -76,6 +76,11 @@ A deck is one HTML file with a JSON config and a slide tree.
 
 The first `h1` is the title source. Do not add rails, status rails, page
 numbers, dates or metadata placeholders — the runtime calculates them.
+
+Component root classes are enough. Inner elements are selected by position:
+`.timeline > div`, `.rows > div`, `.grid-2 > div`, `.terminal > div:first-child`,
+etc. Do not add `timeline-item`, `row-key`, `cell-number`, `state-label` or
+similar inner classes.
 
 ## Horizontal and vertical themes
 
@@ -102,8 +107,8 @@ plus API/JSON/HTTP, or a concept plus its code examples.
 | horizontal / vertical position      | `03.1 / 08`, `03.2 / 08`             |
 | current local timestamp             | bottom-right rail, updated live      |
 | `data-qr="next"` / `"repo"`         | QR image, caption and alt text       |
-| `.theme-number`                     | theme number                         |
-| `.dimension-label`                  | deck family + current year           |
+| first child of the theme grid       | theme number                         |
+| `.dimension > span:nth-child(2)`    | deck family + current year           |
 | `data-auto="outline"`               | generated agenda                     |
 
 Slide-specific things stay authored:

@@ -58,7 +58,8 @@
  * Cover / closing
  * -------------------------------------------------------------------------- */
 
-.cover-layout {
+.layout-cover .slide-body > div:last-child,
+.layout-closing .slide-body > div:last-child {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 24px;
@@ -66,7 +67,8 @@
   min-height: 0;
 }
 
-.cover-copy {
+.layout-cover .slide-body > div:last-child > div:first-child,
+.layout-closing .slide-body > div:last-child > div:first-child {
   display: flex;
   flex-direction: column;
   grid-column: span 8;
@@ -74,37 +76,51 @@
   min-height: 0;
 }
 
-.cover-copy h1 {
+.layout-cover .slide-body > div:last-child > div:first-child h1,
+.layout-closing .slide-body > div:last-child > div:first-child h1 {
   margin-top: 18px;
 }
 
-.cover-copy .subtitle {
+.layout-cover .subtitle,
+.layout-closing .subtitle {
   margin-top: 20px;
 }
 
-.cover-copy .lead {
+.layout-cover .lead,
+.layout-closing .lead {
   max-width: 620px;
 }
 
-.cover-copy .dimension {
+.layout-cover .dimension,
+.layout-closing .dimension {
   margin-top: 34px;
 }
 
-.cover-copy .stamp {
+.layout-cover .stamp,
+.layout-closing .stamp {
   align-self: flex-start;
   margin-top: 28px;
 }
 
-.cover-layout .qr {
+.layout-cover .qr,
+.layout-closing .qr {
   grid-column: span 4;
   margin-top: 32px;
+}
+
+.layout-cover .kicker,
+.layout-closing .kicker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
 }
 
 /* --------------------------------------------------------------------------
  * Theme divider
  * -------------------------------------------------------------------------- */
 
-.theme-layout {
+.layout-theme .slide-body > div:last-child {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 24px;
@@ -113,7 +129,7 @@
   min-height: 0;
 }
 
-.theme-number {
+.layout-theme .slide-body > div:last-child > div:first-child {
   grid-column: span 4;
   color: transparent;
   font-family: var(--font-display);
@@ -125,26 +141,33 @@
   user-select: none;
 }
 
-.theme-copy {
+.layout-theme .slide-body > div:last-child > div:last-child {
   grid-column: span 8;
   align-self: center;
   padding-left: 24px;
 }
 
-.theme-copy h1 {
+.layout-theme .slide-body > div:last-child > div:last-child h1 {
   margin-top: 18px;
 }
 
-.theme-copy .lead {
+.layout-theme .slide-body > div:last-child > div:last-child .lead {
   margin-top: 28px;
   max-width: 720px;
+}
+
+.layout-theme .kicker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
 }
 
 /* --------------------------------------------------------------------------
  * Split layout
  * -------------------------------------------------------------------------- */
 
-.split {
+.layout-split .slide-body > div:last-child {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 24px;
@@ -154,13 +177,13 @@
   align-items: start;
 }
 
-.split-main {
+.layout-split .slide-body > div:last-child > div:first-child {
   grid-column: span 7;
   grid-row: 1;
   min-width: 0;
 }
 
-.split-aside {
+.layout-split .slide-body > div:last-child > div:last-child {
   grid-column: span 5;
   grid-row: 1;
   display: flex;
@@ -171,37 +194,44 @@
   border-left: 1px solid var(--line-strong);
 }
 
-.split.split-5-7 .split-main {
-  grid-column: 6 / span 7;
-}
-
-.split.split-5-7 .split-aside {
+.layout-split.split-5-7 .slide-body > div:last-child > div:first-child {
   grid-column: 1 / span 5;
-  grid-row: 1;
   padding-left: 0;
   padding-right: 32px;
   border-left: 0;
   border-right: 1px solid var(--line-strong);
 }
 
-.split.split-6-6 .split-main,
-.split.split-6-6 .split-aside {
+.layout-split.split-5-7 .slide-body > div:last-child > div:last-child {
+  grid-column: 6 / span 7;
+  display: block;
+  padding-left: 0;
+  border-left: 0;
+}
+
+.layout-split.split-6-6 .slide-body > div:last-child > div:first-child,
+.layout-split.split-6-6 .slide-body > div:last-child > div:last-child {
   grid-column: span 6;
 }
 
-.split.split-6-6 .split-aside {
+.layout-split.split-6-6 .slide-body > div:last-child > div:last-child {
+  display: flex;
   padding-left: 32px;
 }
 
-.split .definition {
+.layout-split .definition {
   margin: 0;
   color: var(--text-secondary);
   font-size: 32px;
   line-height: 1.45;
 }
 
-.split-aside .callout {
+.layout-split .callout {
   font-size: 28px;
+}
+
+.layout-split .slide-body > div:last-child > div > .rows:first-child {
+  margin-top: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -217,7 +247,7 @@
   border-left: 1px solid var(--line-strong);
 }
 
-.grid-2 > .cell {
+.grid-2 > div {
   position: relative;
   min-height: 220px;
   padding: 22px 24px;
@@ -232,14 +262,15 @@
   margin-top: 36px;
 }
 
-.grid-3 > .cell {
+.grid-3 > div {
   min-height: 280px;
   padding: 24px;
   border: 1px solid var(--line-strong);
   background: var(--bg-raised);
 }
 
-.cell-number {
+.grid-2 > div > div:first-child,
+.grid-3 > div > div:first-child {
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 15px;
@@ -248,7 +279,8 @@
   text-transform: uppercase;
 }
 
-.cell h3 {
+.grid-2 > div h3,
+.grid-3 > div h3 {
   margin: 12px 0 10px;
   font-size: 30px;
   font-weight: 700;
@@ -256,13 +288,15 @@
   letter-spacing: -0.02em;
 }
 
-.cell p {
+.grid-2 > div p,
+.grid-3 > div p {
   color: var(--text-secondary);
   font-size: 26px;
   line-height: 1.4;
 }
 
-.cell code {
+.grid-2 > div code,
+.grid-3 > div code {
   display: inline;
   padding: 2px 6px;
   background: var(--bg-panel);
@@ -272,8 +306,8 @@
   line-height: 1.4;
 }
 
-.cell.is-ok::after,
-.cell.is-blocked::after {
+.grid-2.is-marked > div:nth-child(3)::after,
+.grid-2.is-marked > div:nth-child(4)::after {
   content: '';
   position: absolute;
   top: 22px;
@@ -282,15 +316,15 @@
   height: 12px;
 }
 
-.cell.is-ok::after {
+.grid-2.is-marked > div:nth-child(3)::after {
   background: var(--accent);
 }
 
-.cell.is-blocked::after {
+.grid-2.is-marked > div:nth-child(4)::after {
   border: 1px solid var(--text-muted);
 }
 
-.cell.is-blocked {
+.grid-2.is-marked > div:nth-child(4) {
   background: var(--bg-raised);
 }
 
@@ -298,46 +332,19 @@
  * Data table
  * -------------------------------------------------------------------------- */
 
-.table-wrap {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-/* --------------------------------------------------------------------------
- * Compare / states
- * -------------------------------------------------------------------------- */
-
-.errors-layout,
-.states-layout,
-.stack-layout,
-.code-layout,
-.agenda-layout,
-.diagram-layout {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
+.layout-table .data-table + .note {
+  margin-top: 20px;
 }
 
 /* --------------------------------------------------------------------------
  * Full-width code focus
  * -------------------------------------------------------------------------- */
 
-.code-focus {
-  display: flex;
+.layout-code .terminal,
+.layout-code .code-panel {
   flex: 1 1 auto;
-  flex-direction: column;
   min-height: 0;
   margin-top: 28px;
-  overflow: hidden;
-}
-
-.code-focus .terminal,
-.code-focus .code-panel {
-  flex: 1 1 auto;
-  min-height: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -353,7 +360,7 @@
   list-style: none;
 }
 
-.agenda-item {
+.reveal .agenda > li {
   display: grid;
   grid-template-columns: 56px 1fr;
   gap: 16px;
@@ -362,14 +369,14 @@
   border-top: 1px solid var(--line-soft);
 }
 
-.agenda-index {
+.reveal .agenda > li > span:first-child {
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 15px;
   letter-spacing: 0.08em;
 }
 
-.agenda-title {
+.reveal .agenda > li > span:last-child {
   color: var(--text-primary);
   font-family: var(--font-display);
   font-size: 30px;
@@ -399,7 +406,7 @@
   place-items: center;
 }
 
-.diagram-meta {
+.diagram > div {
   position: absolute;
   left: 24px;
   right: 24px;
@@ -490,10 +497,8 @@
   text-transform: uppercase;
 }
 
-.split-main > img,
-.split-aside > img,
-.split-main > video,
-.split-aside > video {
+.layout-split .slide-body > div:last-child > div > img,
+.layout-split .slide-body > div:last-child > div > video {
   display: block;
   width: 100%;
   max-height: 100%;
@@ -502,11 +507,31 @@
   object-fit: contain;
 }
 
-.split-main > iframe,
-.split-aside > iframe {
+.layout-split .slide-body > div:last-child > div > iframe {
   display: block;
   width: 100%;
   min-height: 420px;
   border: 1px solid var(--line-strong);
   background: var(--bg-panel);
+}
+
+/* Contextual rhythm for stack/split compositions. */
+.layout-stack .rows + .note,
+.layout-stack .stat-grid + .note,
+.layout-stack .callout + .note {
+  margin-top: 28px;
+}
+
+.layout-stack .rows + .callout {
+  margin-top: 32px;
+}
+
+.layout-stack .lead + .terminal,
+.layout-stack .terminal {
+  margin-top: 28px;
+}
+
+.layout-stack .terminal + .note,
+.layout-diagram .diagram + .note {
+  margin-top: 20px;
 }

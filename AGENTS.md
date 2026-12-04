@@ -38,7 +38,11 @@ before changing slides.
 9. **Use semantic tokens.** Colours live in `src/styles/tokens.css`. Do not put
    hex values in component or layout CSS.
 10. **Keep HTML clutter-free.** Do not add rails, status rails, section meta,
-    page numbers or metadata placeholders to the HTML.
+    page numbers or metadata placeholders to the HTML. Inner elements are
+    selected by position; do not add `timeline-item`, `row-key`, `cell-number`,
+    `state-label` or similar inner classes.
+11. **No inline layout styles.** Do not use `style="margin-top: …"` or similar
+    in slides. Encode rhythm in the layout/component CSS.
 
 ## Slide contract
 
@@ -77,8 +81,8 @@ before changing slides.
 | horizontal / vertical position      | `03.1 / 08`, `03.2 / 08`                  |
 | current timestamp (date + time)     | bottom-right rail, updated live           |
 | `data-qr`                           | QR image, caption and alt text            |
-| `.theme-number`                     | content theme number (matches agenda)     |
-| `.dimension-label`                  | deck family + current year                |
+| first child of the theme grid       | content theme number (matches agenda)     |
+| `.dimension > span:nth-child(2)`    | deck family + current year                |
 
 The status rail shows **previous theme, current theme, and up to three themes
 ahead**. The current theme gets the accent dot and `aria-current="true"`.

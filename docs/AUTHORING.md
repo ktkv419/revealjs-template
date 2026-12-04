@@ -116,6 +116,41 @@ Only five generic attributes exist:
 There is no slide-level `data-type`, `data-tags`, `data-command`, `data-stamp`
 or `data-deck-field`.
 
+### Structure-first markup
+
+Only the component root keeps a class. Inner elements are selected by position
+in CSS. This keeps the HTML small and removes class names that do not add
+meaning:
+
+```html
+<div class="timeline">
+  <div>
+    <div>01 / DISCOVER</div>
+    <div>Context</div>
+    <div>Goal, audience and constraints.</div>
+  </div>
+</div>
+```
+
+```css
+.timeline > div { … }
+.timeline > div > div:nth-child(1) { … date … }
+.timeline > div > div:nth-child(2) { … title … }
+.timeline > div > div:nth-child(3) { … body … }
+```
+
+The same rule applies to:
+
+- `.rows > div` — key/value rows
+- `.grid-2 > div` and `.grid-3 > div` — cells; first child is the number
+- `.state-grid > div` — cards; first child is the label row
+- `.terminal > div:first-child` — panel header; `> div:last-child` — footer
+- `.code-panel > div:first-child` — panel label; `> div:last-child` — note
+- `.stat-grid > div` — first child value, last child label
+- `.type-scale > div` — first/second/third span are size, sample, label
+- `.qr > p` — label; `> div` — QR box; `> figcaption` — caption
+- `.agenda > li` — index and title spans
+
 Stamps and terminal prompts are literal content:
 
 ```html
@@ -137,16 +172,16 @@ These are the established content layouts. Keep their visual language.
 ```html
 <section class="slide layout-cover" data-omit-outline>
   <div class="slide-body">
-    <div class="cover-layout">
-      <div class="cover-copy">
+    <div>
+      <div>
         <h1>TITLE</h1>
         <p class="subtitle">Subtitle</p>
         <span class="accent-line" aria-hidden="true"></span>
         <p class="lead">One or two lines.</p>
         <div class="dimension" aria-hidden="true">
-          <span class="dimension-line"></span>
-          <span class="dimension-label"></span>
-          <span class="dimension-line"></span>
+          <span></span>
+          <span></span>
+          <span></span>
         </div>
         <span class="stamp">DECK / 01</span>
       </div>
@@ -155,6 +190,9 @@ These are the established content layouts. Keep their visual language.
   </div>
 </section>
 ```
+
+The last direct `<div>` in `.slide-body` is the 12-column cover grid: copy
+first, QR last.
 
 `layout-closing` uses the same structure. The runtime recognises the last flat
 slide as the closing for the `END / DECK` kicker.
@@ -166,9 +204,9 @@ Theme opener. Huge outlined number + title + supporting line.
 ```html
 <section class="slide layout-theme">
   <div class="slide-body">
-    <div class="theme-layout">
-      <div class="theme-number" aria-hidden="true"></div>
-      <div class="theme-copy">
+    <div>
+      <div aria-hidden="true"></div>
+      <div>
         <h1>API</h1>
         <p class="lead">Supporting line.</p>
       </div>
@@ -176,6 +214,9 @@ Theme opener. Huge outlined number + title + supporting line.
   </div>
 </section>
 ```
+
+The grid's first child is the generated theme number; the last child is the
+title/lead copy.
 
 #### `layout-split`
 
@@ -185,6 +226,11 @@ Two-column composition. Modifiers:
 - `split-5-7` — aside 5 on the left, main 7 on the right.
 - `split-6-6` — equal columns.
 
+The modifier goes on the `.slide`, not on the grid. The last direct `<div>` in
+`.slide-body` is the split grid: its first child is the left column and its last
+child is the right column. `split-7-5` makes the left column wider, `split-5-7`
+makes the right column wider.
+
 ```html
 <section class="slide layout-split">
   <div class="slide-body">
@@ -193,9 +239,9 @@ Two-column composition. Modifiers:
       <p class="subtitle">Subtitle</p>
     </header>
 
-    <div class="split split-7-5">
-      <div class="split-main">…code or primary content…</div>
-      <div class="split-aside">
+    <div>
+      <div>…code or primary content…</div>
+      <div>
         <p class="definition">…</p>
         <div class="callout">…</div>
         <p class="note">…</p>
@@ -216,42 +262,42 @@ or media inside.
 
 ```html
 <div class="grid-2">
-  <div class="cell">
-    <div class="cell-number">01 / STEP</div>
+  <div>
+    <div>01 / STEP</div>
     <h3>Headline</h3>
     <p>Body.</p>
   </div>
 </div>
 
 <div class="grid-3">
-  <div class="cell">…</div>
+  <div>…</div>
 </div>
 ```
 
-- `.cell.is-ok` → filled orange square.
-- `.cell.is-blocked` → hollow square.
+- Add `.is-marked` to the `grid-2` root: the third cell gets a filled square and
+  the fourth a hollow square.
 
 #### `layout-table`
 
 ```html
-<div class="table-wrap">
-  <table class="data-table">
-    …
-  </table>
-  <p class="note">Source or caption.</p>
-</div>
+<table class="data-table">
+  …
+</table>
+<p class="note">Source or caption.</p>
 ```
 
-Table classes: `.num`, `.after`, `.delta` for alignment/accent.
+Data columns are right-aligned automatically; the third and fourth columns are
+accent-coloured.
 
 #### `layout-compare`
 
-Two equal panels. Use `.code-panel` for code or `.cell` for text.
+Two equal panels. Use `.code-panel` for code, or a plain `<div>` with a
+number/heading/body for text.
 
 ```html
 <div class="compare-grid">
-  <div class="code-panel is-bad">…</div>
-  <div class="code-panel is-good">…</div>
+  <div class="code-panel">…</div>
+  <div class="code-panel">…</div>
 </div>
 ```
 
@@ -260,12 +306,10 @@ Two equal panels. Use `.code-panel` for code or `.cell` for text.
 Full-width code focus.
 
 ```html
-<div class="code-focus">
-  <div class="terminal">
-    <div class="terminal-head"><span>LABEL</span><span class="terminal-status">STATUS</span></div>
-    <pre><code class="language-js" data-trim data-noescape>…</code></pre>
-    <div class="terminal-foot"><span class="terminal-cursor"></span>FOOT</div>
-  </div>
+<div class="terminal">
+  <div><span>LABEL</span><span>STATUS</span></div>
+  <pre><code class="language-js" data-trim data-noescape>…</code></pre>
+  <div><span aria-hidden="true"></span>FOOT</div>
 </div>
 ```
 
@@ -275,8 +319,10 @@ Use `language-json`, `language-js`, `language-css`, `language-text`.
 
 #### `layout-columns`
 
-Two-column concept with a vertical divider. Use `.two-col`, `.col-title`,
-`.item-list`, `.item`, `.item-term`, `.item-desc`.
+Two-column concept with a vertical divider. Use only `.two-col`; its first and
+third direct children are the columns, the second is the divider. Inside each
+column, the first `<p>` is the column title, the next `<div>` is the item list,
+and each item has two `<div>` children: term and description.
 
 #### `layout-agenda`
 
@@ -342,14 +388,14 @@ the media fills the remaining height and the final `<p>` becomes the caption.
 ```
 
 `<video>` works the same way. For an image inside a split, put it in
-`.split-main` or `.split-aside`; it will fill the column width.
+the first or second child of the split grid; it will fill the column width.
 
 ### Transition / low-data
 
 Use for one idea and one or two sentences. **Plain `<p>` is the authoring
 surface.** Do not add inner classes. The occurrence of the paragraph determines
 its role. Outside these layouts, informational body text keeps its existing
-classes (`.lead`, `.note`, `.definition`, `.cell p`, etc.); inside a transition
+classes (`.lead`, `.note`, `.definition`, `.grid-2 p`, etc.); inside a transition
 layout, plain `<p>` is display type.
 
 | Slide content | Result                           |
@@ -485,31 +531,31 @@ Use it for breathing room, a speaker pause, or a deliberate empty beat.
 
 ## 6. Components
 
-| Component     | Classes                                                                                 | Use                                                 |
-| ------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Kicker        | `.kicker`                                                                               | Generated. Do not write.                            |
-| Stamp         | `.stamp`                                                                                | Slide-specific decorative code; write literal text. |
-| Prompt        | `.prompt`, `.prompt-mark`                                                               | Literal terminal line.                              |
-| Code panel    | `.terminal`, `.terminal-head`, `.terminal-foot`, `.terminal-status`, `.terminal-cursor` | Code and terminal output.                           |
-| Compare panel | `.code-panel`, `.panel-label`, `.code-note`                                             | Bad/good or side-by-side code.                      |
-| Callout       | `.callout`                                                                              | One highlighted statement.                          |
-| Note          | `.note`                                                                                 | One short mono metadata line.                       |
-| Definition    | `.definition`                                                                           | Main 32 px definition.                              |
-| Rows          | `.rows`, `.row`, `.row-key`, `.row-value`                                               | Key/value lists, tool lists, steps.                 |
-| Item list     | `.item-list`, `.item`, `.item-term`, `.item-desc`                                       | Concept columns.                                    |
-| Grid          | `.grid-2`, `.grid-3`, `.cell`, `.cell-number`                                           | Process, features, comparison.                      |
-| States        | `.state-grid`, `.state-card`, `.state-label`, `.state-glyph`                            | Loading / success / error.                          |
-| Table         | `.data-table`                                                                           | Dense data.                                         |
-| Timeline      | `.timeline`, `.timeline-item`, `.timeline-date`, `.timeline-title`, `.timeline-body`    | Roadmaps and history.                               |
-| Stats         | `.stat-grid`, `.stat`, `.stat-value`, `.stat-label`                                     | Three key numbers.                                  |
-| Type scale    | `.type-scale`, `.type-row`, `.type-size`, `.type-sample`, `.type-label`                 | Typography showcase.                                |
-| Grid demo     | `.grid-demo`                                                                            | 12-column visual demonstration.                     |
-| QR            | `.qr`, `.qr-label`, `.qr-box`, `.qr-caption`                                            | Generated from `data-qr`.                           |
-| Dimension     | `.dimension`, `.dimension-line`, `.dimension-label`                                     | Generated cover metadata.                           |
-| Media         | direct `<img>`, `<iframe>`, `<video>` inside `layout-media`                             | Full-height image / embed / video + caption.        |
-| Diagram       | `.diagram`, `.diagram-meta`                                                             | Mermaid wrapper and generated footer.               |
-| Transition    | plain `<p>` inside `layout-*` transition presets                                        | Occurrence-driven display / note styles.            |
-| Empty screen  | `layout-empty`                                                                          | One line + ghost word + accent mark.                |
+| Component     | Classes                                                     | Use                                                     |
+| ------------- | ----------------------------------------------------------- | ------------------------------------------------------- |
+| Kicker        | `.kicker`                                                   | Generated. Do not write.                                |
+| Stamp         | `.stamp`                                                    | Slide-specific decorative code; write literal text.     |
+| Prompt        | `.prompt`, `.prompt-mark`                                   | Literal terminal line.                                  |
+| Code panel    | `.terminal`                                                 | Code and terminal output; inner parts by position.      |
+| Compare panel | `.code-panel`                                               | Code comparison; label/body/note by position.           |
+| Callout       | `.callout`                                                  | One highlighted statement.                              |
+| Note          | `.note`                                                     | One short mono metadata line.                           |
+| Definition    | `.definition`                                               | Main 32 px definition.                                  |
+| Rows          | `.rows`                                                     | Key/value lists, tool lists, steps.                     |
+| Item list     | `.two-col`                                                  | Concept columns; inner parts by position.               |
+| Grid          | `.grid-2`, `.grid-3`, `.is-marked`                          | Process, features; inner cells by position.             |
+| States        | `.state-grid`                                               | Loading / success / error; cards by position.           |
+| Table         | `.data-table`                                               | Dense data.                                             |
+| Timeline      | `.timeline`                                                 | Roadmaps and history; inner parts by position.          |
+| Stats         | `.stat-grid`                                                | Three key numbers; inner parts by position.             |
+| Type scale    | `.type-scale`                                               | Typography showcase; rows by nth-child.                 |
+| Grid demo     | `.grid-demo`                                                | 12-column visual demonstration.                         |
+| QR            | `.qr`                                                       | Generated from `data-qr`; inner parts by position.      |
+| Dimension     | `.dimension`                                                | Generated cover metadata; label is `span:nth-child(2)`. |
+| Media         | direct `<img>`, `<iframe>`, `<video>` inside `layout-media` | Full-height image / embed / video + caption.            |
+| Diagram       | `.diagram`                                                  | Mermaid wrapper; footer is the last direct div.         |
+| Transition    | plain `<p>` inside `layout-*` transition presets            | Occurrence-driven display / note styles.                |
+| Empty screen  | `layout-empty`                                              | One line + ghost word + accent mark.                    |
 
 ## 7. Styling rules
 
@@ -519,6 +565,7 @@ Use it for breathing room, a speaker pause, or a deliberate empty beat.
 - Transition layouts live in `src/styles/transitions.css`.
 - Tools UI lives in `src/styles/tools.css`.
 - Do not put hex colours in component CSS.
+- Do not use inline `style=` attributes in slides; encode spacing in CSS.
 - No rounded cards, shadows, gradients, neon or glow.
 - Use the 1600 × 900 canvas, 80 px margins, 24 px gutters.
 - Keep TV-safe sizes: API body 32 px, CORS body 26 px, code 22 px, notes 16 px.
