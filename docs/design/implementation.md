@@ -15,23 +15,33 @@ Useful tags:
 - `best-e1` — earlier fallback
 - `round-07` — TV-safe readability round
 
-The reveal.js template should reuse the modern Vite/reveal.js foundation if it is
-present in the working branch. The design layer is a **full replacement** for the
-Tokyo Night theme, not a restyle.
+The template repo is already on the modern foundation:
 
-### Technical baseline
-
-If the modernization branch is available, reuse it:
-
-- **reveal.js 6.x** (6.0.2 at design time)
+- **reveal.js 6.0.2**
 - **Vite 8.x**
 - **Node.js 22.12+**
-- local WOFF2 fonts, local QR generation, lazy-loaded Mermaid
-- no Gulp, no Tokyo Night theme, no Tailwind CDN
+- local QR generation, lazy-loaded Mermaid, local fonts
+- Tailwind 4 available, but not required for the layout system
+- no Gulp and no Tailwind CDN
+
+The design layer is still the Tokyo Night theme. It should be **replaced**, not
+restyled. The main files to replace or rewrite are:
+
+| File | Action |
+| --- | --- |
+| `src/styles/tokyo-night.css` | replace with the new token/base/theme layer |
+| `src/styles/highlight-tokyo-night.css` | replace with the new code theme |
+| `src/styles/fonts.css` | add Manrope, IBM Plex Sans/Mono and Saira Stencil One |
+| `src/main.js` | new reveal config, plugin set and font imports |
+| `index.html` | replace the demo content with uidev-14 |
+| `src/styles/chalkboard-overrides.css` | remove or turn into optional tools styling |
 
 The design itself is framework-independent; the tokens and layouts work with any
-reveal.js 6 setup. If the current working tree is still the old reveal.js 5/Gulp
+reveal.js 6 setup. If the working tree is ever reset to the old reveal.js 5/Gulp
 template, modernize the foundation first, then apply this design layer.
+
+Update `package.json` description/keywords/homepage after the new theme lands; it
+still says Tokyo Night.
 
 ## 2. Recommended source structure
 
