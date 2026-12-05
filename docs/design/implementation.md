@@ -1,11 +1,8 @@
 # Implementation handoff — reveal.js
 
-> **Status:** implemented. This document is retained as the implementation
-> reference; the current source in `src/` and the two deck HTML files are
-> authoritative.
-
-This document is for the next session. It describes what to build, not a finished
-implementation. No reveal.js code has been changed by the design work.
+> **Status:** historical design handoff. It records the original build plan.
+> The implementation lives in `src/` and [`index.html`](../../index.html); those
+> files are authoritative. Some decisions below were superseded during the build.
 
 ## 1. Starting point
 
@@ -37,15 +34,14 @@ replaced or rewritten are:
 | `src/styles/highlight-tokyo-night.css` | replace with the new code theme                       |
 | `src/styles/fonts.css`                 | add Manrope, IBM Plex Sans/Mono and Saira Stencil One |
 | `src/main.js`                          | new reveal config, plugin set and font imports        |
-| `index.html`                           | replace the demo content with uidev-14                |
+| `index.html`                           | replace the demo content with the showcase deck       |
 | `src/styles/chalkboard-overrides.css`  | remove or turn into optional tools styling            |
 
 The design itself is framework-independent; the tokens and layouts work with any
 reveal.js 6 setup. If the working tree is ever reset to the old reveal.js 5/Gulp
 template, modernize the foundation first, then apply this design layer.
 
-Update `package.json` description/keywords/homepage after the new theme lands; it
-still says Tokyo Night.
+Package metadata was updated with the new theme.
 
 ## 2. Recommended source structure
 
@@ -406,10 +402,13 @@ the deck chrome.
 2. Grid, rails, status rail.
 3. Cover, API, CORS.
 4. Promise, section divider, data table, error handling, loading states, closing.
-5. Full uidev-14 content, splitting dense slides.
+5. Full lecture content, splitting dense slides.
 6. TV/PDF/speaker-notes QA.
 
-## 12. Open decisions
+## 12. Original open decisions
+
+These were the questions at handoff time; the shipped implementation answers
+them and they are kept for historical context.
 
 - Keep default controls hidden, or style thin accent arrows?
 - Remove chalkboard/custom controls, or keep behind a flag?
@@ -417,7 +416,7 @@ the deck chrome.
 - Self-host fonts vs Google Fonts fallback.
 - Keep Tailwind for content utilities, or rely on the custom CSS system?
 - Transition `fade` vs `none`.
-- How much of the uidev-14 deck to include in the first release.
+- How much lecture content to include in the first release.
 
 ## 13. Do not
 

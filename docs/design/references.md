@@ -1,3 +1,6 @@
+> Historical design reference. The current system lives in
+> [`index.html`](../../index.html); see [`docs/AUTHORING.md`](../AUTHORING.md).
+
 # References
 
 ## Design lab

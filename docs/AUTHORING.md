@@ -16,31 +16,55 @@ A deck is one HTML file with:
 The runtime calculates deck code, tab title, outline, status rail, numbering,
 kickers, theme numbers, dates and QR captions. The HTML contains only content.
 
+### Slide skeleton
+
+Most content slides use the same shell:
+
+```html
+<section class="slide layout-split split-7-5">
+  <div class="slide-body">
+    <header class="slide-head">
+      <h1>Slide title</h1>
+      <p class="subtitle">Optional subtitle</p>
+      <span class="stamp">SECTION / CODE</span>
+    </header>
+
+    <!-- layout content -->
+  </div>
+</section>
+```
+
+- `layout-*` and `split-*` go on the `.slide`.
+- `.slide-body` is the content area; `.slide-head` holds the title, subtitle and
+  optional stamp.
+- Cover, theme, closing and transition layouts use their own structure; see
+  [Layout presets](#5-layout-presets).
+
 ## 2. Deck config
 
 ```html
 <script type="application/json" id="deck-config">
   {
-    "id": "uidev-14",
-    "title": "FETCH — UI DEV 14",
-    "lang": "ru",
+    "id": "deck-01",
+    "title": "Technical Presentation",
+    "lang": "en",
     "next": {
-      "label": "UIDEV-15",
-      "url": "https://ktkv-presentations.github.io/uidev-15"
+      "label": "NEXT DECK",
+      "url": "https://example.com/next"
     },
-    "repo": "https://github.com/ktkv-presentations/uidev-14"
+    "repo": "https://github.com/example/presentation"
   }
 </script>
 ```
 
 | Field   | Required | Effect                                                                   |
 | ------- | -------- | ------------------------------------------------------------------------ |
-| `id`    | yes      | Derives the deck code. `uidev-14` → `UIDEV/14`; `system` → `SYSTEM`.     |
+| `id`    | yes      | Derives the deck code. `deck-01` → `DECK/01`; `system` → `SYSTEM`.       |
 | `code`  | no       | Explicit code override if the derived code is wrong.                     |
-| `title` | yes      | Browser tab title. The `<title>` element in HTML is empty.               |
+| `title` | no       | Browser tab title. Falls back to the deck code and first theme.          |
 | `lang`  | no       | `ru` or `en`; controls document language and a few labels. Default `ru`. |
-| `next`  | no       | Next-deck QR: `{ "label": "...", "url": "..." }`.                        |
-| `repo`  | no       | Repository QR source.                                                    |
+| `next`  | no       | Next-deck QR: `{ "label": "...", "url": "..." }` or a URL string.        |
+| `repo`  | no       | Repository QR source, used by `data-qr="repo"`.                          |
 | `tools` | no       | Force tools mode without `?tools=1`.                                     |
 
 There is **no configured date** and **no revision**. The bottom rail shows the
@@ -97,13 +121,13 @@ are vertical sub-slides.
 | Kicker, flat content | `01 / 05` (content themes)                       |
 | Kicker, closing      | `END / DECK`                                     |
 | Theme number         | content theme number `01`, `02`, …               |
-| Dimension label      | deck family + current year, e.g. `UIDEV / 2026`  |
+| Dimension label      | deck family + current year, e.g. `DECK / 2026`   |
 | Tab title            | `#deck-config.title`                             |
 | Agenda               | all horizontal themes except `data-omit-outline` |
 
 ## 4. Slide attributes
 
-Only five generic attributes exist:
+The template adds five slide-level attributes:
 
 | Attribute             | Where                       | Purpose                                                                           |
 | --------------------- | --------------------------- | --------------------------------------------------------------------------------- |
@@ -112,6 +136,12 @@ Only five generic attributes exist:
 | `data-qr="next"`      | empty `<figure class="qr">` | Builds the next-deck QR plate.                                                    |
 | `data-qr="repo"`      | empty `<figure class="qr">` | Builds the repository QR plate.                                                   |
 | `data-auto="outline"` | empty `<ol class="agenda">` | Fills the agenda from the theme outline.                                          |
+
+If the URL for a `data-qr` plate is missing, the figure is hidden. For a custom
+QR image instead of a generated plate, use
+`<img data-type="qrcode" data-qr="https://example.com">`; optional
+`data-qr-width`, `data-qr-invert`, `data-qr-dark` and `data-qr-light` override
+the generated image.
 
 There is no slide-level `data-type`, `data-tags`, `data-command`, `data-stamp`
 or `data-deck-field`.
@@ -150,6 +180,8 @@ The same rule applies to:
 - `.type-scale > div` — first/second/third span are size, sample, label
 - `.qr > p` — label; `> div` — QR box; `> figcaption` — caption
 - `.agenda > li` — index and title spans
+- `.two-col > div:nth-child(1)`, `.two-col > div:nth-child(3)` — left/right column; nth-child 2 is the rule
+- `.compare-grid > div` — compare panel; add `.code-panel` for code
 
 Stamps and terminal prompts are literal content:
 
@@ -232,7 +264,7 @@ child is the right column. `split-7-5` makes the left column wider, `split-5-7`
 makes the right column wider.
 
 ```html
-<section class="slide layout-split">
+<section class="slide layout-split split-7-5">
   <div class="slide-body">
     <header class="slide-head">
       <h1>TITLE</h1>
@@ -301,16 +333,40 @@ number/heading/body for text.
 </div>
 ```
 
+```html
+<div class="compare-grid">
+  <div>
+    <div>BEFORE</div>
+    <h3>Manual chrome</h3>
+    <p>Rails and dates were written on every slide.</p>
+  </div>
+  <div>
+    <div>AFTER</div>
+    <h3>Calculated chrome</h3>
+    <p>Rails, status and dates come from structure and config.</p>
+  </div>
+</div>
+```
+
 #### `layout-code`
 
 Full-width code focus.
 
 ```html
-<div class="terminal">
-  <div><span>LABEL</span><span>STATUS</span></div>
-  <pre><code class="language-js" data-trim data-noescape>…</code></pre>
-  <div><span aria-hidden="true"></span>FOOT</div>
-</div>
+<section class="slide layout-code">
+  <div class="slide-body">
+    <header class="slide-head">
+      <h1>CODE</h1>
+      <p class="subtitle">One full-width code panel</p>
+    </header>
+
+    <div class="terminal">
+      <div><span>LABEL</span><span>STATUS</span></div>
+      <pre><code class="language-js" data-trim data-noescape>…</code></pre>
+      <div><span aria-hidden="true"></span>FOOT</div>
+    </div>
+  </div>
+</section>
 ```
 
 Use `language-json`, `language-js`, `language-css`, `language-text`.
@@ -323,6 +379,41 @@ Two-column concept with a vertical divider. Use only `.two-col`; its first and
 third direct children are the columns, the second is the divider. Inside each
 column, the first `<p>` is the column title, the next `<div>` is the item list,
 and each item has two `<div>` children: term and description.
+
+```html
+<section class="slide layout-columns">
+  <div class="slide-body">
+    <header class="slide-head">
+      <h1>CONCEPTS</h1>
+      <p class="subtitle">Two related groups</p>
+    </header>
+
+    <div class="two-col">
+      <div>
+        <p>LEFT</p>
+        <div>
+          <div>
+            <div>term</div>
+            <div>description</div>
+          </div>
+        </div>
+      </div>
+
+      <div aria-hidden="true"></div>
+
+      <div>
+        <p>RIGHT</p>
+        <div>
+          <div>
+            <div>term</div>
+            <div>description</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
 
 #### `layout-agenda`
 
@@ -408,7 +499,7 @@ layout, plain `<p>` is display type.
 - The first and middle paragraphs are display type.
 - The second paragraph is accent when it is not the last.
 - The last paragraph is always the note/source/caption.
-- `data-title` gives the short rail label and the ghost word.
+- `data-title` gives the short rail label. In `layout-statement` and `layout-empty` it also supplies the ghost word.
 - The kicker is generated. Do not write it.
 
 #### `layout-statement`
@@ -422,6 +513,9 @@ layout, plain `<p>` is display type.
 </section>
 ```
 
+The ghost word, accent line and final note styling are generated from `data-title`
+and the paragraph order.
+
 #### `layout-quote`
 
 ```html
@@ -432,6 +526,8 @@ layout, plain `<p>` is display type.
   </div>
 </section>
 ```
+
+The oversized quote mark is generated by CSS.
 
 #### `layout-terminal`
 
@@ -477,7 +573,7 @@ Crosshair, frame, corner accents and the figure label are generated.
 </section>
 ```
 
-The accent block and the final note are generated.
+The accent block is generated; the last paragraph becomes the note.
 
 #### `layout-metric`
 
@@ -541,6 +637,10 @@ Use it for breathing room, a speaker pause, or a deliberate empty beat.
 | Callout       | `.callout`                                                  | One highlighted statement.                              |
 | Note          | `.note`                                                     | One short mono metadata line.                           |
 | Definition    | `.definition`                                               | Main 32 px definition.                                  |
+| Subtitle      | `.subtitle`                                                 | Slide subtitle/definition line.                         |
+| Lead          | `.lead`                                                     | One-paragraph summary.                                  |
+| Accent line   | `.accent-line`                                              | Short orange rule under cover copy.                     |
+| Screen reader | `.sr-only`                                                  | Visible to assistive tech only; use for a hidden `h1`.  |
 | Rows          | `.rows`                                                     | Key/value lists, tool lists, steps.                     |
 | Item list     | `.two-col`                                                  | Concept columns; inner parts by position.               |
 | Grid          | `.grid-2`, `.grid-3`, `.is-marked`                          | Process, features; inner cells by position.             |
@@ -551,6 +651,7 @@ Use it for breathing room, a speaker pause, or a deliberate empty beat.
 | Type scale    | `.type-scale`                                               | Typography showcase; rows by nth-child.                 |
 | Grid demo     | `.grid-demo`                                                | 12-column visual demonstration.                         |
 | QR            | `.qr`                                                       | Generated from `data-qr`; inner parts by position.      |
+| Agenda        | `.agenda`                                                   | Generated list inside `layout-agenda`.                  |
 | Dimension     | `.dimension`                                                | Generated cover metadata; label is `span:nth-child(2)`. |
 | Media         | direct `<img>`, `<iframe>`, `<video>` inside `layout-media` | Full-height image / embed / video + caption.            |
 | Diagram       | `.diagram`                                                  | Mermaid wrapper; footer is the last direct div.         |
@@ -568,15 +669,35 @@ Use it for breathing room, a speaker pause, or a deliberate empty beat.
 - Do not use inline `style=` attributes in slides; encode spacing in CSS.
 - No rounded cards, shadows, gradients, neon or glow.
 - Use the 1600 × 900 canvas, 80 px margins, 24 px gutters.
-- Keep TV-safe sizes: API body 32 px, CORS body 26 px, code 22 px, notes 16 px.
+- Keep TV-safe sizes: main body 32 px, dense body 26 px, code 22 px, notes 16 px.
 - If content does not fit, split the slide. Do not shrink the type.
 
-## 8. Tools mode
+## 8. Presentation features
+
+Reveal.js integrations that are already wired:
+
+| Feature           | How to use                                                                                                 |
+| ----------------- | ---------------------------------------------------------------------------------------------------------- |
+| Speaker notes     | `<aside class="notes">…</aside>`; press `S` for the notes window.                                          |
+| Search            | `Ctrl` / `Cmd` + `Shift` + `F`.                                                                            |
+| Zoom              | `Alt` / `Option` + click.                                                                                  |
+| Overview          | `O`; fullscreen is `F`, help is `?`.                                                                       |
+| Fragments         | Add `.fragment`; animation is disabled under reduced motion.                                               |
+| Markdown          | `<section data-markdown>` with the usual reveal.js Markdown syntax.                                        |
+| Code highlighting | Add `language-js`, `language-json`, `language-css` or `language-text`. Inline `<code>` is highlighted too. |
+| QR links          | A generated or custom QR with an `http(s)` URL opens on click and on `Enter` / `Space`.                    |
+| PDF               | Open `index.html?print-pdf` in Chrome; enable background graphics when printing.                           |
+
+The print stylesheet keeps the dark canvas and hides tools/search chrome.
+
+## 9. Tools mode
 
 ```text
 index.html?tools=1
-uidev-14.html?tools=1
 ```
+
+Set `"tools": true` in `#deck-config` for the same behaviour without a query
+string.
 
 - `B` chalkboard
 - `C` transparent notes canvas
@@ -586,7 +707,25 @@ uidev-14.html?tools=1
 The vendor plugin sources are not modified. Generated tool icons live in
 `public/img/tools/`.
 
-## 9. Checklist
+## 10. Adding another deck
+
+Copy `index.html` to a new file, then give it a unique `#deck-config.id` and
+title. A second deck works in `npm run dev` automatically; production builds
+need an entry in `vite.config.js`:
+
+```js
+rollupOptions: {
+  input: {
+    index: resolve(root, 'index.html'),
+    myTalk: resolve(root, 'my-talk.html'),
+  },
+},
+```
+
+Each entry becomes an HTML file in `dist/`. Keep asset paths relative so the
+build stays portable.
+
+## 11. Checklist
 
 - [ ] Every slide has an `h1` or `data-title`.
 - [ ] First slide is `layout-cover` + `data-omit-outline`.

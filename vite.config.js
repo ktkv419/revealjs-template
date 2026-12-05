@@ -25,7 +25,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(root, 'index.html'),
-        uidev14: resolve(root, 'uidev-14.html'),
+        // Add every deck file here so `vite build` emits it:
+        // myTalk: resolve(root, 'my-talk.html'),
       },
     },
   },

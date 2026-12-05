@@ -9,10 +9,11 @@ before changing slides.
 
 ## Current status
 
-- The work lives on `wip/technical-modernism`.
+- `main` is the active line. The only shipped deck is the generic showcase,
+  [`index.html`](index.html).
 - Do **not** push, open a PR or deploy until the user explicitly gives a
-  greenflag.
-- `main` and `v2` are intentionally kept at the last approved commit.
+  greenflag. Work on a short-lived branch first.
+- `v1` and `v2` are archived branches.
 
 ## Hard rules
 
@@ -73,16 +74,16 @@ before changing slides.
 
 ## Generated chrome
 
-| Source                              | Output                                    |
-| ----------------------------------- | ----------------------------------------- |
-| `#deck-config.id`                   | deck code, e.g. `uidev-14` → `UIDEV / 14` |
-| `#deck-config.title`                | browser tab title                         |
-| first `h1` of each horizontal theme | status outline and agenda                 |
-| horizontal / vertical position      | `03.1 / 08`, `03.2 / 08`                  |
-| current timestamp (date + time)     | bottom-right rail, updated live           |
-| `data-qr`                           | QR image, caption and alt text            |
-| first child of the theme grid       | content theme number (matches agenda)     |
-| `.dimension > span:nth-child(2)`    | deck family + current year                |
+| Source                              | Output                                  |
+| ----------------------------------- | --------------------------------------- |
+| `#deck-config.id`                   | deck code, e.g. `deck-01` → `DECK / 01` |
+| `#deck-config.title`                | browser tab title                       |
+| first `h1` of each horizontal theme | status outline and agenda               |
+| horizontal / vertical position      | `03.1 / 08`, `03.2 / 08`                |
+| current timestamp (date + time)     | bottom-right rail, updated live         |
+| `data-qr`                           | QR image, caption and alt text          |
+| first child of the theme grid       | content theme number (matches agenda)   |
+| `.dimension > span:nth-child(2)`    | deck family + current year              |
 
 The status rail shows **previous theme, current theme, and up to three themes
 ahead**. The current theme gets the accent dot and `aria-current="true"`.

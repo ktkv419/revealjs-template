@@ -12,15 +12,15 @@ The template is intentionally generic. It does not assume an API/CORS lecture.
 The same cover, split, grid, table, code, diagram, quote, terminal, blueprint,
 poster, metric and status layouts can be reused across disciplines.
 
-## Two decks
+## Showcase deck
 
-| File                             | Purpose                                                                                        |
-| -------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [`index.html`](index.html)       | Feature showcase. Every layout and component, including vertical themes and transition slides. |
-| [`uidev-14.html`](uidev-14.html) | Full **UI DEV / 14 — FETCH** lecture rebuilt with the new system.                              |
+[`index.html`](index.html) is the single reference deck: a tour of the layout
+presets, calculated chrome, components, vertical themes and transitions. It is
+also the starting point for a new deck. Copy it, replace the content and add the
+new file to the Vite input list in [`vite.config.js`](vite.config.js).
 
-The showcase is the reference for authoring. The uidev-14 deck is the real-world
-example.
+The showcase is intentionally generic. The full markup for every preset and
+component is in [`docs/AUTHORING.md`](docs/AUTHORING.md).
 
 ## Quick start
 
@@ -32,7 +32,9 @@ npm run preview   # preview the production build
 npm run check     # lint + formatting + build
 ```
 
-Requires Node.js 22.12 or newer.
+Requires Node.js 22.12 or newer. A new deck works in `npm run dev` as soon as
+the HTML file exists. Add it to the `rollupOptions.input` map in
+`vite.config.js` so production builds include it.
 
 ## Authoring in one minute
 
@@ -41,14 +43,14 @@ A deck is one HTML file with a JSON config and a slide tree.
 ```html
 <script type="application/json" id="deck-config">
   {
-    "id": "uidev-14",
-    "title": "FETCH — UI DEV 14",
-    "lang": "ru",
+    "id": "deck-01",
+    "title": "Technical Presentation",
+    "lang": "en",
     "next": {
-      "label": "UIDEV-15",
-      "url": "https://ktkv-presentations.github.io/uidev-15"
+      "label": "NEXT DECK",
+      "url": "https://example.com/next"
     },
-    "repo": "https://github.com/ktkv-presentations/uidev-14"
+    "repo": "https://github.com/example/presentation"
   }
 </script>
 ```
@@ -99,17 +101,17 @@ plus API/JSON/HTTP, or a concept plus its code examples.
 
 ## What is calculated
 
-| Source                              | Output                               |
-| ----------------------------------- | ------------------------------------ |
-| `#deck-config.id`                   | deck code: `uidev-14` → `UIDEV / 14` |
-| `#deck-config.title`                | browser tab title                    |
-| first `h1` of each horizontal theme | status outline + agenda              |
-| horizontal / vertical position      | `03.1 / 08`, `03.2 / 08`             |
-| current local timestamp             | bottom-right rail, updated live      |
-| `data-qr="next"` / `"repo"`         | QR image, caption and alt text       |
-| first child of the theme grid       | theme number                         |
-| `.dimension > span:nth-child(2)`    | deck family + current year           |
-| `data-auto="outline"`               | generated agenda                     |
+| Source                              | Output                             |
+| ----------------------------------- | ---------------------------------- |
+| `#deck-config.id`                   | deck code: `deck-01` → `DECK / 01` |
+| `#deck-config.title`                | browser tab title                  |
+| first `h1` of each horizontal theme | status outline + agenda            |
+| horizontal / vertical position      | `03.1 / 08`, `03.2 / 08`           |
+| current local timestamp             | bottom-right rail, updated live    |
+| `data-qr="next"` / `"repo"`         | QR image, caption and alt text     |
+| first child of the theme grid       | theme number                       |
+| `.dimension > span:nth-child(2)`    | deck family + current year         |
+| `data-auto="outline"`               | generated agenda                   |
 
 Slide-specific things stay authored:
 
@@ -173,8 +175,9 @@ Full markup and options: [`docs/AUTHORING.md`](docs/AUTHORING.md).
 ## Structure
 
 ```text
-index.html                  Feature showcase deck
-uidev-14.html               Full FETCH lecture
+index.html                  Reference showcase deck
+vite.config.js              Vite entries (add every deck here)
+public/embed-demo.html      Local iframe demo used by layout-media
 src/
   main.js                   Reveal config, plugins, tools wiring
   deck/
@@ -198,7 +201,7 @@ src/
 public/img/                 Generated Signal icons and showcase SVG
 docs/
   AUTHORING.md              Complete authoring reference
-  design/                   Original design handoff and reference images
+  design/                   Historical design archive and reference images
 AGENTS.md                   Rules for AI agents working in this repo
 ```
 
@@ -208,8 +211,10 @@ Annotation tools are opt-in so they never collide with the rails:
 
 ```text
 index.html?tools=1
-uidev-14.html?tools=1
 ```
+
+Set `"tools": true` in `#deck-config` to enable the same mode without a query
+string.
 
 - `B` chalkboard
 - `C` transparent notes canvas
@@ -219,6 +224,20 @@ uidev-14.html?tools=1
 The vendored plugin sources remain unmodified. The visual layer is in
 `src/styles/tools.css`; generated cursors/icons/board assets live in
 `public/img/tools/`.
+
+## Presentation features
+
+- Speaker notes: reveal.js notes plugin (`S` opens the notes window).
+- Search (`Ctrl` / `Cmd` + `Shift` + `F`), zoom (`Alt` / `Option` + click),
+  overview (`O`), fullscreen (`F`) and the help overlay (`?`).
+- Markdown slides via the reveal.js Markdown plugin.
+- Fragments via `.fragment`; reduced motion disables their animation.
+- Block and inline code highlighting, including JSON, JavaScript, CSS and text.
+- Locally generated QR plates. A QR whose URL is `http` or `https` opens on
+  click and with `Enter` / `Space`.
+- Lazy Mermaid diagrams; decks without `.mermaid` never download the engine.
+- Print / PDF: open `index.html?print-pdf` in Chrome and enable background
+  graphics when printing.
 
 ## Typography
 
@@ -236,7 +255,7 @@ Licences: [`LICENSES/`](LICENSES) and
 
 - 1600 × 900 canvas, 80 px side margins, 24 px gutters.
 - 12-column grid aligned to the content origin.
-- TV-safe sizes: API body 32 px, CORS body 26 px, code 22 px, notes 16 px.
+- TV-safe sizes: main body 32 px, dense body 26 px, code 22 px, notes 16 px.
 - No rounded cards, shadows, gradients, neon or background texture grid.
 - Status rail is chrome, not a data table.
 - Reduced motion disables cursor blink and fragments.

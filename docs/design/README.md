@@ -1,20 +1,21 @@
 # Technical Modernism — design handoff
 
-> **Implementation status:** implemented in [`index.html`](../../index.html) and
-> [`uidev-14.html`](../../uidev-14.html). The shipped implementation uses generic
-> layout presets instead of the `slide-api`-style archetypes shown in this
-> handoff. The handoff remains the visual reference; see the root
+> **Historical archive.** This folder records the original design exploration.
+> The shipped implementation is [`index.html`](../../index.html); it uses generic
+> layout presets instead of the `slide-api`-style archetypes shown here. The
+> references to `uidev-14` below describe the original lecture used as design
+> source; that deck is not part of this repository. See the root
 > [`README.md`](../../README.md) and [`docs/AUTHORING.md`](../AUTHORING.md) for
 > the current architecture and authoring contract.
 
-**Status:** design locked, implementation completed in this repository.  
-**Chosen direction:** **Versatile / TV-safe** — G1 texture with small G4 terminal accents.  
-**Archived:** Designer mode (one-off speech variant).  
-**Target display:** 60-inch 16:9 TV, typical classroom, 4–6 m viewing distance.
+- **Status:** historical design archive; implementation completed in this repository.
+- **Chosen direction:** **Versatile / TV-safe** — G1 texture with small G4 terminal accents.
+- **Archived:** Designer mode (one-off speech variant).
+- **Target display:** 60-inch 16:9 TV, typical classroom, 4–6 m viewing distance.
 
-This folder is the implementation handoff for the reveal.js template. It describes
-the visual system, the chosen screens, the TV-safe type scale, the tokens, the
-components and the reveal.js integration plan.
+This folder is the original implementation handoff for the reveal.js template.
+It describes the visual system, the chosen screens, the TV-safe type scale, the
+tokens, the components and the original reveal.js integration plan.
 
 No reveal.js code has been changed by the design work. The design lab remains the
 visual source of truth:
@@ -83,7 +84,7 @@ The selected screens use real content from the old Russian lecture:
 
 <https://ktkv-presentations.github.io/uidev-14>
 
-The current handoff covers:
+The original handoff covered:
 
 - `FETCH` cover with a QR to `uidev-15`
 - `API` + JSON response code
@@ -92,14 +93,17 @@ The current handoff covers:
 The rest of the old deck (Promise, async, error handling, loading states) is the
 source for the remaining slide archetypes.
 
-## What the next session should do
+## Original handoff checklist
+
+This checklist was completed during the original implementation and is kept for
+historical context.
 
 1. Read [design-system.md](design-system.md) and [readability.md](readability.md).
 2. Read [implementation.md](implementation.md) for the reveal.js config and CSS structure.
 3. Use the reference PNGs to check visual fidelity.
 4. Implement the theme and the first three slides (cover, API, CORS).
 5. Validate on a 1600 × 900 screen and a 60-inch TV at 4–6 m.
-6. Expand to the full uidev-14 deck, splitting dense slides where needed.
+6. Expand the lecture content, splitting dense slides where needed.
 
 Do not start from the existing Tokyo Night theme. The visual language is a full
 replacement; the technical Vite/reveal.js foundation can be reused.
