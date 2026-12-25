@@ -34,7 +34,7 @@
     "check": "npm run lint && npm run format:check && npm run build"
   },
   "dependencies": {
-    "mermaid": "^12.4.1",
+    "mermaid": "^13.0.0",
     "qrcode": "^1.5.4",
     "reveal.js": "^6.0.2"
   },
